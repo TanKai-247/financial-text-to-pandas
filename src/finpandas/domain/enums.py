@@ -1,4 +1,4 @@
-# src/finpandas/domain/enums.py
+
 
 from enum import StrEnum
 

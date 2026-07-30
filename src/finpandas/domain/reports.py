@@ -1,4 +1,4 @@
-# src/finpandas/domain/reports.py
+
 
 from dataclasses import dataclass, field
 from pathlib import Path
