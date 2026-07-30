@@ -1,0 +1,8 @@
+defaults:
+  - base
+
+project:
+  environment: submission
+
+logging:
+  level: WARNING

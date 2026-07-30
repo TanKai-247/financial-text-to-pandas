@@ -1,0 +1,5 @@
+parsing:
+  preserve_source_lines: true
+  keep_raw_table_text: true
+  minimum_table_rows: 2
+  minimum_numeric_density: 0.20

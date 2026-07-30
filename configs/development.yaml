@@ -1,0 +1,8 @@
+defaults:
+  - base
+
+project:
+  environment: development
+
+logging:
+  level: DEBUG

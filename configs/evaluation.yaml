@@ -1,0 +1,8 @@
+defaults:
+  - base
+
+project:
+  environment: evaluation
+
+logging:
+  level: INFO

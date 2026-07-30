@@ -1,0 +1,6 @@
+retrieval:
+  strategy: hierarchical
+  report_top_k: 5
+  table_top_k: 20
+  row_top_k: 30
+  final_max_tables: 5

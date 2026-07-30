@@ -1,0 +1,9 @@
+services:
+  finpandas:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    command: ["check"]

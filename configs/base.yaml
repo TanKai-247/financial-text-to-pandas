@@ -1,0 +1,23 @@
+project:
+  name: financial-text-to-pandas
+  seed: 42
+  environment: base
+
+data:
+  raw_reports_dir: data/raw/reports
+  interim_dir: data/interim
+  processed_dir: data/processed
+  benchmark_dir: data/benchmark
+
+indexes:
+  root_dir: data/indexes
+
+outputs:
+  root_dir: outputs
+  traces_dir: outputs/traces
+  predictions_dir: outputs/predictions
+  evaluations_dir: outputs/evaluations
+  submissions_dir: outputs/submissions
+
+logging:
+  level: INFO
