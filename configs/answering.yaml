@@ -1,0 +1,19 @@
+answering:
+  retrieval_top_k: 10
+  minimum_link_score: 0.64
+  required_result_variable: result
+  absolute_replay_tolerance: 0.01
+  reject_unknown_monetary_unit: true
+
+schema_linking:
+  top_k: 20
+  minimum_row_score: 0.25
+  row_weight: 0.60
+  period_column_weight: 0.20
+  retrieval_weight: 0.20
+
+calculation_planning:
+  minimum_link_score: 0.55
+  require_all_evidence_slots: true
+  require_consistent_scope: true
+  financial_dash_is_zero: true

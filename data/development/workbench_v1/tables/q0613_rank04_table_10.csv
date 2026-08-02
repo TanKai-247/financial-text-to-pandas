@@ -1,0 +1,10 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4,column_5
+0,CHỈ TIÊU,CHỈ TIÊU,Mã số,Thuyết minh,Năm nay,Năm trước
+1,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh
+2,1.,Lợi nhuận trước thuế,01,,614.923.790.869,779.996.036.682
+3,2.,Điều chỉnh cho các khoản:,,,,
+4,-,Khấu hao tài sản cố định và bắt động sản đầu tư,02,V.8;V.9;V.10,54.051.392.710,48.593.401.474
+5,-,Các khoản dự phòng,03,V.13,(7.297.481.005),9.221.388.030
+18,-,Tiền thu khác từ hoạt động kinh doanh,16,,-,-
+19,-,Tiền chi khác cho hoạt động kinh doanh,17,V.21,(17.074.320.778),(11.620.380.300)
+20,,Lưu chuyển tiền thuần từ hoạt động kinh doanh,20,,303.987.903.189,(972.929.893.131)

@@ -1,5 +1,3 @@
-
-
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -24,14 +22,10 @@ class ExecutionResult:
 
     def __post_init__(self) -> None:
         if self.success and self.error_type is not None:
-            raise ValueError(
-                "Successful execution must not contain an error type."
-            )
+            raise ValueError("Successful execution must not contain an error type.")
 
         if not self.success and self.error_type is None:
             self.error_type = ExecutionErrorType.UNKNOWN
 
         if self.repair_attempts < 0:
-            raise ValueError(
-                "repair_attempts must be non-negative."
-            )
+            raise ValueError("repair_attempts must be non-negative.")

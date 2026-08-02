@@ -1,0 +1,19 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4,column_5
+0,NGUỒN VỐN,NGUỒN VỐN,Mã số,Thuyết minh,Số cuối năm,Số đầu năm
+1,C - NỘ PHẢI TRẢ,C - NỘ PHẢI TRẢ,300,,6.644.862.868.967,8.084.782.888.646
+2,I.,Nợ ngắn hạn,310,,5.740.386.797.446,6.090.180.431.233
+3,1.,Phải trả người bán ngắn hạn,311,V.13,2.651.120.946.287,2.752.429.454.212
+4,2.,Người mua trả tiền trước ngắn hạn,312,,2.789.541.453,1.000.000.000
+5,3.,Thuế và các khoản phải nộp Nhà nước,313,V.14.1,30.528.073.923,53.510.576.836
+9,7.,Phải trả theo tiến độ kế hoạch hợp đồng xây dựng,317,,-,-
+10,8.,Doanh thu chưa thực hiện ngắn hạn,318,,-,-
+11,9.,Phải trả ngắn hạn khác,319,V.16,29.058.397.268,158.005.661.047
+12,10.,Vay và nợ thuê tài chính ngắn hạn,320,V.17,2.834.879.752.666,2.935.279.026.810
+13,11.,Dự phòng phải trả ngắn hạn,321,,-,-
+14,12.,"Quỹ khen thưởng, phúc lợi",322,,33.121.936.985,31.857.012.685
+15,13.,Quỹ bình ổn giá,323,,-,-
+22,5.,Phải trả nội bộ dài hạn,335,,-,-
+23,6.,Doanh thu chưa thực hiện dài hạn,336,,-,-
+24,7.,Phải trả dài hạn khác,337,V.16,227.059.200,-
+25,8.,Vay và nợ thuê tài chính dài hạn,338,V.17,491.535.242.276,1.582.104.364.779
+26,9.,Trái phiếu chuyển đổi,339,,-,-

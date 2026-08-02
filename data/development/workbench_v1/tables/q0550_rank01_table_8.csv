@@ -1,0 +1,19 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,CHỈ TIÊU,Mã số,Thuyết minh,Năm 2024 VND,Năm 2023 VND
+1,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh,I. Lưu chuyển tiền từ hoạt động kinh doanh
+2,Lợi nhuận trước thuế,01,,186.989.238.027,(591.561.730.438)
+3,Điều chỉnh cho các khoản,Điều chỉnh cho các khoản,Điều chỉnh cho các khoản,Điều chỉnh cho các khoản,Điều chỉnh cho các khoản
+4,Khấu hao TSCĐ và BĐSĐT,02,,17.596.144.966,18.117.835.826
+5,Các khoản dự phòng,03,,170.647.890.418,637.732.670.221
+15,Thuế thu nhập doanh nghiệp đã nộp,15,,-,(8.729.038.865)
+16,Tiền chi khác từ hoạt động kinh doanh,17,,(726.084.800),(20.000.000)
+17,Lưu chuyển tiền thuần từ hoạt động kinh doanh,20,,(150.202.628.445),29.426.912.689
+18,II. Lưu chuyển tiền từ hoạt động đầu tư,II. Lưu chuyển tiền từ hoạt động đầu tư,II. Lưu chuyển tiền từ hoạt động đầu tư,II. Lưu chuyển tiền từ hoạt động đầu tư,II. Lưu chuyển tiền từ hoạt động đầu tư
+19,"Tiền chi để mua sắm, xây dựng TSCĐ và các TS dài hạn khác",21,,-,(38.500.000)
+22,Tiền thu hồi đầu tư góp vốn vào đơn vị khác,26,,255.000.000.000,3.600.000.000
+23,"Tiền thu lãi vay, cổ tức và lợi nhuận được chia",27,,226.501.182.686,111.247.178.959
+24,Lưu chuyển tiền thuần từ hoạt động đầu tư,30,,402.628.957.184,20.696.373.695
+25,III. Lưu chuyển tiền từ hoạt động tài chính,III. Lưu chuyển tiền từ hoạt động tài chính,III. Lưu chuyển tiền từ hoạt động tài chính,III. Lưu chuyển tiền từ hoạt động tài chính,III. Lưu chuyển tiền từ hoạt động tài chính
+26,Tiền thu từ đi vay,33,,20.000.000.000,25.390.034.377
+27,Tiền chi trả nợ gốc vay,34,,(275.227.168.866),(75.982.016.553)
+28,Lưu chuyển tiền thuần từ hoạt động tài chính,40,,(255.227.168.866),(50.591.982.176)

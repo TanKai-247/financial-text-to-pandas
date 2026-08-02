@@ -1,0 +1,12 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3
+0,Chỉ tiêu,Mã số,Năm nay,Năm trước
+1,(1),(2),(3),(4)
+2,I. Lưu chuyển tiền từ hoạt động kinh doanh,,,
+3,1. Lợi nhuận trước thuế,01,2.570.407.901.742,2.987.553.424.352
+4,2. Điều chỉnh cho các khoản,,(377.572.597.393),(120.961.903.669)
+5,- Khấu hao TSCĐ,02,1.107.731.311.956,1.125.817.934.139
+11,3. Lợi nhuận từ hoạt động kinh doanh trước thay đổi vốn lưu động,08,2.192.835.304.349,2.866.591.520.683
+12,"- Tăng, giảm các khoản phải thu",09,(456.864.019.483),705.444.224.404
+13,"- Tăng, giảm hàng tồn kho",10,886.391.708.354,1.978.320.095.736
+14,"- Tăng, giảm các khoản phải trả (Không kể lãi vay phải trả, thuế thu nhập doanh nghiệp phải nộp)",11,(182.536.541.913),(2.961.236.438.026)
+15,"- Tăng, giảm chi phí trả trước",12,(512.262.015.453),(164.039.636.255)

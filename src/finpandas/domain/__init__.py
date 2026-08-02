@@ -1,4 +1,3 @@
-
 from finpandas.domain.enums import (
     ExecutionErrorType,
     OperationType,
@@ -8,16 +7,18 @@ from finpandas.domain.enums import (
 )
 from finpandas.domain.execution import ExecutionResult
 from finpandas.domain.planning import ProgramPlan
-from finpandas.domain.predictions import (
+from finpandas.domain.prediction import (
     Citation,
     PipelineTrace,
     Prediction,
     TraceEvent,
 )
-from finpandas.domain.questions import Question, QueryIntent
+from finpandas.domain.questions import QueryIntent, Question
 from finpandas.domain.reports import (
     ExtractedTable,
+    ParsedPage,
     RawReport,
+    ReportDescriptor,
     ReportMetadata,
     TableCell,
 )
@@ -26,6 +27,7 @@ from finpandas.domain.retrieval import (
     RetrievalCandidate,
 )
 from finpandas.domain.source import SourceSpan
+from finpandas.domain.table_identity import TableIdentity, TableReferenceStyle
 
 __all__ = [
     "CellReference",
@@ -34,18 +36,22 @@ __all__ = [
     "ExecutionResult",
     "ExtractedTable",
     "OperationType",
+    "ParsedPage",
     "PipelineTrace",
     "Prediction",
     "ProgramPlan",
-    "Question",
     "QueryIntent",
+    "Question",
     "RawReport",
+    "ReportDescriptor",
     "ReportMetadata",
-    "ReportingPeriod",
     "ReportScope",
     "ReportType",
+    "ReportingPeriod",
     "RetrievalCandidate",
     "SourceSpan",
     "TableCell",
+    "TableIdentity",
+    "TableReferenceStyle",
     "TraceEvent",
 ]

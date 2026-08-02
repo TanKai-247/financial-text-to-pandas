@@ -1,0 +1,11 @@
+﻿__source_row_index,column_0,column_1
+0,Loại tài sản bảo đảm,Tỷ lệ khấu trừ tối đa
+1,"(a) Số dư tiền gửi, chứng chỉ tiền gửi của khách hàng bằng Đồng Việt Nam tại chính Ngân hàng",100%
+2,"(b) Trái phiếu Chính phủ, vàng miếng theo quy định của pháp luật về hoạt động kinh doanh vàng; số dư tiền gửi, chứng chỉ tiền gửi của khách hàng bằng ngoại tệ tại chính Ngân hàng",95%
+3,"(c) Trái phiếu chính quyền địa phương, trái phiếu được Chính phủ bảo lãnh; công cụ chuyển nhượng, ký phiếu, tín phiếu, trái phiếu do chính Ngân hàng phát hành; số dư tiền gửi, chứng chỉ tiền gửi, ký phiếu, tín phiếu do TCTD, chi nhánh ngân hàng nước ngoài khác phát hành:Co thời hạn còn lại dưới 1 nămCó thời hạn còn lại từ 1 năm đến 5 nămCó thời hạn còn lại trên 5 năm",95%85%80%
+4,"(d) Chứng khoán do các TCTD khác phát hành được niêm yết trên Sở giao dịch chứng khoán (""SGDCK"")",70%
+5,(e) Chứng khoán do doanh nghiệp (trừ TCTD) phát hành được niêm yết trên SGDCK,65%
+6,"(f) Chứng khoán chưa được niêm yết trên SGDCK, giấy tờ có giá, trừ các khoản quy định tại điểm (c), do TCTD khác có đăng ký niêm yết chứng khoán trên SGDCK, phát hành;Chứng khoán chưa được niêm yết trên SGDCK, giấy tờ có giá, trừ các khoản quy định tại điểm (c), do TCTD khác không có đăng ký niêm yết chứng khoán trên SGDCK, phát hành",50%30%
+7,"(g) Chứng khoán chưa được niêm yết trên SGDCK, giấy tờ có giá do doanh nghiệp có đăng ký niêm yết chứng khoán trên SGDCK phát hành;Chứng khoán chưa được niêm yết trên SGDCK, giấy tờ có giá do doanh nghiệp không có đăng ký niêm yết chứng khoán trên SGDCK phát hành",30%10%
+8,(h) Bát động sản,50%
+9,(i) Các loại tài sản bảo đảm khác,30%

@@ -1,6 +1,16 @@
 retrieval:
   strategy: hierarchical
+  backend: sqlite_fts5
+  require_retrieval_eligible: true
   report_top_k: 5
   table_top_k: 20
   row_top_k: 30
   final_max_tables: 5
+  fusion:
+    table_weight: 0.40
+    row_weight: 0.60
+  coverage:
+    report_quota_per_slot: 4
+    table_quota_per_slot: 5
+    candidate_pool_per_slot: 50
+    adjacent_table_radius: 1

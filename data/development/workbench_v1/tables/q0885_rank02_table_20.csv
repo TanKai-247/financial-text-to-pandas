@@ -1,0 +1,9 @@
+﻿__source_row_index,column_0,column_1,column_2
+0,,Số cuối năm%/năm,Số đầu năm%/năm
+1,Đối với tiền gửi của khách hàng,,
+2,Tiền gửi bằng VND không kỳ hạn và có kỳ hạn dưới 12 tháng,"3,00","3,00"
+3,Tiền gửi bằng VND có kỳ hạn từ 12 tháng trở lên,"1,00","1,00"
+4,Tiền gửi bằng ngoại tệ không kỳ hạn và có kỳ hạn dưới 12 tháng,"8,00","8,00"
+5,Tiền gửi bằng ngoại tệ có kỳ hạn từ 12 tháng trở lên,"6,00","6,00"
+6,Đối với tiền gửi của các TCTD nước ngoài,,
+7,Tiền gửi bằng ngoại tệ,"1,00","1,00"

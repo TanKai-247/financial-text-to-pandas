@@ -1,0 +1,11 @@
+dataset:
+  name: AIGuruTinix/ViFinQA
+  root_dir: data/vifinqa
+  questions_file: questions/questions.jsonl
+  companies_file: code_stock.csv
+  reports_glob: financial_statements/*/*/*/*.txt
+
+baseline:
+  include_comparison_year_report: true
+  max_candidate_reports: 100
+  retrieval_top_k: 10

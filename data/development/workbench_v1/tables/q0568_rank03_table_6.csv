@@ -1,0 +1,11 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,,Mã số,Thuyết minh,2021 Nghìn VND,2020 Nghìn VND
+1,Doanh thu hoạt động tài chính,21,13,280.995.953,306.449.356
+2,Chi phí tài chính,22,14,272.008.141,299.550.094
+3,Chi phí quản lý doanh nghiệp,26,,8.148.738,5.428.920
+4,Lợi nhuận thuần từ hoạt động kinh doanh (30 = 21 - 22 - 26),30,,839.074,1.470.342
+5,Thu nhập khác,31,,-,501.547
+6,Kết quả từ các hoạt động khác (40 = 31),,,-,501.547
+7,Lợi nhuận kế toán trước thuế (50 = 30 + 40),50,,839.074,1.971.889
+8,Chi phí thuế TNDN hiện hành,51,15,328.916,(5.953.260)
+9,Lợi nhuận sau thuế TNDN (60 = 50 - 51),60,,510.158,7.925.149

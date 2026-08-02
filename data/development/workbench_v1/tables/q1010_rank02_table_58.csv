@@ -1,0 +1,10 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4,column_5,column_6,column_7
+0,Chỉ tiêu,Quá hạn,Quá hạn,Trong hạn,Trong hạn,Trong hạn,Trong hạn,Tổng
+1,Chỉ tiêu,Trên 3 tháng,Đến 3 tháng,Đến 1 tháng,Từ 1 - 3 tháng,Từ 3 - 12 tháng,Trên 1 năm,Tổng
+2,"Tiền mặt, vàng bạc, đá quỹ",-,-,297.561,-,-,-,297.561
+3,Tiền gói tại ngân hàng Nhà nước,-,-,1.550.785,-,-,-,1.550.785
+4,"Tiền, vàng gói tại và cho vay các TCTD khác (*)",-,-,12.114.277,-,-,-,12.114.277
+5,Các công cụ tài chính phải sinh và các tài sản tài chính khác (*),-,-,23.615,2.396,12.562,-,38.573
+18,Các khoản nợ khác,-,-,571.266,506.791,874.436,75.717,2.028.209
+19,Tổng Nợ phải trả,-,-,26.572.468,16.173.829,36.177.264,6.414.860,85.338.420
+20,Mức chênh thanh khoản ròng,380.495,612.217,(7.284.759),(12.824.048),(24.276.663),48.606.319,5.213.560

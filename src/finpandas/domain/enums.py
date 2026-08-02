@@ -1,5 +1,3 @@
-
-
 from enum import StrEnum
 
 
@@ -14,6 +12,7 @@ class ReportType(StrEnum):
 class ReportScope(StrEnum):
     CONSOLIDATED = "consolidated"
     SEPARATE = "separate"
+    AGGREGATED = "aggregated"
     UNKNOWN = "unknown"
 
 

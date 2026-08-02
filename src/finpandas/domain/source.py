@@ -1,5 +1,3 @@
-
-
 from dataclasses import dataclass
 
 
@@ -28,6 +26,4 @@ class SourceSpan:
             raise ValueError("start_line must be at least 1.")
 
         if self.end_line < self.start_line:
-            raise ValueError(
-                "end_line must be greater than or equal to start_line."
-            )
+            raise ValueError("end_line must be greater than or equal to start_line.")

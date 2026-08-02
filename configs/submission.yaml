@@ -6,3 +6,12 @@ project:
 
 logging:
   level: WARNING
+
+submission:
+  json_name: submission.json
+  table_reference_style: labeled
+  table_index_base: 1
+  result_variable: result
+  absolute_tolerance: 0.01
+  require_all_questions: true
+  evidence_encoding: utf-8-sig

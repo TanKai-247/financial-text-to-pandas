@@ -4,19 +4,16 @@ A modular Python project for retrieving financial tables from Vietnamese financi
 
 ## Current milestone
 
-**Milestone 1 — Repository and package scaffold**
+**ViFinQA deterministic retrieval baseline**
 
-The repository currently provides:
+The repository can read the public `AIGuruTinix/ViFinQA` layout, derive report metadata
+from paths, split OCR pages, convert inline HTML tables to DataFrames, retain page/line
+provenance, parse basic Vietnamese question intent, normalize common financial number
+formats, and retrieve tables with an in-memory BM25 baseline.
 
-- a `src/`-based Python package;
-- separate modules for parsing, retrieval, planning, execution, and evaluation;
-- environment configurations;
-- unit and integration test folders;
-- Docker and continuous integration foundations;
-- ignored directories for raw data, indexes, outputs, and model artifacts;
-- a health-check command proving that the package installs correctly.
-
-Domain models and component interfaces are intentionally reserved for Milestones 2 and 3.
+Answer generation and benchmark evaluation are not implemented yet. The public dataset
+contains questions and OCR reports, but no answers, gold evidence, executable programs,
+or normalized table CSVs.
 
 ## Requirements
 
@@ -32,6 +29,76 @@ Domain models and component interfaces are intentionally reserved for Milestones
 python scripts/bootstrap.py
 python -m finpandas check
 ```
+
+## ViFinQA data
+
+Place the public release at `data/vifinqa` (or pass a different path):
+
+```text
+data/vifinqa/
+├── code_stock.csv
+├── questions/questions.jsonl
+└── financial_statements/TICKER/YEAR/DOCUMENT/DOCUMENT_extracted.txt
+```
+
+Validate the corpus and run the retrieval baseline:
+
+```bash
+python -m finpandas catalog --data-root data/vifinqa
+python -m finpandas profile-questions --data-root data/vifinqa \
+  --output outputs/profiles/questions.json
+python -m finpandas build-corpus --data-root data/vifinqa \
+  --output-root data/processed/vifinqa_corpus
+python -m finpandas audit-corpus \
+  --database data/processed/vifinqa_corpus/corpus.sqlite \
+  --output outputs/audits/corpus.json
+python -m finpandas build-bm25-index \
+  --corpus-database data/processed/vifinqa_corpus/corpus.sqlite \
+  --output-root data/indexes/vifinqa_bm25
+python -m finpandas retrieve-corpus --data-root data/vifinqa \
+  --corpus-database data/processed/vifinqa_corpus/corpus.sqlite \
+  --index-database data/indexes/vifinqa_bm25/index.sqlite --question-id 1
+python -m finpandas create-dev-set --data-root data/vifinqa \
+  --output data/development/retrieval_annotations.json --sample-size 150 --seed 17
+python -m finpandas validate-dev-set --data-root data/vifinqa \
+  --corpus-database data/processed/vifinqa_corpus/corpus.sqlite \
+  --annotations data/development/retrieval_annotations.json
+python -m finpandas build-annotation-workbench --data-root data/vifinqa \
+  --corpus-database data/processed/vifinqa_corpus/corpus.sqlite \
+  --index-database data/indexes/vifinqa_bm25/index.sqlite \
+  --annotations data/development/retrieval_annotations.json \
+  --output-root data/development/workbench_v1
+python -m finpandas serve-annotation-workbench \
+  --bundle-root data/development/workbench_v1 --port 8765
+python -m finpandas parse-report path/to/DOCUMENT_extracted.txt
+python -m finpandas retrieve --data-root data/vifinqa --question-id 1 --top-k 10
+python -m finpandas answer-lookup --data-root data/vifinqa --question-id 1
+python -m finpandas answer-planned --data-root data/vifinqa \
+  --corpus-database data/processed/vifinqa_corpus/corpus.sqlite \
+  --index-database data/indexes/vifinqa_bm25/index.sqlite --question-id 848
+python -m finpandas build-submission --data-root data/vifinqa \
+  --corpus-database data/processed/vifinqa_corpus/corpus.sqlite \
+  --index-database data/indexes/vifinqa_bm25/index.sqlite \
+  --build-root outputs/submission_build \
+  --output-path outputs/submissions/submission.zip --resume
+python -m finpandas validate-submission outputs/submissions/submission.zip \
+  --data-root data/vifinqa
+```
+
+See [docs/submission.md](docs/submission.md) for the dashboard JSON/ZIP contract,
+evidence export API, table-reference policy, and local preflight guarantees.
+See [docs/answering.md](docs/answering.md) for schema linking, supported financial
+operations, compiler guarantees, and current limitations.
+See [docs/coverage_planning.md](docs/coverage_planning.md) for per-entity/year evidence
+quotas, adjacent-table completion, multi-table linking, and calculation planning.
+See [docs/annotation_workbench.md](docs/annotation_workbench.md) for evidence-assisted
+human review and safe annotation import.
+See [docs/annotation_web_ui.md](docs/annotation_web_ui.md) for the loopback-only local
+review interface.
+See [docs/question_profiler.md](docs/question_profiler.md) for the deterministic
+question-profile artifact and interpretation of routing flags.
+See [docs/parser_hardening.md](docs/parser_hardening.md) for malformed-span repair,
+quality flags, and numeric retrieval eligibility.
 
 ### Make
 
@@ -84,4 +151,5 @@ docker/               Container definition
 
 ## Next milestone
 
-Implement domain models for reports, tables, cells, query intent, retrieval candidates, program plans, execution results, and predictions.
+Persist normalized tables and row chunks, add retrieval evaluation when labels are
+available, then implement schema linking and constrained program execution.

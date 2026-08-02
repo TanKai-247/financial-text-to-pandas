@@ -20,6 +20,7 @@ Thumbs.db
 .env
 
 # Large or generated data
+data/vifinqa/
 data/raw/*
 !data/raw/reports/
 data/raw/reports/*

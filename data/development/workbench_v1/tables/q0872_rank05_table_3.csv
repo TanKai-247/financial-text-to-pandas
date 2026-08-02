@@ -1,0 +1,15 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,STT,Chỉ tiêu,Thuyết minh,Tại 31/12/2024,Tại 31/12/2023
+1,A -,TÀI SẢN,,,
+2,I,"Tiền mặt, vàng bạc, đá quý",V.1,4.360,1.546
+3,II,Tiền gửi tại ngân hàng Nhà nước Việt Nam ('NHNN'),V.2,497.213,1.304.924
+4,III,Tiền gửi và cho vay các TCTD khác,V.3,4.891.725,9.956.408
+5,1.,Tiền gửi tại các TCTD khác,V.3.1,4.891.725,9.035.288
+18,2.,Dự phòng giảm giá đầu tư dài hạn,,(55.510),(8.586)
+19,IX,Tài sản cố định,,65.309,75.862
+20,1.,Tài sản cố định hữu hình,V.10,23.642,28.468
+21,a.,Nguyên giá,,107.534,108.382
+22,b.,Giá trị hao mòn lũy kế,,(83.892),(79.914)
+23,2.,Tài sản cố định vô hình,V.11,41.667,47.394
+24,a.,Nguyên giá,,99.074,96.377
+25,b.,Giá trị hao mòn lũy kế,,(57.407),(48.983)

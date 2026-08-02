@@ -1,5 +1,3 @@
-
-
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -31,6 +29,9 @@ class CellReference:
     raw_value: Any
     normalized_value: float | int | str | None
 
+    row_index: int | None = None
+    column_index: int | None = None
+
     unit: str | None = None
     period: str | None = None
 
@@ -50,8 +51,11 @@ class CellReference:
         if not self.column_label.strip():
             raise ValueError("column_label must not be empty.")
 
-        if (
-            self.confidence is not None
-            and not 0 <= self.confidence <= 1
-        ):
+        if self.row_index is not None and self.row_index < 0:
+            raise ValueError("row_index must be non-negative.")
+
+        if self.column_index is not None and self.column_index < 0:
+            raise ValueError("column_index must be non-negative.")
+
+        if self.confidence is not None and not 0 <= self.confidence <= 1:
             raise ValueError("confidence must be between 0 and 1.")

@@ -1,6 +1,3 @@
-
-
-
 class FinPandasError(Exception):
     """Lớp lỗi gốc của hệ thống."""
 
@@ -42,4 +39,8 @@ class ExecutionTimeoutError(FinPandasError):
 
 
 class ResultValidationError(FinPandasError):
+    pass
+
+
+class SubmissionValidationError(FinPandasError):
     pass

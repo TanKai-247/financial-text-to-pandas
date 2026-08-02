@@ -1,0 +1,315 @@
+"""Coverage-aware retrieval over ticker, year, scope, and metric slots."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from finpandas.domain.enums import OperationType, ReportScope
+from finpandas.domain.questions import QueryIntent, Question
+from finpandas.domain.reports import ExtractedTable
+from finpandas.domain.retrieval import RetrievalCandidate
+from finpandas.query_understanding import (
+    MetricRequirement,
+    extract_metric_requirements,
+    fold_text,
+    fold_tokens,
+)
+from finpandas.retrieval.corpus_bm25 import HierarchicalBM25Retriever
+from finpandas.storage import CorpusStore
+
+
+@dataclass(frozen=True, slots=True)
+class EvidenceSlot:
+    """A required evidence partition that receives its own retrieval quota."""
+
+    slot_id: str
+    ticker: str | None
+    requested_year: int | None
+    scope: ReportScope
+    requirement: MetricRequirement
+
+    @property
+    def useful_years(self) -> tuple[int, ...]:
+        if self.requested_year is None:
+            return ()
+        return (self.requested_year, self.requested_year + 1)
+
+
+@dataclass(frozen=True, slots=True)
+class SlotEvidence:
+    slot: EvidenceSlot
+    report_ids: tuple[str, ...]
+    table_candidates: tuple[RetrievalCandidate, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class CoverageSearchResult:
+    """Merged evidence while preserving the candidates assigned to every slot."""
+
+    slots: tuple[SlotEvidence, ...]
+    report_ids: tuple[str, ...]
+    table_candidates: tuple[RetrievalCandidate, ...]
+
+    @property
+    def covered_slot_count(self) -> int:
+        return sum(bool(item.table_candidates) for item in self.slots)
+
+
+def build_evidence_slots(question: Question, intent: QueryIntent) -> tuple[EvidenceSlot, ...]:
+    """Build the Cartesian evidence obligations for direct scalar calculations."""
+    tickers: tuple[str | None, ...] = tuple(intent.tickers) or (None,)
+    years: tuple[int | None, ...] = tuple(int(value) for value in intent.periods) or (None,)
+    requirements = extract_metric_requirements(question, intent)
+    slots: list[EvidenceSlot] = []
+    for ticker in tickers:
+        for requirement in requirements:
+            requirement_years: tuple[tuple[int | None, MetricRequirement], ...]
+            if (
+                intent.operation in {OperationType.ROE, OperationType.ROA}
+                and requirement.name in {"equity", "assets"}
+                and len(years) == 1
+                and years[0] is not None
+            ):
+                current_year = years[0]
+                requirement_years = (
+                    (
+                        current_year,
+                        MetricRequirement(f"{requirement.name}_current", requirement.query),
+                    ),
+                    (
+                        current_year - 1,
+                        MetricRequirement(f"{requirement.name}_prior", requirement.query),
+                    ),
+                )
+            else:
+                requirement_years = tuple((year, requirement) for year in years)
+            for slot_year, effective_requirement in requirement_years:
+                slot_id = (
+                    f"ticker={ticker or '*'}|year={slot_year or '*'}|"
+                    f"scope={intent.scope.value}|metric={effective_requirement.name}"
+                )
+                slots.append(
+                    EvidenceSlot(slot_id, ticker, slot_year, intent.scope, effective_requirement)
+                )
+    return tuple(slots)
+
+
+def _table_text(table: ExtractedTable) -> str:
+    frame = table.dataframe
+    context = [
+        value
+        for value in table.metadata.get("context_lines", [])[-8:]
+        if "<table" not in str(value).casefold()
+    ]
+    snippets = [table.title or "", *context]
+    if not getattr(frame, "empty", True):
+        label_column = int(table.metadata.get("row_label_column", 0))
+        label_column = min(max(label_column, 0), frame.shape[1] - 1)
+        snippets.extend(str(value) for value in frame.iloc[:120, label_column].tolist())
+    return fold_text(" ".join(snippets))
+
+
+def _statement_prior(query: str, table_text: str) -> float:
+    tokens = set(fold_tokens(query))
+    if not tokens:
+        return 0.0
+    table_tokens = set(fold_tokens(table_text))
+    overlap = len(tokens & table_tokens) / len(tokens)
+    phrase_bonus = 0.35 if fold_text(query) in table_text else 0.0
+    anchor_groups = (
+        (
+            {"tai", "san", "von", "no", "phai", "tra"},
+            ("tong tai san", "tai san ngan han", "von chu so huu", "nguon von"),
+        ),
+        (
+            {"doanh", "thu", "loi", "nhuan", "gia", "von"},
+            ("doanh thu thuan", "loi nhuan gop", "loi nhuan sau thue"),
+        ),
+        (
+            {"luu", "chuyen", "tien", "co", "tuc"},
+            ("luu chuyen tien", "hoat dong dau tu", "hoat dong kinh doanh"),
+        ),
+    )
+    anchor_bonus = 0.0
+    for query_terms, anchors in anchor_groups:
+        if tokens & query_terms and any(anchor in table_text for anchor in anchors):
+            anchor_bonus = 0.15
+            break
+    return min(1.0, 0.65 * overlap + phrase_bonus + anchor_bonus)
+
+
+def _primary_statement_prior(query: str, table: ExtractedTable) -> float:
+    """Favor early primary statements for statement-level metrics."""
+    folded_query = fold_text(query)
+    table_text = _table_text(table)
+    ordinal = table.table_ordinal if table.table_ordinal is not None else 10_000
+    balance_metrics = (
+        "tong tai san",
+        "von chu so huu",
+        "tai san ngan han",
+        "no ngan han",
+        "no phai tra",
+        "dau tu tai chinh ngan han",
+        "tien va tuong duong tien",
+    )
+    income_metrics = (
+        "doanh thu thuan",
+        "loi nhuan gop",
+        "loi nhuan thuan tu hoat dong kinh doanh",
+        "loi nhuan sau thue",
+    )
+    cash_metrics = ("luu chuyen tien", "tien thu co tuc")
+    balance_anchors = ("tong tai san", "tai san ngan han", "nguon von")
+    income_anchors = ("doanh thu thuan", "loi nhuan ke toan truoc thue")
+    cash_anchors = ("luu chuyen tien thuan", "hoat dong dau tu")
+    if (
+        any(metric in folded_query for metric in balance_metrics)
+        and any(anchor in table_text for anchor in balance_anchors)
+        and ordinal <= 10
+    ):
+        return 1.0
+    if (
+        any(metric in folded_query for metric in income_metrics)
+        and any(anchor in table_text for anchor in income_anchors)
+        and ordinal <= 12
+    ):
+        return 1.0
+    if (
+        any(metric in folded_query for metric in cash_metrics)
+        and any(anchor in table_text for anchor in cash_anchors)
+        and ordinal <= 15
+    ):
+        return 1.0
+    return 0.0
+
+
+class CoverageAwareEvidencePlanner:
+    """Retrieve each evidence obligation independently, then fuse without starvation."""
+
+    def __init__(
+        self,
+        retriever: HierarchicalBM25Retriever,
+        corpus: CorpusStore,
+        *,
+        report_quota: int = 4,
+        table_quota: int = 5,
+        candidate_pool: int = 50,
+        adjacent_radius: int = 1,
+    ) -> None:
+        if min(report_quota, table_quota, candidate_pool) < 1:
+            raise ValueError("Coverage quotas must be positive.")
+        if candidate_pool < table_quota:
+            raise ValueError("candidate_pool must be at least table_quota.")
+        if adjacent_radius < 0:
+            raise ValueError("adjacent_radius must be non-negative.")
+        self.retriever = retriever
+        self.corpus = corpus
+        self.report_quota = report_quota
+        self.table_quota = table_quota
+        self.candidate_pool = candidate_pool
+        self.adjacent_radius = adjacent_radius
+
+    def _rank_slot(self, slot: EvidenceSlot) -> SlotEvidence:
+        search = self.retriever.search(
+            slot.requirement.query,
+            tickers=(slot.ticker,) if slot.ticker else (),
+            years=slot.useful_years,
+            scope=slot.scope,
+            report_top_k=self.report_quota,
+            table_top_k=max(self.candidate_pool, 20),
+            row_top_k=max(self.candidate_pool, 30),
+            final_top_k=self.candidate_pool,
+        )
+        rescored: list[tuple[float, RetrievalCandidate]] = []
+        for candidate in search.table_candidates:
+            table = self.corpus.load_extracted_table(candidate.table_id)
+            semantic = _statement_prior(slot.requirement.query, _table_text(table))
+            fiscal_year = int(table.metadata.get("fiscal_year", 0))
+            year_prior = 0.0
+            if slot.requested_year is not None:
+                year_prior = 1.0 if fiscal_year == slot.requested_year else 0.5
+            primary = _primary_statement_prior(slot.requirement.query, table)
+            score = 0.45 * candidate.score + 0.30 * semantic + 0.10 * year_prior + 0.15 * primary
+            rescored.append((score, candidate))
+        rescored.sort(key=lambda item: (-item[0], item[1].table_id))
+
+        selected: list[RetrievalCandidate] = []
+        seen: set[str] = set()
+        for score, candidate in rescored[: self.table_quota]:
+            selected.append(
+                RetrievalCandidate(
+                    table_id=candidate.table_id,
+                    report_id=candidate.report_id,
+                    score=score,
+                    score_details={
+                        **candidate.score_details,
+                        "coverage_score": score,
+                    },
+                    matched_terms=fold_tokens(slot.requirement.query),
+                )
+            )
+            seen.add(candidate.table_id)
+        if self.adjacent_radius:
+            for parent in tuple(selected):
+                for table_id in self.corpus.adjacent_table_ids(
+                    parent.table_id, radius=self.adjacent_radius
+                ):
+                    if table_id in seen:
+                        continue
+                    table = self.corpus.load_extracted_table(table_id)
+                    semantic = _statement_prior(slot.requirement.query, _table_text(table))
+                    adjacent_score = 0.70 * parent.score + 0.30 * semantic
+                    selected.append(
+                        RetrievalCandidate(
+                            table_id=table_id,
+                            report_id=table.report_id,
+                            score=adjacent_score,
+                            score_details={
+                                "coverage_score": adjacent_score,
+                                "adjacent_expansion": 1.0,
+                            },
+                            matched_terms=fold_tokens(slot.requirement.query),
+                        )
+                    )
+                    seen.add(table_id)
+        selected.sort(key=lambda item: (-item.score, item.table_id))
+        ranked = tuple(
+            RetrievalCandidate(
+                table_id=item.table_id,
+                report_id=item.report_id,
+                score=item.score,
+                rank=rank,
+                score_details=item.score_details,
+                matched_terms=item.matched_terms,
+            )
+            for rank, item in enumerate(selected, 1)
+        )
+        return SlotEvidence(slot, search.report_ids, ranked)
+
+    def search(self, question: Question, intent: QueryIntent) -> CoverageSearchResult:
+        """Plan and retrieve all evidence slots for one question."""
+        slot_results = tuple(
+            self._rank_slot(slot) for slot in build_evidence_slots(question, intent)
+        )
+        reports = tuple(
+            dict.fromkeys(report for result in slot_results for report in result.report_ids)
+        )
+        best_by_table: dict[str, RetrievalCandidate] = {}
+        for result in slot_results:
+            for candidate in result.table_candidates:
+                current = best_by_table.get(candidate.table_id)
+                if current is None or candidate.score > current.score:
+                    best_by_table[candidate.table_id] = candidate
+        merged = sorted(best_by_table.values(), key=lambda item: (-item.score, item.table_id))
+        ranked = tuple(
+            RetrievalCandidate(
+                table_id=item.table_id,
+                report_id=item.report_id,
+                score=item.score,
+                rank=rank,
+                score_details=item.score_details,
+                matched_terms=item.matched_terms,
+            )
+            for rank, item in enumerate(merged, 1)
+        )
+        return CoverageSearchResult(slot_results, reports, ranked)

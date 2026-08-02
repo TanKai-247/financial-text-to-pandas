@@ -1,0 +1,20 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,Mã số,Chỉ tiêu,Thuyết minh,Năm nay,Năm trước
+1,1,2,3,4,5
+2,01,I. LƯU CHUYÊN TIỀN TỪ HOẠT ĐỘNG KINH DOANH,,,
+3,01,1. Lợi nhuận trước thuế,V.20,4.711.407.294,(860.835.276.806)
+4,01,2. Điều chỉnh cho các khoản,,224.942.499.154,1.184.755.992.309
+5,02,- Khấu hao tài sản cố định và BDS đầu tư,V.10; V.11;V.12; V.17,211.063.175.937,211.964.618.666
+28,25,5. Tiền chỉ đầu tư góp vốn vào đơn vị khác,,-,(235.700.000.000)
+29,26,6. Tiền thu hồi đầu tư góp vốn vào đơn vị khác,,158.193.505.700,17.000.000.000
+30,27,"7. Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia",,189.905.285.593,121.792.204.258
+31,30,Lưu chuyển tiền thuần từ hoạt động đầu tư,,(13.764.136.592),(214.404.799.933)
+32,III. LƯU CHUYÊN TIỀN TỪ HOẠT ĐỘNG TÀI CHÍNH,III. LƯU CHUYÊN TIỀN TỪ HOẠT ĐỘNG TÀI CHÍNH,III. LƯU CHUYÊN TIỀN TỪ HOẠT ĐỘNG TÀI CHÍNH,III. LƯU CHUYÊN TIỀN TỪ HOẠT ĐỘNG TÀI CHÍNH,III. LƯU CHUYÊN TIỀN TỪ HOẠT ĐỘNG TÀI CHÍNH
+33,31,"1. Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu",,-,-
+34,32,"2. Tiền trả lại vốn góp cho các chủ sở hữu, mua lại cổ phiếu của doanh nghiệp đã phát hành",,-,-
+35,33,3. Tiền thu từ đi vay,V.23,55.931.942.154,218.113.168.799
+36,34,4. Tiền trả nợ gốc vay,V.23,(286.873.087.195),(350.292.008.440)
+37,35,5. Tiền trả nợ gốc thuế tài chính,,-,-
+38,36,"6. Cổ tức, lợi nhuận đã trả cho chủ sở hữu",V.26,(269.010.000),-
+39,40,Lưu chuyển tiền thuần từ hoạt động tài chính,,(231.210.155.041),(132.178.839.641)
+40,50,Lưu chuyển tiền thuần trong kỳ (20+30+40),,7.002.202.127,(31.590.937.698)

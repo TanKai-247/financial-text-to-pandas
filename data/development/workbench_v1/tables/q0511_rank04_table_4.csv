@@ -1,0 +1,10 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4,column_5
+0,CHỈ TIÊU,CHỈ TIÊU,Mã số,Thuyết minh,Năm nay,Năm trước
+1,1.,Doanh thu bán hàng và cung cấp dịch vụ,01,,7.757.075.543.739,9.395.359.665.641
+2,2.,Các khoản giảm trừ doanh thu,02,,73.534.335.681,98.248.115.232
+3,3.,Doanh thu thuần về bán hàng và cung cấp dịch vụ (10=01-02),10,27,7.683.541.208.058,9.297.111.550.409
+4,4.,Giá vốn hàng bán và cung cấp dịch vụ,11,27,6.281.448.254.606,7.397.640.258.893
+5,5.,Lợi nhuận gộp về bán hàng và cung cấp dịch vụ (20=10-11),20,,1.402.092.953.452,1.899.471.291.516
+20,18.1.,Lợi nhuận sau thuế của Công ty mẹ,61,,377.703.325.589,699.593.467.601
+21,18.2.,Lợi nhuận sau thuế của cổ đông không kiểm soát,62,,11.156.546.070,12.880.733.113
+22,19.,Lãi cơ bản trên cổ phiếu,70,33,"030316548,863",1.455

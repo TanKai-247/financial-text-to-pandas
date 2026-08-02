@@ -1,5 +1,3 @@
-
-
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -27,7 +25,4 @@ class ProgramPlan:
 
     @property
     def referenced_table_ids(self) -> set[str]:
-        return {
-            reference.table_id
-            for reference in self.inputs.values()
-        }
+        return {reference.table_id for reference in self.inputs.values()}

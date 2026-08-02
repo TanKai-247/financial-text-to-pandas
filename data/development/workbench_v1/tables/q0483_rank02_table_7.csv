@@ -1,0 +1,21 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,Mã số,CHỈ TIÊU,Thuyết minh,Năm 2020,Năm 2019
+1,Mã số,CHỈ TIÊU,Thuyết minh,VND,VND
+2,,I. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG KINH DOANH,I. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG KINH DOANH,I. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG KINH DOANH,I. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG KINH DOANH
+3,01,Lợi nhuận trước thuế,,143.086.522.050,66.195.988.148
+4,01,Điều chỉnh cho các khoản,,,
+5,02,Khấu hao tài sản cố định và bất động sản đầu,,3.356.955.453,3.588.358.250
+8,05,"Lãi, lỗ từ hoạt động đầu tư",,(276.702.637.667),(590.291.674.801)
+9,06,Chi phí lãi vay,,28.509.037.441,116.195.958.048
+10,08,Lợi nhuận từ hoạt động kinh doanh trước thay đổi vốn lưu động,,(57.829.560.763),(65.847.048.669)
+11,09,"Tăng, giảm các khoản phải thu",,1.195.068.647.647,(330.503.312.427)
+12,10,"Tăng, giảm hàng tồn kho",,12.646.004.374,925.112.149
+16,15,Thuế thu nhập doanh nghiệp đã nộp,,-,(28.144.743.461)
+17,17,Tiền chi khác cho hoạt động kinh doanh,,(6.427.900.689),(4.817.990.081)
+18,20,Lưu chuyển tiền thuần từ hoạt động kinh doanh,,1.114.474.607.676,(615.344.110.765)
+19,,II. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG ĐẦU TƯ,II. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG ĐẦU TƯ,II. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG ĐẦU TƯ,II. LƯU CHUYỀN TIỀN TỪ HOẠT ĐỘNG ĐẦU TƯ
+20,21,"Tiền chỉ để mua sắm, xây dựng tài sản cố định và các tài sản dài hạn khác",,(1.409.984.010),(1.726.179.445)
+21,22,"Tiền thu từ thanh lý, nhượng bán tài sản cố định và các tài sản dài hạn khác",,274.800.000,-
+25,26,Tiền thu hồi đầu tư góp vốn vào đơn vị khác,,-,203.015.040.000
+26,27,"Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia",,293.687.711.253,539.249.332.075
+27,30,Lưu chuyển tiền thuần từ hoạt động đầu tư,,169.713.431.132,732.792.924.870

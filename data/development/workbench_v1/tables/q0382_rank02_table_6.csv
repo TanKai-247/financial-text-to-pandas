@@ -1,0 +1,14 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4,column_5
+0,STT,CHỈ TIÊU,Mã số,Thuyết minh,Năm nay,Năm trước
+1,1.,Doanh thu bán hàng và cung cấp dịch vụ,01,VI.01,11.525.972.481,18.247.720.141
+2,2.,Các khoản giảm trừ doanh thu,02,,-,-
+3,3.,Doanh thu thuần về bán hàng và cung cấp dịch vụ,10,,11.525.972.481,18.247.720.141
+4,4.,Giá vốn hàng bán,11,VI.02,8.134.814.524,14.066.535.599
+5,5.,Lợi nhuận gộp về bán hàng và cung cấp dịch vụ,20,,3.391.157.957,4.181.184.542
+6,6.,Doanh thu hoạt động tài chính,21,VI.03,1.898.056.776,1.000.806.496
+7,7.,Chi phí tài chính,22,VI.04,(55.468.852.126),(31.037.284.700)
+9,8.,Chi phí bán hàng,25,,-,-
+10,9.,Chi phí quản lý doanh nghiệp,26,VI.07,8.484.073.267,15.539.977.070
+11,10.,Lợi nhuận thuần từ hoạt động kinh doanh,30,,52.273.993.592,20.679.298.668
+12,11.,Thu nhập khác,31,VI.05,9.230.165.342,3.099.651.442
+13,12.,Chi phí khác,32,VI.06,2.370.057.037,316.782.331

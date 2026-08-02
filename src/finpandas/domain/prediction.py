@@ -1,5 +1,3 @@
-
-
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -45,10 +43,7 @@ class Prediction:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        if (
-            self.confidence is not None
-            and not 0 <= self.confidence <= 1
-        ):
+        if self.confidence is not None and not 0 <= self.confidence <= 1:
             raise ValueError("confidence must be between 0 and 1.")
 
 

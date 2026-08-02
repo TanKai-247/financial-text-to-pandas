@@ -1,0 +1,14 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,,Mã số,Thuyết minh,31/12/2019 VND,1/1/2019 VND
+1,NGUỒN VỐN,NGUỒN VỐN,NGUỒN VỐN,NGUỒN VỐN,NGUỒN VỐN
+2,NỘ PHẢI TRẢ (300 = 310 + 330),300,,8.062.640.263.873,6.171.592.731.916
+3,Nợ ngắn hạn,310,,7.743.867.535.929,5.917.949.750.813
+4,Phải trả người bán ngắn hạn,311,17,1.098.800.884.640,996.132.919.346
+5,Người mua trả tiền trước,312,,42.571.451.835,48.883.742.075
+25,Chênh lệch tỷ giá hối đoái,417,,13.597.433.276,5.398.307.899
+26,Quỹ đầu tư phát triển,418,,22.731.972.844,22.731.972.844
+27,Lợi nhuận sau thuế chưa phân phối,421,,3.244.394.137.086,1.962.584.222.892
+28,- Lợi nhuận sau thuế chưa phân phối lũy kế đến cuối năm trước,421a,,,
+29,- Lợi nhuận sau thuế chưa phân phối năm nay/năm trước,421b,,3.244.394.137.086,1.962.584.222.892
+30,Lợi ích cổ đông không kiểm soát,429,,247.026.608.088,224.733.821.437
+31,TỔNG NGUỒN VỐN (440 = 300 + 400),440,,20.469.607.311.898,17.052.805.203.719

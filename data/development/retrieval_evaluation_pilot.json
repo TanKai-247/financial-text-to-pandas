@@ -1,0 +1,72 @@
+{
+  "annotation_schema_version": "1.0",
+  "evaluated_questions": 20,
+  "failures": [
+    {
+      "question_id": 152,
+      "relevant_table_ids": [
+        "SGB_financial_statements_2023_consolidated|table_4"
+      ],
+      "retrieved_table_ids": [
+        "SGB_financial_statements_2024_consolidated|table_67",
+        "SGB_financial_statements_2024_consolidated|table_73",
+        "SGB_financial_statements_2024_consolidated|table_72",
+        "SGB_financial_statements_2023_consolidated|table_70",
+        "SGB_financial_statements_2023_consolidated|table_71",
+        "SGB_financial_statements_2024_consolidated|table_28",
+        "SGB_financial_statements_2023_consolidated|table_28",
+        "SGB_financial_statements_2024_consolidated|table_2",
+        "SGB_financial_statements_2023_consolidated|table_3",
+        "SGB_financial_statements_2024_consolidated|table_63",
+        "SGB_financial_statements_2024_consolidated|table_71",
+        "SGB_financial_statements_2024_consolidated|table_69",
+        "SGB_financial_statements_2023_consolidated|table_61",
+        "SGB_financial_statements_2023_consolidated|table_69",
+        "SGB_financial_statements_2023_consolidated|table_29",
+        "SGB_financial_statements_2024_consolidated|table_29",
+        "SGB_financial_statements_2023_consolidated|table_65",
+        "SGB_financial_statements_2024_consolidated|table_64",
+        "SGB_financial_statements_2023_consolidated|table_36",
+        "SGB_financial_statements_2024_consolidated|table_35"
+      ],
+      "stratum": "lookup|company:one|period:one|scope:consolidated"
+    }
+  ],
+  "latency_ms": {
+    "mean": 735.3137551341206,
+    "p50": 728.9153002202511,
+    "p95": 952.0581001415849
+  },
+  "pending_questions": 129,
+  "report": {
+    "evaluated": 20,
+    "mrr": 0.7308333333333333,
+    "recall_at_k": {
+      "1": 0.4833333333333334,
+      "3": 0.85,
+      "5": 0.9583333333333334
+    }
+  },
+  "row": {
+    "evaluated": 20,
+    "mrr": 0.492172619047619,
+    "recall_at_k": {
+      "1": 0.31666666666666665,
+      "5": 0.65,
+      "10": 0.7,
+      "30": 0.8333333333333333
+    }
+  },
+  "schema_version": "1.1",
+  "skipped_questions": 1,
+  "table": {
+    "evaluated": 20,
+    "mrr": 0.5666666666666667,
+    "recall_at_k": {
+      "1": 0.25,
+      "5": 0.8333333333333333,
+      "10": 0.8833333333333334,
+      "20": 0.8833333333333334
+    }
+  }
+}

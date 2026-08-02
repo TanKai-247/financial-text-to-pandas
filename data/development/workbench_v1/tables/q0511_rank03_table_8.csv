@@ -1,0 +1,14 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,Mã số,CHỈ TIÊU,Thuyết minh,Năm nay,Năm trước
+1,01,1. Doanh thu bán hàng và cung cấp dịch vụ,22.1,8.878.307.231.969,8.850.850.245.919
+2,02,2. Các khoản giảm trừ doanh thu,22.1,(501.870.279.526),(641.893.471.300)
+3,10,3. Doanh thu thuần về bán hàng và cung cấp dịch vụ,22.1,8.376.436.952.443,8.208.956.774.619
+4,11,4. Giá vốn hàng bán và dịch vụ cung cấp,23,(6.973.291.227.574),(6.865.886.954.441)
+5,20,5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ,,1.403.145.724.869,1.343.069.820.178
+17,51,16. Chi phí thuế TNDN hiện hành,28.1,(167.176.001.396),(109.727.818.855)
+18,52,17. Thu nhập (chỉ phí) thuế TNDN hoãn lại,28.1,2.682.366.992,(4.691.763.895)
+19,60,18. Lợi nhuận sau thuế TNDN,,641.440.882.926,485.923.172.689
+20,61,19. Lợi nhuận sau thuế của công ty mẹ,,641.396.790.128,487.592.188.619
+21,62,20. Lợi nhuận (lỗ) sau thuế của cổ đông không kiểm soát,,44.092.798,(1.669.015.930)
+22,70,21. Lãi cơ bản trên cổ phiếu,30,1.681,1.278
+23,71,22. Lãi suy giảm trên cổ phiếu,30,,1.278

@@ -1,0 +1,11 @@
+﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
+0,,Mã số,Thuyết minh,2016 VND,2015 VND
+1,LU'U CHUYÊN TIÊN TỪ HOẠT ĐỘNG ĐẦU TƯ,LU'U CHUYÊN TIÊN TỪ HOẠT ĐỘNG ĐẦU TƯ,LU'U CHUYÊN TIÊN TỪ HOẠT ĐỘNG ĐẦU TƯ,LU'U CHUYÊN TIÊN TỪ HOẠT ĐỘNG ĐẦU TƯ,LU'U CHUYÊN TIÊN TỪ HOẠT ĐỘNG ĐẦU TƯ
+2,Tiền chi mua tài sản cố định và tài sản dài hạn khác,21,,(1.141.612.752.349),(1.067.841.221.053)
+3,Tiền thu từ thanh lý tài sản cố định và tài sản dài hạn khác,22,,50.326.954.998,44.000.581.044
+4,Tiền chi gửi có kỳ hạn,23,,(1.448.667.704.487),(1.309.442.450.000)
+5,Tiền chi mua công cụ nợ của đơn vị khác,23,,-,(190.000.000.000)
+23,Tiền và các khoản tương đương tiền đầu năm,60,,1.358.682.600.684,1.527.875.428.216
+24,Ảnh hưởng của thay đổi tỷ giá hối đoái đối với tiền và các khoản tương đương tiền,61,,(35.888.530),(2.278.224.319)
+25,Chênh lệch do quy đổi tiên tệ,62,,(6.221.951.608),4.918.411.050
+26,Tiền và các khoản tương đương tiền cuối năm (70 = 50 + 60 + 61 + 62),70,5,655.423.095.436,1.358.682.600.684
