@@ -33,7 +33,7 @@ def test_record_exports_replayable_evidence(tmp_path: Path) -> None:
         tmp_path,
     )
     assert record.relevant_docs == ("report.txt",)
-    assert record.relevant_tables == ("report.txt|table_4",)
+    assert record.relevant_tables == ("report.txt|3",)
     assert (tmp_path / record.evidence[0].csv_path).is_file()
 
 

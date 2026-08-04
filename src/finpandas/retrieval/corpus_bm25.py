@@ -380,9 +380,21 @@ class HierarchicalBM25Retriever:
                 SELECT report_id, -bm25(report_fts) AS score FROM report_fts
                 WHERE {report_where} ORDER BY bm25(report_fts), report_id LIMIT ?
                 """,
-                [expression, *filter_parameters, report_top_k],
+                [expression, *filter_parameters, max(10, report_top_k * 3)],
             ).fetchall()
-            report_ids = tuple(str(row["report_id"]) for row in report_rows)
+            scored_reports = []
+            for row in report_rows:
+                rid = str(row["report_id"])
+                rscore = float(row["score"])
+                if scope == ReportScope.CONSOLIDATED and "consolidated" in rid:
+                    rscore *= 1.30
+                elif scope == ReportScope.SEPARATE and "separate" in rid:
+                    rscore *= 1.30
+                elif scope == ReportScope.UNKNOWN and "consolidated" in rid:
+                    rscore *= 1.15
+                scored_reports.append((rscore, rid))
+            scored_reports.sort(key=lambda item: (-item[0], item[1]))
+            report_ids = tuple(rid for _, rid in scored_reports[:report_top_k])
             if not report_ids:
                 return HierarchicalSearchResult(0, 0, (), (), ())
 
@@ -437,8 +449,13 @@ class HierarchicalBM25Retriever:
                 INDEX_CONFIG["table_weight"] * normalized_table
                 + INDEX_CONFIG["row_weight"] * normalized_row
             )
+            report_id_str = report_by_table[table_id]
+            if scope == ReportScope.CONSOLIDATED and "consolidated" in report_id_str:
+                score *= 1.20
+            elif scope == ReportScope.SEPARATE and "separate" in report_id_str:
+                score *= 1.20
             combined.append(
-                (score, table_id, report_by_table[table_id], table_score, row_scores[table_id])
+                (score, table_id, report_id_str, table_score, row_scores[table_id])
             )
         combined.sort(key=lambda item: (-item[0], item[1]))
         candidates = tuple(

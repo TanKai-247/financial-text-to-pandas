@@ -202,7 +202,7 @@ def _record(
         for table_id, variable in ordered
     )
     relevant_tables = tuple(
-        tables[table_id].identity.benchmark_reference for table_id, _ in ordered
+        tables[table_id].identity.dashboard_reference for table_id, _ in ordered
     )
     relevant_docs = tuple(dict.fromkeys(tables[table_id].report_id for table_id, _ in ordered))
     return SubmissionRecord(
@@ -226,15 +226,28 @@ def _load_checkpoint(path: Path, question: Question, build_root: Path) -> Submis
         references = payload.get("relevant_tables")
         evidence = payload.get("evidence")
         if isinstance(references, list) and isinstance(evidence, list):
-            migrated = []
+            migrated_refs = []
+            migrated_evidence = []
             for reference, item in zip(references, evidence, strict=True):
-                report_id = TableIdentity.parse(str(reference)).report_id
-                csv_path = str(item.get("csv_path", "")) if isinstance(item, dict) else ""
-                match = EVIDENCE_ORDINAL_PATTERN.search(csv_path)
+                identity = TableIdentity.parse(str(reference))
+                report_id = identity.report_id
+                old_csv_path = str(item.get("csv_path", "")) if isinstance(item, dict) else ""
+                match = EVIDENCE_ORDINAL_PATTERN.search(old_csv_path)
                 if match is None:
                     return None
-                migrated.append(TableIdentity(report_id, int(match.group(1))).benchmark_reference)
-            payload["relevant_tables"] = migrated
+                ordinal = int(match.group(1))
+                new_csv_path = f"data/{report_id}_table_{ordinal}.csv"
+                # Physically copy old CSV to new path if needed.
+                new_abs = build_root / Path(*new_csv_path.split("/"))
+                old_abs = build_root / Path(*old_csv_path.split("/"))
+                if not new_abs.is_file() and old_abs.is_file():
+                    new_abs.parent.mkdir(parents=True, exist_ok=True)
+                    new_abs.write_bytes(old_abs.read_bytes())
+                migrated_refs.append(TableIdentity(report_id, ordinal).dashboard_reference)
+                variable = item.get("variable", "df1") if isinstance(item, dict) else "df1"
+                migrated_evidence.append({"variable": variable, "csv_path": new_csv_path})
+            payload["relevant_tables"] = migrated_refs
+            payload["evidence"] = migrated_evidence
         record = SubmissionRecord.from_dict(payload)
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return None

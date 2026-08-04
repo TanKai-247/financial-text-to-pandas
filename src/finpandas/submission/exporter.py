@@ -31,10 +31,10 @@ def export_table_evidence(
     ordinal = table.table_ordinal
     if ordinal is None:
         raise SubmissionValidationError("Cannot export a table without a source ordinal.")
-    safe_variable = SAFE_NAME_PATTERN.sub("_", variable)
+    report_id = table.identity.report_id
     evidence = SubmissionEvidence(
         variable=variable,
-        csv_path=f"data/q{question_id:04d}_{safe_variable}_table_{ordinal}.csv",
+        csv_path=f"data/{report_id}_table_{ordinal}.csv",
     )
     destination = Path(output_root) / Path(*evidence.csv_path.split("/"))
     destination.parent.mkdir(parents=True, exist_ok=True)

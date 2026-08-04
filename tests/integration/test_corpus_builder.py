@@ -66,7 +66,7 @@ def test_corpus_builder_persists_three_layers_and_resumes(tmp_path: Path) -> Non
             """
         ).fetchone()
     assert table is not None
-    assert table[0] == f"{report_id}|table_1"
+    assert table[0] == f"{report_id}|table_0"
     assert len(table[1]) == 64
     assert table[2].startswith("<table>")
     assert "explicit_header_cells" in table[3]

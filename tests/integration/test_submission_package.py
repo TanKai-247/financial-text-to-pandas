@@ -32,7 +32,7 @@ def _build(tmp_path: Path, *, answer: float = 10.0, query: str | None = None) ->
         question="Doanh thu là bao nhiêu?",
         answer=answer,
         relevant_docs=("DOC",),
-        relevant_tables=("DOC|table_1",),
+        relevant_tables=("DOC|0",),
         evidence=(evidence,),
         pandas_query=query or default_query,
     )
@@ -47,10 +47,10 @@ def test_submission_archive_is_self_contained_and_reproducible(tmp_path: Path) -
     with zipfile.ZipFile(archive) as package:
         assert set(package.namelist()) == {
             "submission.json",
-            "data/q0001_df1_table_0.csv",
+            "data/DOC_table_0.csv",
         }
         payload = json.loads(package.read("submission.json"))
-        assert payload[0]["relevant_tables"] == ["DOC|table_1"]
+        assert payload[0]["relevant_tables"] == ["DOC|0"]
 
     report = grade_submission_archive(
         str(archive), expected_questions=[Question(1, "Doanh thu là bao nhiêu?")]
@@ -74,14 +74,14 @@ def test_local_grader_rejects_unsafe_query(tmp_path: Path) -> None:
     assert report.failures[0].code == "UnsafeCodeError"
 
 
-def test_submission_contract_rejects_zero_based_table_reference() -> None:
-    with pytest.raises(SubmissionValidationError, match=r"REPORT\|table_N"):
+def test_submission_contract_rejects_benchmark_table_reference() -> None:
+    with pytest.raises(SubmissionValidationError, match=r"REPORT\|N"):
         SubmissionRecord(
             id=1,
             question="Doanh thu?",
             answer=10.0,
             relevant_docs=("DOC",),
-            relevant_tables=("DOC|0",),
+            relevant_tables=("DOC|table_0",),
             evidence=(SubmissionEvidence("df1", "data/test.csv"),),
             pandas_query="result = float(10)",
         )

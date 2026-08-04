@@ -12,7 +12,9 @@ from finpandas.domain.reports import ExtractedTable, TableCell
 EMPTY_VALUES = {"", "-", "\u2013", "\u2014", "n/a", "na", "nil"}
 NUMBER_PATTERN = re.compile(r"^[+-]?[0-9][0-9.,\s]*$")
 UNIT_PATTERN = re.compile(
-    r"(?:đơn\s+vị(?:\s+tính)?\s*[:\-]?\s*)?(nghìn|triệu|tỷ)?\s*(?:đồng|vnd)\b",
+    r"(?:(?:đơn\s+vị(?:\s+tính)?|don\s+vi(?:\s+tinh)?|đvt|dvt)\s*[:\-]?\s*)?"
+    r"(nghìn|nghin|ngàn|ngan|triệu|trieu|tỷ|ty|1\.?000\.?000\.?000|1\.?000\.?000|1\.?000)?"
+    r"\s*(?:đồng|dong|vnd|vnđ)\b",
     re.IGNORECASE,
 )
 
@@ -60,8 +62,14 @@ def detect_unit(text: str) -> str | None:
     match = UNIT_PATTERN.search(text)
     if not match:
         return None
-    prefix = (match.group(1) or "").lower()
-    return f"{prefix} đồng".strip()
+    token = (match.group(1) or "").lower().replace(".", "")
+    if token in {"tỷ", "ty", "1000000000"}:
+        return "tỷ đồng"
+    if token in {"triệu", "trieu", "1000000"}:
+        return "triệu đồng"
+    if token in {"nghìn", "nghin", "ngàn", "ngan", "1000"}:
+        return "nghìn đồng"
+    return "đồng"
 
 
 def infer_row_label_column(table: ExtractedTable) -> int:

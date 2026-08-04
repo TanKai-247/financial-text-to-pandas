@@ -32,13 +32,13 @@ def _unit_multiplier(unit: str | None) -> float:
     folded = _fold(unit)
     if "%" in unit or "phan tram" in folded:
         return 1.0
-    if "tram ty" in folded:
+    if "tram ty" in folded or "100.000.000.000" in folded or "100000000000" in folded:
         return 100_000_000_000.0
-    if "ty" in folded:
+    if "ty" in folded or "1000000000" in folded or "1.000.000.000" in folded:
         return 1_000_000_000.0
-    if "trieu" in folded:
+    if "trieu" in folded or "1000000" in folded or "1.000.000" in folded:
         return 1_000_000.0
-    if "nghin" in folded:
+    if "nghin" in folded or "ngan" in folded or "1000" in folded or "1.000" in folded:
         return 1_000.0
     return 1.0
 
@@ -126,12 +126,6 @@ def compile_plan(plan: ProgramPlan, bindings: dict[str, str]) -> CompiledProgram
     values: dict[str, str] = {}
     used_variables: list[str] = []
     used_tables: list[str] = []
-    if _is_monetary(plan.output_unit):
-        missing_units = [name for name, reference in plan.inputs.items() if not reference.unit]
-        if missing_units:
-            raise InvalidProgramPlanError(
-                f"Cannot convert monetary inputs with unknown units: {missing_units}"
-            )
     for index, (name, reference) in enumerate(plan.inputs.items()):
         variable = _validate_reference(name, reference, bindings)
         local = f"value_{index}"
@@ -144,8 +138,15 @@ def compile_plan(plan: ProgramPlan, bindings: dict[str, str]) -> CompiledProgram
                 f"{text} = str({coordinate}).strip()",
                 f'{sign} = -1.0 if {text}.startswith("(") and {text}.endswith(")") else 1.0',
                 f'{clean} = {text}.strip("()").replace("%", "").replace(" ", "")',
-                f'{clean} = {clean}.replace(".", "").replace(",", ".")',
-                f'{local} = 0.0 if {text} in ("-", "\\u2013", "\\u2014", "nil") else '
+                f'if "," in {clean} and "." in {clean}:',
+                f'    {clean} = {clean}.replace(".", "").replace(",", ".") if {clean}.rfind(",") > {clean}.rfind(".") else {clean}.replace(",", "")',
+                f'elif {clean}.count(".") > 1 or {clean}.count(",") > 1:',
+                f'    {clean} = {clean}.replace(".", "").replace(",", "")',
+                f'elif "." in {clean} or "," in {clean}:',
+                f'    _mark = "." if "." in {clean} else ","',
+                f'    _left, _right = {clean}.rsplit(_mark, 1)',
+                f'    {clean} = _left + _right if len(_right) == 3 else _left + "." + _right',
+                f'{local} = 0.0 if not {clean} or {text}.lower() in ("-", "\\u2013", "\\u2014", "nil", "", "n/a", "na") else '
                 f"{sign} * float({clean}) * {_unit_multiplier(reference.unit)!r}",
             ]
         )

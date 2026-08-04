@@ -90,10 +90,10 @@ class SubmissionRecord:
             )
         for reference in self.relevant_tables:
             try:
-                identity = TableIdentity.parse_benchmark(reference)
+                identity = TableIdentity.parse_dashboard(reference)
             except ValueError as error:
                 raise SubmissionValidationError(
-                    f"Table {reference!r} must use evaluator form REPORT|table_N with N >= 1."
+                    f"Table {reference!r} must use evaluator form REPORT|N with N >= 0."
                 ) from error
             if identity.report_id not in self.relevant_docs:
                 raise SubmissionValidationError(

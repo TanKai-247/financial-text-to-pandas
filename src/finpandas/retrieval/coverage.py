@@ -65,11 +65,14 @@ def build_evidence_slots(question: Question, intent: QueryIntent) -> tuple[Evide
         for requirement in requirements:
             requirement_years: tuple[tuple[int | None, MetricRequirement], ...]
             if (
-                intent.operation in {OperationType.ROE, OperationType.ROA}
-                and requirement.name in {"equity", "assets"}
-                and len(years) == 1
-                and years[0] is not None
-            ):
+                (
+                    intent.operation in {OperationType.ROE, OperationType.ROA}
+                    and requirement.name in {"equity", "assets"}
+                )
+                or (
+                    intent.operation in {OperationType.GROWTH_RATE, OperationType.DIFFERENCE}
+                )
+            ) and len(years) == 1 and years[0] is not None:
                 current_year = years[0]
                 requirement_years = (
                     (

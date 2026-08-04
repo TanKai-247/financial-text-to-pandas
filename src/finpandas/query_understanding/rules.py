@@ -151,9 +151,20 @@ def parse_query_intent(question: Question | str, companies: dict[str, str]) -> Q
     mentioned = _mentioned_tickers(text, companies)
     tickers = sorted(explicit | mentioned)
 
-    if "cong ty me" in folded or "rieng le" in folded:
+    if (
+        "cong ty me" in folded
+        or "rieng le" in folded
+        or "bctc rieng" in folded
+        or "bao cao rieng" in folded
+        or "rieng cua" in folded
+        or re.search(r"\brieng\b", folded) is not None
+    ):
         scope = ReportScope.SEPARATE
-    elif "hop nhat" in folded:
+    elif (
+        "hop nhat" in folded
+        or "bctc hn" in folded
+        or "bao cao hn" in folded
+    ):
         scope = ReportScope.CONSOLIDATED
     else:
         scope = ReportScope.UNKNOWN
@@ -169,8 +180,24 @@ def parse_query_intent(question: Question | str, companies: dict[str, str]) -> Q
     )
     unit = next((canonical for phrase, canonical in unit_aliases if phrase in text.lower()), None)
     operation = _operation(text)
-    if unit is None and operation == OperationType.RATIO and "ty le" in folded:
+    if unit is None and operation in {
+        OperationType.RATIO,
+        OperationType.GROWTH_RATE,
+        OperationType.ROE,
+        OperationType.ROA,
+        OperationType.PROFIT_MARGIN,
+        OperationType.DEBT_TO_EQUITY,
+    }:
         unit = "%"
+    elif unit is None and operation in {
+        OperationType.LOOKUP,
+        OperationType.SUM,
+        OperationType.AVERAGE,
+        OperationType.MINIMUM,
+        OperationType.MAXIMUM,
+        OperationType.DIFFERENCE,
+    }:
+        unit = "đồng"
     company_names = [companies[ticker] for ticker in tickers if ticker in companies]
     metric_terms = extract_metric_terms(text, [*company_names, *tickers])
     return QueryIntent(

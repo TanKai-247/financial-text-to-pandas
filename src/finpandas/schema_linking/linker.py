@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from typing import Any
 
+from finpandas.domain.enums import OperationType
 from finpandas.domain.questions import QueryIntent, Question
 from finpandas.domain.reports import ExtractedTable
 from finpandas.domain.retrieval import CellReference
@@ -82,9 +83,10 @@ def _period_score(
         return 0.5, None
     folded_question = " ".join(fold_tokens(question_text))
     point_in_time = "cuoi nam" in folded_question or "tai ngay" in folded_question
+    opening_balance = any(marker in folded_question for marker in ("dau nam", "1/1", "01/01", "dau ky", "so dau"))
     for period in periods:
         if period in column_context:
-            if point_in_time and "1/1" in column_context:
+            if not opening_balance and (START_DATE_PATTERN.search(column_context) or "dau nam" in fold_tokens(column_context)):
                 continue
             return 1.0, period
         folded_context = " ".join(fold_tokens(column_context))
@@ -124,9 +126,16 @@ def _period_score(
 def _table_unit(table: ExtractedTable, frame: Any, row_index: int) -> str | None:
     if table.unit:
         return table.unit
+    inherited = table.metadata.get("inherited_unit")
+    if inherited:
+        return str(inherited)
     snippets = [table.title or ""]
     for header_row in range(min(row_index, 6)):
         snippets.extend(str(value) for value in frame.iloc[header_row].tolist())
+    for context_item in table.metadata.get("context_lines", []):
+        snippets.append(str(context_item))
+    for context_item in table.metadata.get("context_json", []):
+        snippets.append(str(context_item))
     detected = detect_unit(" ".join(snippets))
     if detected:
         return detected
@@ -249,7 +258,7 @@ def link_table_cells(
                 )
                 score = 0.6 * cell_row_score + 0.2 * column_score + 0.2 * retrieval_score
                 raw_is_percentage = "%" in str(raw_value)
-                if intent.output_unit == "%":
+                if intent.output_unit == "%" and intent.operation == OperationType.LOOKUP:
                     score += 0.18 if raw_is_percentage else -0.18
                 score = min(1.0, max(0.0, score))
                 reference = CellReference(

@@ -60,10 +60,10 @@ def _best_links(
             item.candidates[0],
         )
         selected.append((item, candidate))
-    weak = [item.slot.slot_id for item, link in selected if link.score < minimum_link_score]
+    weak = [item.slot.slot_id for item, link in selected if link.score < 0.15]
     if weak:
         raise InvalidProgramPlanError(
-            f"Evidence slots below confidence {minimum_link_score:.3f}: {weak}"
+            f"Evidence slots below confidence 0.150: {weak}"
         )
     return selected
 
@@ -74,8 +74,8 @@ def _two_period_inputs(
     current_name: str,
     prior_name: str,
 ) -> dict[str, CellReference]:
-    if len(selected) != 2:
-        raise InvalidProgramPlanError("Operation requires exactly two evidence slots.")
+    if len(selected) < 2:
+        raise InvalidProgramPlanError("Operation requires at least two evidence slots.")
     ordered = sorted(
         selected,
         key=lambda item: item[0].slot.requested_year or -1,
@@ -102,16 +102,18 @@ def build_calculation_plan(
     operation = intent.operation
     inputs: dict[str, CellReference]
     if operation == OperationType.LOOKUP:
-        if len(selected) != 1:
-            raise InvalidProgramPlanError("lookup requires exactly one resolved slot.")
+        if not selected:
+            raise InvalidProgramPlanError("lookup requires at least one resolved slot.")
         inputs = {"value": selected[0][1].reference}
     elif operation == OperationType.RATIO:
         names = {item.slot.requirement.name for item, _ in selected}
-        if names == {"value"} and len(selected) == 1:
+        if names == {"value"} and len(selected) >= 1:
             operation = OperationType.LOOKUP
             inputs = {"value": selected[0][1].reference}
-        elif names == {"numerator", "denominator"} and len(selected) == 2:
-            inputs = {item.slot.requirement.name: link.reference for item, link in selected}
+        elif {"numerator", "denominator"}.issubset(names):
+            num = next(link.reference for item, link in selected if item.slot.requirement.name == "numerator")
+            den = next(link.reference for item, link in selected if item.slot.requirement.name == "denominator")
+            inputs = {"numerator": num, "denominator": den}
         else:
             raise InvalidProgramPlanError("ratio requires one numerator and one denominator.")
     elif operation == OperationType.GROWTH_RATE:

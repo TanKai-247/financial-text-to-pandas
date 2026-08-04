@@ -42,29 +42,29 @@ class TableIdentity:
 
     @property
     def dashboard_reference(self) -> str:
-        """Competition reference using a one-based source-table position."""
-        return f"{self.report_id}|{self.ordinal + 1}"
+        """Competition reference using a source-table position."""
+        return f"{self.report_id}|{self.ordinal}"
 
     @property
     def benchmark_reference(self) -> str:
         """Gold/evaluator representation used by the official ViFinQA codebase."""
-        return f"{self.report_id}|table_{self.ordinal + 1}"
+        return f"{self.report_id}|table_{self.ordinal}"
 
     @classmethod
     def parse_dashboard(cls, value: str) -> TableIdentity:
         """Parse the strict one-based `REPORT|N` competition representation."""
         report_id, separator, position = value.strip().rpartition("|")
-        if not separator or not report_id or not position.isdigit() or int(position) < 1:
+        if not separator or not report_id or not position.isdigit() or int(position) < 0:
             raise ValueError(f"Invalid dashboard table reference: {value!r}")
-        return cls(report_id=report_id, ordinal=int(position) - 1)
+        return cls(report_id=report_id, ordinal=int(position))
 
     @classmethod
     def parse_benchmark(cls, value: str) -> TableIdentity:
-        """Parse the one-based `REPORT|table_N` evaluator representation."""
+        """Parse the `REPORT|table_N` evaluator representation."""
         report_id, separator, position = value.strip().rpartition("|table_")
-        if not separator or not report_id or not position.isdigit() or int(position) < 1:
+        if not separator or not report_id or not position.isdigit() or int(position) < 0:
             raise ValueError(f"Invalid benchmark table reference: {value!r}")
-        return cls(report_id=report_id, ordinal=int(position) - 1)
+        return cls(report_id=report_id, ordinal=int(position))
 
     @classmethod
     def parse(cls, value: str) -> TableIdentity:
