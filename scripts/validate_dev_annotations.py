@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+DEV_ANNOTATION_PATH = "data/dev_24_gold_final.jsonl"
+
 ALLOWED_CONFIDENCE = {"high", "medium", "low"}
 ALLOWED_REVIEW_STATUS = {"draft", "pending_human_review", "approved", "rejected", "needs_revision"}
 ALLOWED_ALTERNATIVE_REASONS = {
@@ -104,7 +106,7 @@ def main() -> None:
     parser.add_argument(
         "--annotations-path",
         type=Path,
-        default=Path("data/dev/dev_40_annotations.jsonl"),
+        default=Path(DEV_ANNOTATION_PATH),
         help="Path to dev annotations jsonl",
     )
     parser.add_argument(
