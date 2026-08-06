@@ -334,6 +334,93 @@ class HierarchicalBM25Retriever:
             parameters.extend((scope.value, ReportScope.UNKNOWN.value))
         return clauses, parameters
 
+    def _metadata_report_ids(
+        self,
+        *,
+        tickers: tuple[str, ...],
+        years: tuple[int, ...],
+        scope: ReportScope,
+        limit: int,
+    ) -> tuple[str, ...]:
+        """Lấy báo cáo trực tiếp bằng metadata để tránh BM25 bỏ sót."""
+    
+        if not tickers or not years or limit < 1:
+            return ()
+    
+        clauses = [
+            "status = 'complete'",
+            f"ticker IN ({_placeholders(tickers)})",
+            f"fiscal_year IN ({_placeholders(years)})",
+        ]
+        parameters: list[Any] = [*tickers, *years]
+    
+        if scope != ReportScope.UNKNOWN:
+            clauses.append("scope IN (?, ?)")
+            parameters.extend(
+                (
+                    scope.value,
+                    ReportScope.UNKNOWN.value,
+                )
+            )
+    
+        with sqlite3.connect(self.corpus_database) as connection:
+            connection.row_factory = sqlite3.Row
+    
+            rows = connection.execute(
+                f"""
+                SELECT report_id, ticker, fiscal_year, scope
+                FROM reports
+                WHERE {' AND '.join(clauses)}
+                """,
+                parameters,
+            ).fetchall()
+    
+        ticker_order = {
+            ticker: index
+            for index, ticker in enumerate(tickers)
+        }
+        year_order = {
+            year: index
+            for index, year in enumerate(years)
+        }
+    
+        if scope == ReportScope.UNKNOWN:
+            scope_order = {
+                ReportScope.CONSOLIDATED.value: 0,
+                ReportScope.SEPARATE.value: 1,
+                ReportScope.AGGREGATED.value: 2,
+                ReportScope.UNKNOWN.value: 3,
+            }
+        else:
+            scope_order = {
+                scope.value: 0,
+                ReportScope.UNKNOWN.value: 1,
+            }
+    
+        ranked = sorted(
+            rows,
+            key=lambda row: (
+                ticker_order.get(
+                    str(row["ticker"]),
+                    len(ticker_order),
+                ),
+                year_order.get(
+                    int(row["fiscal_year"]),
+                    len(year_order),
+                ),
+                scope_order.get(
+                    str(row["scope"]),
+                    len(scope_order),
+                ),
+                str(row["report_id"]),
+            ),
+        )
+    
+        return tuple(
+            str(row["report_id"])
+            for row in ranked[:limit]
+        )
+
     def _validate_compatibility(self) -> None:
         with sqlite3.connect(self.index_database) as index:
             index_meta = dict(index.execute("SELECT key, value FROM index_meta"))
@@ -393,8 +480,30 @@ class HierarchicalBM25Retriever:
                 elif scope == ReportScope.UNKNOWN and "consolidated" in rid:
                     rscore *= 1.15
                 scored_reports.append((rscore, rid))
-            scored_reports.sort(key=lambda item: (-item[0], item[1]))
-            report_ids = tuple(rid for _, rid in scored_reports[:report_top_k])
+            scored_reports.sort(
+                key=lambda item: (-item[0], item[1])
+            )
+
+            lexical_report_ids = tuple(
+                report_id
+                for _, report_id in scored_reports
+            )
+
+            metadata_report_ids = self._metadata_report_ids(
+                tickers=tickers,
+                years=years,
+                scope=scope,
+                limit=report_top_k,
+            )
+
+            report_ids = tuple(
+                dict.fromkeys(
+                    (
+                        *metadata_report_ids,
+                        *lexical_report_ids,
+                    )
+                )
+            )[:report_top_k]
             if not report_ids:
                 return HierarchicalSearchResult(0, 0, (), (), ())
 

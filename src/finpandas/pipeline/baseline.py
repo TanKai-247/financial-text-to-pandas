@@ -16,7 +16,7 @@ from finpandas.ingestion import ViFinQADataset
 from finpandas.normalization import normalize_table_cells
 from finpandas.query_understanding import parse_query_intent
 from finpandas.retrieval import BM25TableIndex, HierarchicalBM25Retriever, TableDocument
-from finpandas.schema_linking import SchemaLinkCandidate, link_table_cells
+from finpandas.schema_linking import LinkCandidate, link_table_cells
 from finpandas.storage import CorpusStore
 from finpandas.submission import execute_pandas_query
 from finpandas.validation import assess_table_quality
@@ -35,7 +35,7 @@ class RetrievalRun:
 @dataclass(slots=True)
 class LookupAnswer:
     retrieval: RetrievalRun
-    link: SchemaLinkCandidate
+    link: LinkCandidate
     plan: ProgramPlan
     program: CompiledProgram
     answer: float

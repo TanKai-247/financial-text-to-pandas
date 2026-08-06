@@ -10,6 +10,7 @@ from finpandas.domain.questions import QueryIntent, Question
 from finpandas.domain.reports import ExtractedTable
 from finpandas.ingestion import ViFinQADataset
 from finpandas.planning import CalculationPlanResult, build_calculation_plan
+from finpandas.domain.planning import flatten_plan_inputs
 from finpandas.query_understanding import parse_query_intent
 from finpandas.retrieval import (
     CoverageAwareEvidencePlanner,
@@ -85,8 +86,12 @@ class CorpusAnswerEngine:
             prepared.links,
             minimum_link_score=minimum_link_score,
         )
+        plan_inputs = flatten_plan_inputs(calculation.plan)
         table_ids = tuple(
-            dict.fromkeys(reference.table_id for reference in calculation.plan.inputs.values())
+            dict.fromkeys(
+                reference.table_id
+                for reference in plan_inputs.values()
+            )
         )
         bindings = {table_id: f"df{index}" for index, table_id in enumerate(table_ids, 1)}
         program = compile_plan(calculation.plan, bindings)

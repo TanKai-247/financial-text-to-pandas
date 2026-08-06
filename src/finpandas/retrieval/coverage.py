@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
 
 from finpandas.domain.enums import OperationType, ReportScope
 from finpandas.domain.questions import QueryIntent, Question
@@ -14,7 +15,9 @@ from finpandas.query_understanding import (
     fold_text,
     fold_tokens,
 )
+from finpandas.query_understanding.compound import CompoundQueryIntent, parse_compound_intent
 from finpandas.retrieval.corpus_bm25 import HierarchicalBM25Retriever
+from finpandas.retrieval.report_years import resolve_report_year_map
 from finpandas.storage import CorpusStore
 
 
@@ -27,12 +30,27 @@ class EvidenceSlot:
     requested_year: int | None
     scope: ReportScope
     requirement: MetricRequirement
+    report_year: int | None = None
+
+    stage: Literal["direct", "selection", "target"] = "direct"
+    group_key: str | None = None
+    input_name: str = "value"
 
     @property
     def useful_years(self) -> tuple[int, ...]:
         if self.requested_year is None:
             return ()
-        return (self.requested_year, self.requested_year + 1)
+
+        preferred_year = self.report_year or self.requested_year
+
+        candidates = (
+            preferred_year,
+            self.requested_year,
+            self.requested_year + 1,
+        )
+
+        # Giữ thứ tự nhưng loại bỏ năm trùng.
+        return tuple(dict.fromkeys(candidates))
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,8 +73,125 @@ class CoverageSearchResult:
         return sum(bool(item.table_candidates) for item in self.slots)
 
 
+def build_compound_evidence_slots(
+    question: Question,
+    intent: QueryIntent,
+    compound: CompoundQueryIntent,
+) -> tuple[EvidenceSlot, ...]:
+    """Build two-stage evidence slots for a compound program plan."""
+    slots: list[EvidenceSlot] = []
+
+    if compound.selection.axis == "year":
+        # Q524 Pattern
+        years = compound.selection.years or []
+        tickers = intent.tickers or [None]
+        ticker = tickers[0]
+        
+        report_years = [y for y in years if y is not None]
+        report_year_map = resolve_report_year_map(report_years)
+        
+        for year in years:
+            r_year = report_year_map.get(year) if year is not None else None
+            
+            # Selection slot
+            slots.append(
+                EvidenceSlot(
+                    slot_id=f"stage=selection|key={year}|ticker={ticker}|year={year}|metric={compound.selection.metric}",
+                    ticker=ticker,
+                    requested_year=year,
+                    scope=intent.scope,
+                    requirement=MetricRequirement(
+                        name="selection",
+                        query=compound.selection.metric,
+                    ),
+                    report_year=r_year,
+                    stage="selection",
+                    group_key=str(year),
+                    input_name="value",
+                )
+            )
+            
+            # Target slot
+            slots.append(
+                EvidenceSlot(
+                    slot_id=f"stage=target|key={year}|ticker={ticker}|year={year}|metric={compound.target.metric}",
+                    ticker=ticker,
+                    requested_year=year,
+                    scope=intent.scope,
+                    requirement=MetricRequirement(
+                        name="target",
+                        query=compound.target.metric or "target",
+                    ),
+                    report_year=r_year,
+                    stage="target",
+                    group_key=str(year),
+                    input_name="value",
+                )
+            )
+
+    elif compound.selection.axis == "company":
+        # Q476 Pattern
+        years = compound.selection.years or []
+        companies = compound.selection.companies or []
+        target_metrics = compound.target.metrics or []
+        
+        report_years = [y for y in years if y is not None]
+        report_year_map = resolve_report_year_map(report_years)
+        
+        for company in companies:
+            for year in years:
+                r_year = report_year_map.get(year) if year is not None else None
+                
+                # Selection slot
+                slots.append(
+                    EvidenceSlot(
+                        slot_id=f"stage=selection|key={company}|ticker={company}|year={year}|metric={compound.selection.metric}",
+                        ticker=company,
+                        requested_year=year,
+                        scope=intent.scope,
+                        requirement=MetricRequirement(
+                            name="selection",
+                            query=compound.selection.metric,
+                        ),
+                        report_year=r_year,
+                        stage="selection",
+                        group_key=company,
+                        input_name="value",
+                    )
+                )
+                
+                # Target slots
+                for idx, metric in enumerate(target_metrics):
+                    slots.append(
+                        EvidenceSlot(
+                            slot_id=f"stage=target|key={company}|ticker={company}|year={year}|metric={metric}",
+                            ticker=company,
+                            requested_year=year,
+                            scope=intent.scope,
+                            requirement=MetricRequirement(
+                                name="target",
+                                query=metric,
+                            ),
+                            report_year=r_year,
+                            stage="target",
+                            group_key=company,
+                            input_name=f"value_{idx}",
+                        )
+                    )
+                    
+    return tuple(slots)
+
+
 def build_evidence_slots(question: Question, intent: QueryIntent) -> tuple[EvidenceSlot, ...]:
     """Build the Cartesian evidence obligations for direct scalar calculations."""
+    compound = parse_compound_intent(question.text)
+    if compound is not None:
+        return build_compound_evidence_slots(
+            question=question,
+            intent=intent,
+            compound=compound,
+        )
+
     tickers: tuple[str | None, ...] = tuple(intent.tickers) or (None,)
     years: tuple[int | None, ...] = tuple(int(value) for value in intent.periods) or (None,)
     requirements = extract_metric_requirements(question, intent)
@@ -69,9 +204,8 @@ def build_evidence_slots(question: Question, intent: QueryIntent) -> tuple[Evide
                     intent.operation in {OperationType.ROE, OperationType.ROA}
                     and requirement.name in {"equity", "assets"}
                 )
-                or (
-                    intent.operation in {OperationType.GROWTH_RATE, OperationType.DIFFERENCE}
-                )
+                or intent.operation
+                in {OperationType.GROWTH_RATE, OperationType.DIFFERENCE}
             ) and len(years) == 1 and years[0] is not None:
                 current_year = years[0]
                 requirement_years = (
@@ -85,14 +219,38 @@ def build_evidence_slots(question: Question, intent: QueryIntent) -> tuple[Evide
                     ),
                 )
             else:
-                requirement_years = tuple((year, requirement) for year in years)
+                requirement_years = tuple(
+                    (year, requirement)
+                    for year in years
+                )
+
+            report_year_map = resolve_report_year_map(
+                year
+                for year, _ in requirement_years
+                if year is not None
+            )
+
             for slot_year, effective_requirement in requirement_years:
                 slot_id = (
-                    f"ticker={ticker or '*'}|year={slot_year or '*'}|"
-                    f"scope={intent.scope.value}|metric={effective_requirement.name}"
+                    f"ticker={ticker or '*'}|"
+                    f"year={slot_year or '*'}|"
+                    f"scope={intent.scope.value}|"
+                    f"metric={effective_requirement.name}"
                 )
+
                 slots.append(
-                    EvidenceSlot(slot_id, ticker, slot_year, intent.scope, effective_requirement)
+                    EvidenceSlot(
+                        slot_id=slot_id,
+                        ticker=ticker,
+                        requested_year=slot_year,
+                        scope=intent.scope,
+                        requirement=effective_requirement,
+                        report_year=(
+                            report_year_map.get(slot_year)
+                            if slot_year is not None
+                            else None
+                        ),
+                    )
                 )
     return tuple(slots)
 
@@ -229,8 +387,21 @@ class CoverageAwareEvidencePlanner:
             semantic = _statement_prior(slot.requirement.query, _table_text(table))
             fiscal_year = int(table.metadata.get("fiscal_year", 0))
             year_prior = 0.0
-            if slot.requested_year is not None:
-                year_prior = 1.0 if fiscal_year == slot.requested_year else 0.5
+
+            if (
+                slot.report_year is not None
+                and fiscal_year == slot.report_year
+            ):
+                year_prior = 1.0
+            elif (
+                slot.requested_year is not None
+                and fiscal_year
+                in {
+                    slot.requested_year,
+                    slot.requested_year + 1,
+                }
+            ):
+                year_prior = 0.65
             primary = _primary_statement_prior(slot.requirement.query, table)
             score = 0.45 * candidate.score + 0.30 * semantic + 0.10 * year_prior + 0.15 * primary
             rescored.append((score, candidate))

@@ -24,11 +24,12 @@ START_DATE_PATTERN = re.compile(r"(?<!\d)1/1(?:/|\b)")
 
 
 @dataclass(frozen=True, slots=True)
-class SchemaLinkCandidate:
+class LinkCandidate:
     reference: CellReference
     score: float
-    row_score: float
-    column_score: float
+    metric_score: float
+    year_score: float
+    scope_score: float
 
 
 def _row_similarity(metric_tokens: list[str], row_label: str) -> float:
@@ -170,7 +171,7 @@ def link_table_cells(
     top_k: int = 20,
     minimum_row_score: float = 0.25,
     table_scores: dict[str, float] | None = None,
-) -> list[SchemaLinkCandidate]:
+) -> list[LinkCandidate]:
     """Rank numeric cells by row semantics and requested reporting period."""
     entities = [*intent.companies, *intent.tickers]
     metric_tokens = (
@@ -180,7 +181,7 @@ def link_table_cells(
     )
     score_map = table_scores or {}
     maximum_table_score = max(score_map.values(), default=0.0)
-    candidates: list[SchemaLinkCandidate] = []
+    candidates: list[LinkCandidate] = []
     for table in tables:
         frame = table.dataframe
         if getattr(frame, "empty", True) or frame.shape[1] < 2:
@@ -283,11 +284,12 @@ def link_table_cells(
                     },
                 )
                 candidates.append(
-                    SchemaLinkCandidate(
+                    LinkCandidate(
                         reference=reference,
                         score=score,
-                        row_score=cell_row_score,
-                        column_score=column_score,
+                        metric_score=cell_row_score,
+                        year_score=column_score,
+                        scope_score=retrieval_score,
                     )
                 )
     candidates.sort(

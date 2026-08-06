@@ -16,7 +16,7 @@ from typing import Any
 from finpandas.codegen import compile_plan
 from finpandas.domain.enums import OperationType
 from finpandas.domain.exceptions import InvalidProgramPlanError
-from finpandas.domain.planning import ProgramPlan
+from finpandas.domain.planning import ProgramPlan, flatten_plan_inputs
 from finpandas.domain.questions import Question
 from finpandas.domain.reports import ExtractedTable
 from finpandas.domain.retrieval import CellReference
@@ -318,11 +318,12 @@ def build_batch_submission(
             calculation = build_calculation_plan(
                 question, prepared.intent, prepared.links, minimum_link_score=0.0
             )
+            plan_inputs = flatten_plan_inputs(calculation.plan)
             bindings = {
                 table_id: f"df{index}"
                 for index, table_id in enumerate(
                     dict.fromkeys(
-                        reference.table_id for reference in calculation.plan.inputs.values()
+                        reference.table_id for reference in plan_inputs.values()
                     ),
                     1,
                 )
@@ -347,7 +348,7 @@ def build_batch_submission(
                     "raw_value": str(reference.raw_value),
                     "unit": reference.unit,
                 }
-                for name, reference in calculation.plan.inputs.items()
+                for name, reference in plan_inputs.items()
             }
             confidence: float | None = calculation.minimum_confidence
         except Exception as error:

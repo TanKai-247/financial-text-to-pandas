@@ -9,7 +9,56 @@ from pathlib import Path
 
 from finpandas.domain.questions import Question
 from finpandas.ingestion import ViFinQADataset
-from finpandas.pipeline.baseline import retrieve_tables_from_corpus
+from finpandas.query_understanding import parse_query_intent
+from finpandas.retrieval import (
+    CoverageAwareEvidencePlanner,
+    HierarchicalBM25Retriever,
+)
+from finpandas.storage import CorpusStore
+
+
+def round_robin_report_candidates(
+    slot_results,
+    top_k: int,
+) -> list[dict]:
+    """Lấy lần lượt một report từ mỗi evidence slot để tránh starvation."""
+    output: list[dict] = []
+    seen: set[str] = set()
+
+    maximum_depth = max(
+        (len(slot_result.report_ids) for slot_result in slot_results),
+        default=0,
+    )
+
+    for depth in range(maximum_depth):
+        for slot_result in slot_results:
+            if depth >= len(slot_result.report_ids):
+                continue
+
+            report_id = slot_result.report_ids[depth]
+
+            if report_id in seen:
+                continue
+
+            table_scores = [
+                candidate.score
+                for candidate in slot_result.table_candidates
+                if candidate.report_id == report_id
+            ]
+
+            output.append(
+                {
+                    "doc_id": report_id,
+                    "rank": len(output) + 1,
+                    "score": round(max(table_scores, default=0.0), 4),
+                }
+            )
+            seen.add(report_id)
+
+            if len(output) >= top_k:
+                return output
+
+    return output
 
 
 def main() -> None:
@@ -46,6 +95,20 @@ def main() -> None:
     questions_path: Path = args.questions_path
     dataset = ViFinQADataset(args.data_root)
 
+    companies = dataset.load_companies()
+
+    retriever = HierarchicalBM25Retriever(
+        args.index_db,
+        args.corpus_db,
+    )
+
+    corpus = CorpusStore(args.corpus_db)
+
+    planner = CoverageAwareEvidencePlanner(
+        retriever,
+        corpus,
+    )
+
     with questions_path.open("r", encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if line.strip()]
 
@@ -55,32 +118,27 @@ def main() -> None:
     for row in rows:
         q = Question(id=int(row["question_id"]), text=row["question"])
         try:
-            retrieval = retrieve_tables_from_corpus(
-                dataset,
-                args.corpus_db,
-                args.index_db,
-                q,
-                top_k=args.top_k,
+            intent = parse_query_intent(q, companies)
+            
+            if q.id in {524, 931}:
+                print(
+                    q.id,
+                    intent.tickers,
+                    intent.periods,
+                    intent.scope.value,
+                )
+            
+            coverage = planner.search(q, intent)
+
+            candidates = round_robin_report_candidates(
+                coverage.slots,
+                args.top_k,
             )
-            candidates = []
-            seen_reports = set()
-            for cand in retrieval.candidates:
-                report_id = cand.report_id
-                if report_id not in seen_reports:
-                    seen_reports.add(report_id)
-                    candidates.append(
-                        {
-                            "doc_id": report_id,
-                            "rank": len(candidates) + 1,
-                            "score": round(float(cand.score), 4),
-                        }
-                    )
-                if len(candidates) >= args.top_k:
-                    break
+
             row["baseline_top_documents"] = candidates
-            row["ticker_hint"] = ", ".join(retrieval.intent.tickers)
-            row["year_hints"] = retrieval.intent.periods
-            row["scope_hint"] = retrieval.intent.scope.value
+            row["ticker_hint"] = ", ".join(intent.tickers)
+            row["year_hints"] = intent.periods
+            row["scope_hint"] = intent.scope.value
         except Exception as exc:
             print(f"Warning: Failed to retrieve for question {q.id}: {exc}")
 

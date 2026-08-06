@@ -9,13 +9,13 @@ from finpandas.domain.questions import QueryIntent, Question
 from finpandas.domain.reports import ExtractedTable
 from finpandas.normalization import detect_unit
 from finpandas.retrieval.coverage import CoverageSearchResult, EvidenceSlot
-from finpandas.schema_linking.linker import SchemaLinkCandidate, link_table_cells
+from finpandas.schema_linking.linker import LinkCandidate, link_table_cells
 
 
 @dataclass(frozen=True, slots=True)
 class SlotLinkResult:
     slot: EvidenceSlot
-    candidates: tuple[SchemaLinkCandidate, ...]
+    candidates: tuple[LinkCandidate, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,7 +33,7 @@ def link_coverage_slots(
     coverage: CoverageSearchResult,
     tables: dict[str, ExtractedTable],
     *,
-    top_k_per_slot: int = 20,
+    top_k_per_slot: int = 10,
     minimum_row_score: float = 0.25,
 ) -> MultiTableLinkResult:
     """Link cells independently inside every evidence slot's candidate tables."""

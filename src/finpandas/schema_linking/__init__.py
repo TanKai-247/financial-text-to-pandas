@@ -1,6 +1,6 @@
 """Financial table schema linking."""
 
-from finpandas.schema_linking.linker import SchemaLinkCandidate, link_table_cells
+from finpandas.schema_linking.linker import LinkCandidate, link_table_cells
 from finpandas.schema_linking.multi import (
     MultiTableLinkResult,
     SlotLinkResult,
@@ -9,7 +9,7 @@ from finpandas.schema_linking.multi import (
 
 __all__ = [
     "MultiTableLinkResult",
-    "SchemaLinkCandidate",
+    "LinkCandidate",
     "SlotLinkResult",
     "link_coverage_slots",
     "link_table_cells",

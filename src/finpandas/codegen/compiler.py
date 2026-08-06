@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from finpandas.domain.enums import OperationType
 from finpandas.domain.exceptions import InvalidProgramPlanError
-from finpandas.domain.planning import ProgramPlan
+from finpandas.domain.planning import CompoundProgramPlan, ProgramPlan
 from finpandas.domain.retrieval import CellReference
 
 VARIABLE_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -120,36 +120,400 @@ def _calculation(plan: ProgramPlan, values: dict[str, str]) -> tuple[str, bool]:
     raise InvalidProgramPlanError(f"Unsupported scalar operation: {operation.value}")
 
 
-def compile_plan(plan: ProgramPlan, bindings: dict[str, str]) -> CompiledProgram:
-    """Compile a ProgramPlan; generated code can only read bound cells and do arithmetic."""
+def _emit_cell_load(
+    lines: list[str],
+    *,
+    index: int,
+    name: str,
+    reference: CellReference,
+    bindings: dict[str, str],
+) -> tuple[str, str]:
+    variable = _validate_reference(name, reference, bindings)
+
+    local = f"value_{index}"
+    text = f"text_{index}"
+    sign = f"sign_{index}"
+    clean = f"clean_{index}"
+
+    coordinate = (
+        f"{variable}.iloc["
+        f"{reference.row_index}, {reference.column_index}"
+        f"]"
+    )
+
+    lines.extend(
+        [
+            f"{text} = str({coordinate}).strip()",
+            (
+                f'{sign} = -1.0 if '
+                f'{text}.startswith("(") and {text}.endswith(")") '
+                f"else 1.0"
+            ),
+            (
+                f'{clean} = {text}.strip("()")'
+                f'.replace("%", "").replace(" ", "")'
+            ),
+            f'if "," in {clean} and "." in {clean}:',
+            (
+                f"    {clean} = "
+                f'{clean}.replace(".", "").replace(",", ".") '
+                f'if {clean}.rfind(",") > {clean}.rfind(".") '
+                f'else {clean}.replace(",", "")'
+            ),
+            (
+                f'elif {clean}.count(".") > 1 '
+                f'or {clean}.count(",") > 1:'
+            ),
+            (
+                f'    {clean} = {clean}'
+                f'.replace(".", "").replace(",", "")'
+            ),
+            f'elif "." in {clean} or "," in {clean}:',
+            f'    _mark = "." if "." in {clean} else ","',
+            f"    _left, _right = {clean}.rsplit(_mark, 1)",
+            (
+                f"    {clean} = _left + _right "
+                f'if len(_right) == 3 else _left + "." + _right'
+            ),
+            (
+                f"{local} = 0.0 if not {clean} "
+                f'or {text}.lower() in '
+                f'("-", "\\u2013", "\\u2014", "nil", "", "n/a", "na") '
+                f"else {sign} * float({clean}) "
+                f"* {_unit_multiplier(reference.unit)!r}"
+            ),
+        ]
+    )
+
+    return local, variable
+
+
+def _operation_name(operation: object) -> str:
+    value = getattr(operation, "value", operation)
+    return str(value)
+
+
+def _named_group(
+    values: dict[str, str],
+    prefix: str,
+) -> list[str]:
+    return [
+        expression
+        for name, expression in values.items()
+        if name == prefix or name.startswith(f"{prefix}_")
+    ]
+
+
+def _selection_expression(
+    operation: str,
+    values: dict[str, str],
+) -> str:
+    if operation in {"argmax", "argmin"}:
+        if len(values) != 1:
+            raise InvalidProgramPlanError(
+                f"{operation} requires one input per candidate."
+            )
+        return next(iter(values.values()))
+
+    if operation == "argmax_growth":
+        current = _named_group(values, "current")
+        prior = _named_group(values, "prior")
+
+        if not current or not prior:
+            raise InvalidProgramPlanError(
+                "argmax_growth requires current and prior inputs."
+            )
+
+        current_expression = " + ".join(current)
+        prior_expression = " + ".join(prior)
+
+        return (
+            f"(({current_expression}) - ({prior_expression})) "
+            f"/ abs(({prior_expression}))"
+        )
+
+    raise InvalidProgramPlanError(
+        f"Unsupported compound selection operation: {operation}"
+    )
+
+
+def _target_expression(
+    operation: str,
+    values: dict[str, str],
+    combine: str | None,
+) -> tuple[str, bool]:
+    if operation == "lookup":
+        if len(values) != 1:
+            raise InvalidProgramPlanError(
+                "Compound lookup requires exactly one input."
+            )
+        return next(iter(values.values())), True
+
+    if operation == "sum":
+        if not values:
+            raise InvalidProgramPlanError(
+                "Compound sum requires inputs."
+            )
+        return " + ".join(values.values()), True
+
+    if operation == "average":
+        if not values:
+            raise InvalidProgramPlanError(
+                "Compound average requires inputs."
+            )
+        expression = " + ".join(values.values())
+        return f"({expression}) / {len(values)}", True
+
+    if operation == "difference":
+        left = _named_group(values, "left")
+        right = _named_group(values, "right")
+
+        if not left or not right:
+            raise InvalidProgramPlanError(
+                "Compound difference requires left and right."
+            )
+
+        return (
+            f"({' + '.join(left)}) - ({' + '.join(right)})",
+            True,
+        )
+
+    if operation == "growth_rate":
+        current = _named_group(values, "current")
+        prior = _named_group(values, "prior")
+
+        if not current or not prior:
+            raise InvalidProgramPlanError(
+                "Compound growth requires current and prior."
+            )
+
+        if combine not in {None, "sum"}:
+            raise InvalidProgramPlanError(
+                f"Unsupported target combine: {combine}"
+            )
+
+        current_expression = " + ".join(current)
+        prior_expression = " + ".join(prior)
+
+        return (
+            f"(({current_expression}) - ({prior_expression})) "
+            f"/ abs(({prior_expression}))",
+            False,
+        )
+
+    raise InvalidProgramPlanError(
+        f"Unsupported compound target operation: {operation}"
+    )
+
+
+def _compile_compound_plan(
+    plan: CompoundProgramPlan,
+    bindings: dict[str, str],
+) -> CompiledProgram:
+    candidates = tuple(plan.selection.candidates)
+
+    if not candidates:
+        raise InvalidProgramPlanError(
+            "Compound selection has no candidates."
+        )
+
+    candidate_keys = [candidate.key for candidate in candidates]
+
+    if len(candidate_keys) != len(set(candidate_keys)):
+        raise InvalidProgramPlanError(
+            "Compound selection candidate keys must be unique."
+        )
+
+    target_keys = set(plan.target.inputs_by_key)
+
+    if set(candidate_keys) != target_keys:
+        raise InvalidProgramPlanError(
+            "Selection and target keys do not match."
+        )
+
+    lines: list[str] = []
+    selection_values: dict[str, dict[str, str]] = {}
+    target_values: dict[str, dict[str, str]] = {}
+
+    used_variables: list[str] = []
+    used_tables: list[str] = []
+    cell_index = 0
+
+    for candidate in candidates:
+        candidate_values: dict[str, str] = {}
+
+        for input_name, reference in candidate.inputs.items():
+            flat_name = (
+                f"selection__{candidate.key}__{input_name}"
+            )
+
+            local, variable = _emit_cell_load(
+                lines,
+                index=cell_index,
+                name=flat_name,
+                reference=reference,
+                bindings=bindings,
+            )
+            cell_index += 1
+            candidate_values[input_name] = local
+
+            if variable not in used_variables:
+                used_variables.append(variable)
+
+            if reference.table_id not in used_tables:
+                used_tables.append(reference.table_id)
+
+        selection_values[candidate.key] = candidate_values
+
+    for group_key, inputs in plan.target.inputs_by_key.items():
+        group_values: dict[str, str] = {}
+
+        for input_name, reference in inputs.items():
+            flat_name = f"target__{group_key}__{input_name}"
+
+            local, variable = _emit_cell_load(
+                lines,
+                index=cell_index,
+                name=flat_name,
+                reference=reference,
+                bindings=bindings,
+            )
+            cell_index += 1
+            group_values[input_name] = local
+
+            if variable not in used_variables:
+                used_variables.append(variable)
+
+            if reference.table_id not in used_tables:
+                used_tables.append(reference.table_id)
+
+        target_values[group_key] = group_values
+
+    selection_operation = _operation_name(
+        plan.selection.operation
+    )
+
+    score_names: list[tuple[str, str]] = []
+
+    for index, candidate in enumerate(candidates):
+        score_name = f"selection_score_{index}"
+
+        expression = _selection_expression(
+            selection_operation,
+            selection_values[candidate.key],
+        )
+
+        lines.append(f"{score_name} = float({expression})")
+        score_names.append((candidate.key, score_name))
+
+    first_key, first_score = score_names[0]
+
+    lines.extend(
+        [
+            f"selected_key = {first_key!r}",
+            f"selected_score = {first_score}",
+        ]
+    )
+
+    comparison = (
+        "<" if selection_operation == "argmin" else ">"
+    )
+
+    for key, score_name in score_names[1:]:
+        lines.extend(
+            [
+                f"if {score_name} {comparison} selected_score:",
+                f"    selected_key = {key!r}",
+                f"    selected_score = {score_name}",
+            ]
+        )
+
+    target_operation = _operation_name(
+        plan.target.operation
+    )
+
+    target_expressions: list[tuple[str, str, bool]] = []
+
+    for key in candidate_keys:
+        expression, monetary = _target_expression(
+            target_operation,
+            target_values[key],
+            plan.target.combine,
+        )
+
+        target_expressions.append(
+            (key, expression, monetary)
+        )
+
+    monetary_flags = {
+        monetary
+        for _, _, monetary in target_expressions
+    }
+
+    if len(monetary_flags) != 1:
+        raise InvalidProgramPlanError(
+            "Compound target branches have inconsistent units."
+        )
+
+    monetary = next(iter(monetary_flags))
+
+    first_key, first_expression, _ = target_expressions[0]
+
+    lines.append(
+        f"target_value = float({first_expression})"
+    )
+
+    for key, expression, _ in target_expressions[1:]:
+        lines.extend(
+            [
+                f"if selected_key == {key!r}:",
+                f"    target_value = float({expression})",
+            ]
+        )
+
+    result_expression = "target_value"
+
+    if monetary:
+        result_expression = (
+            f"({result_expression}) "
+            f"/ {_unit_multiplier(plan.output_unit)!r}"
+        )
+    elif plan.output_unit == "%":
+        result_expression = (
+            f"({result_expression}) * 100.0"
+        )
+
+    lines.append(
+        f"result = float({result_expression})"
+    )
+
+    return CompiledProgram(
+        code="\n".join(lines),
+        variables=tuple(used_variables),
+        table_ids=tuple(used_tables),
+    )
+
+
+def _compile_direct_plan(
+    plan: ProgramPlan,
+    bindings: dict[str, str],
+) -> CompiledProgram:
     lines: list[str] = []
     values: dict[str, str] = {}
     used_variables: list[str] = []
     used_tables: list[str] = []
-    for index, (name, reference) in enumerate(plan.inputs.items()):
-        variable = _validate_reference(name, reference, bindings)
-        local = f"value_{index}"
-        text = f"text_{index}"
-        sign = f"sign_{index}"
-        clean = f"clean_{index}"
-        coordinate = f"{variable}.iloc[{reference.row_index}, {reference.column_index}]"
-        lines.extend(
-            [
-                f"{text} = str({coordinate}).strip()",
-                f'{sign} = -1.0 if {text}.startswith("(") and {text}.endswith(")") else 1.0',
-                f'{clean} = {text}.strip("()").replace("%", "").replace(" ", "")',
-                f'if "," in {clean} and "." in {clean}:',
-                f'    {clean} = {clean}.replace(".", "").replace(",", ".") if {clean}.rfind(",") > {clean}.rfind(".") else {clean}.replace(",", "")',
-                f'elif {clean}.count(".") > 1 or {clean}.count(",") > 1:',
-                f'    {clean} = {clean}.replace(".", "").replace(",", "")',
-                f'elif "." in {clean} or "," in {clean}:',
-                f'    _mark = "." if "." in {clean} else ","',
-                f'    _left, _right = {clean}.rsplit(_mark, 1)',
-                f'    {clean} = _left + _right if len(_right) == 3 else _left + "." + _right',
-                f'{local} = 0.0 if not {clean} or {text}.lower() in ("-", "\\u2013", "\\u2014", "nil", "", "n/a", "na") else '
-                f"{sign} * float({clean}) * {_unit_multiplier(reference.unit)!r}",
-            ]
+    
+    cell_index = 0
+    for name, reference in plan.inputs.items():
+        local, variable = _emit_cell_load(
+            lines,
+            index=cell_index,
+            name=name,
+            reference=reference,
+            bindings=bindings,
         )
+        cell_index += 1
+        
         values[name] = local
         if variable not in used_variables:
             used_variables.append(variable)
@@ -167,3 +531,14 @@ def compile_plan(plan: ProgramPlan, bindings: dict[str, str]) -> CompiledProgram
         variables=tuple(used_variables),
         table_ids=tuple(used_tables),
     )
+
+
+def compile_plan(
+    plan: ProgramPlan | CompoundProgramPlan,
+    bindings: dict[str, str],
+) -> CompiledProgram:
+    if isinstance(plan, CompoundProgramPlan):
+        return _compile_compound_plan(plan, bindings)
+
+    return _compile_direct_plan(plan, bindings)
+
