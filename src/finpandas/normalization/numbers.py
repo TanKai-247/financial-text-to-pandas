@@ -59,7 +59,8 @@ def parse_vietnamese_number(value: Any) -> int | float | None:
 
 
 def detect_unit(text: str) -> str | None:
-    match = UNIT_PATTERN.search(text)
+    clean_text = re.sub(r"(?i)\b(?:hội|hoi|hợp|hop)\s+đồng\b", " ", text)
+    match = UNIT_PATTERN.search(clean_text)
     if not match:
         return None
     token = (match.group(1) or "").lower().replace(".", "")

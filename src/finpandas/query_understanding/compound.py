@@ -5,8 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass
 
-from finpandas.domain.enums import OperationType
-from finpandas.query_understanding.rules import fold_text, YEAR_PATTERN, EXPLICIT_TICKER_PATTERN
+from finpandas.query_understanding.rules import YEAR_PATTERN, fold_text
 
 
 @dataclass(frozen=True)
@@ -47,7 +46,10 @@ class CompoundQueryIntent:
         }
 
 
-def parse_compound_intent(query: str, companies: dict[str, str] | None = None) -> CompoundQueryIntent | None:
+def parse_compound_intent(
+    query: str,
+    companies: dict[str, str] | None = None,
+) -> CompoundQueryIntent | None:
     """Parse a compound two-stage query into selection and target phases.
     
     Returns None if the query does not match known compound patterns.
@@ -62,7 +64,6 @@ def parse_compound_intent(query: str, companies: dict[str, str] | None = None) -
         years = [int(y) for y in YEAR_PATTERN.findall(query)]
         if years:
             # Simple heuristic for metric extraction
-            target_metric_match = re.search(r", so du cuoi nam (.*?) cua", folded)
             selection_metric_match = re.search(r"tai nam co gia tri (.*?) lon nhat", folded)
             
             target_metric = "quy_khen_thuong_phuc_loi"
@@ -82,6 +83,40 @@ def parse_compound_intent(query: str, companies: dict[str, str] | None = None) -
                 )
             )
 
+    # Generic year selection followed by a lookup:
+    # "among years ..., what is target A in the year where metric B is largest?"
+    marker = re.search(r"\b(?:tai|trong) nam co\b", folded)
+    rank = re.search(r"\b(?:cao|lon) nhat\b", folded)
+    years = [int(year) for year in YEAR_PATTERN.findall(query)]
+    if marker and rank and marker.end() < rank.start() and len(years) >= 2:
+        selection_metric = folded[marker.end() : rank.start()].strip()
+        selection_metric = re.sub(r"^so du\s+", "", selection_metric)
+        selection_metric = re.sub(r"^cuoi nam cua\s+", "", selection_metric)
+        selection_metric = re.sub(r"\s+cuoi nam$", "", selection_metric)
+
+        target_clause = folded[: marker.start()].rsplit(",", 1)[-1].strip()
+        target_clause = re.sub(r"^(?:gia tri|so du)\s+", "", target_clause)
+        target_clause = re.split(
+            r"\s+(?:cuoi nam|cua cong ty me|cua cong ty)\b",
+            target_clause,
+            maxsplit=1,
+        )[0].strip()
+
+        if selection_metric and target_clause:
+            return CompoundQueryIntent(
+                selection=SelectionPhase(
+                    axis="year",
+                    operation="argmax",
+                    metric=selection_metric,
+                    years=years,
+                ),
+                target=TargetPhase(
+                    operation="lookup",
+                    metric=target_clause,
+                    selected_by="selection",
+                ),
+            )
+
     # Pattern 2: Q476 (Selection by Company Growth)
     # "Từ năm 2021 đến 2022, trong ba mã cổ phiếu BSR, PLX và PVT, 
     # doanh nghiệp có tỷ lệ tăng doanh thu thuần cao nhất có 
@@ -91,7 +126,11 @@ def parse_compound_intent(query: str, companies: dict[str, str] | None = None) -
         tickers = sorted(list(set(re.findall(r"\b[A-Z]{3}\b", query))))
         if tickers and len(years) == 2:
             selection_metric_match = re.search(r"ty le tang (.*?) cao nhat", folded)
-            selection_metric = selection_metric_match.group(1).replace(" ", "_") if selection_metric_match else "doanh_thu_thuan"
+            selection_metric = (
+                selection_metric_match.group(1).replace(" ", "_")
+                if selection_metric_match
+                else "doanh_thu_thuan"
+            )
             
             # Extract target metrics
             target_metrics = ["chi_phi_ban_hang", "chi_phi_quan_ly_doanh_nghiep"]

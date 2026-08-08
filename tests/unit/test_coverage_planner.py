@@ -46,6 +46,27 @@ def _table(table_id: str, label: str, value: str, *, ordinal: int = 4) -> Extrac
     )
 
 
+def test_cross_company_difference_does_not_create_prior_year_slots() -> None:
+    question = Question(
+        1,
+        "So tien chenh lech tong thu lao giua (AAA) va (BBB) nam 2024",
+    )
+    intent = QueryIntent(
+        tickers=["AAA", "BBB"],
+        periods=["2024"],
+        metrics=["tong thu lao thanh vien quan ly chu chot"],
+        operation=OperationType.DIFFERENCE,
+        scope=ReportScope.UNKNOWN,
+    )
+
+    slots = build_evidence_slots(question, intent)
+
+    assert [(slot.ticker, slot.requested_year) for slot in slots] == [
+        ("AAA", 2024),
+        ("BBB", 2024),
+    ]
+
+
 def test_metric_requirements_split_ratio_and_normalize_aliases() -> None:
     question = Question(
         1,

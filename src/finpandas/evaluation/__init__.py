@@ -1,5 +1,9 @@
 """Evaluation contracts and metrics."""
 
+from finpandas.evaluation.answer_accuracy import (
+    ANSWER_ABS_TOLERANCE,
+    answers_match,
+)
 from finpandas.evaluation.coverage import (
     CoverageEvaluationResult,
     evaluate_coverage_planner,
@@ -33,6 +37,7 @@ from finpandas.evaluation.workbench_server import (
 )
 
 __all__ = [
+    "ANSWER_ABS_TOLERANCE",
     "ANNOTATION_SCHEMA_VERSION",
     "REVIEW_FIELDS",
     "WORKBENCH_SCHEMA_VERSION",
@@ -46,6 +51,7 @@ __all__ = [
     "StageMetrics",
     "WorkbenchBuildResult",
     "apply_workbench_review",
+    "answers_match",
     "build_annotation_workbench",
     "create_annotation_set",
     "create_workbench_server",

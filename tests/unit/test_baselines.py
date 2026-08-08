@@ -27,6 +27,29 @@ def test_query_intent_uses_company_year_scope_and_operation() -> None:
     assert intent.output_unit == "tỷ đồng"
 
 
+def test_multi_bank_on_balance_sheet_comparison_uses_separate_scope() -> None:
+    question = Question(
+        2,
+        "Chenh lech muc nhay cam lai suat noi bang giua (BID) va (STB) nam 2025",
+    )
+
+    intent = parse_query_intent(question, {})
+
+    assert intent.tickers == ["BID", "STB"]
+    assert intent.scope == ReportScope.SEPARATE
+
+
+def test_query_intent_detects_average_of_ratios() -> None:
+    question = Question(
+        3,
+        "Gia tri trung binh cua ty le khoan duoi 1 nam so voi tong cong?",
+    )
+
+    intent = parse_query_intent(question, {})
+
+    assert intent.operation == OperationType.AVERAGE_OF_RATIOS
+
+
 def test_bm25_search_supports_metadata_filters() -> None:
     index = BM25TableIndex(
         [

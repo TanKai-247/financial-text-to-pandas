@@ -201,11 +201,17 @@ def build_evidence_slots(question: Question, intent: QueryIntent) -> tuple[Evide
             requirement_years: tuple[tuple[int | None, MetricRequirement], ...]
             if (
                 (
-                    intent.operation in {OperationType.ROE, OperationType.ROA}
+                    intent.operation in {OperationType.ROE, OperationType.ROA, OperationType.RETURN_ON_AVERAGE_EQUITY}
                     and requirement.name in {"equity", "assets"}
                 )
-                or intent.operation
-                in {OperationType.GROWTH_RATE, OperationType.DIFFERENCE}
+                or (
+                    intent.operation
+                    in {OperationType.GROWTH_RATE, OperationType.DIFFERENCE}
+                    and (
+                        intent.operation != OperationType.DIFFERENCE
+                        or len(tickers) <= 1
+                    )
+                )
             ) and len(years) == 1 and years[0] is not None:
                 current_year = years[0]
                 requirement_years = (
@@ -299,6 +305,39 @@ def _statement_prior(query: str, table_text: str) -> float:
     return min(1.0, 0.65 * overlap + phrase_bonus + anchor_bonus)
 
 
+def _lease_role_prior(query: str, table_text: str, title_text: str = "") -> float:
+    """Separate lease receivables (lessor) from lease payables (lessee)."""
+    folded_query = fold_text(query)
+    if not any(anchor in folded_query for anchor in ("thu duoc", "phai thu")):
+        return 0.0
+    lessor_anchors = (
+        "ben cho thue",
+        "dang cho thue",
+        "cho thue hoat dong",
+        "tien thue thu duoc",
+        "tuong lai thu duoc",
+    )
+    lessee_anchors = (
+        "ben di thue",
+        "dang thue tai san",
+        "tien thue phai tra",
+        "tuong lai phai tra",
+    )
+    title_has_lessor = any(anchor in title_text for anchor in lessor_anchors)
+    title_has_lessee = any(anchor in title_text for anchor in lessee_anchors)
+    if title_has_lessor:
+        return 1.0
+    if title_has_lessee:
+        return -1.0
+    has_lessor = any(anchor in table_text for anchor in lessor_anchors)
+    has_lessee = any(anchor in table_text for anchor in lessee_anchors)
+    if has_lessor:
+        return 1.0
+    if has_lessee:
+        return -1.0
+    return 0.0
+
+
 def _primary_statement_prior(query: str, table: ExtractedTable) -> float:
     """Favor early primary statements for statement-level metrics."""
     folded_query = fold_text(query)
@@ -353,7 +392,7 @@ class CoverageAwareEvidencePlanner:
         corpus: CorpusStore,
         *,
         report_quota: int = 4,
-        table_quota: int = 5,
+        table_quota: int = 15,
         candidate_pool: int = 50,
         adjacent_radius: int = 1,
     ) -> None:
@@ -371,15 +410,24 @@ class CoverageAwareEvidencePlanner:
         self.adjacent_radius = adjacent_radius
 
     def _rank_slot(self, slot: EvidenceSlot) -> SlotEvidence:
+        folded_query = fold_text(slot.requirement.query)
+        lease_receivable_query = any(
+            anchor in folded_query for anchor in ("thu duoc", "phai thu")
+        ) and "thue" in folded_query
+        candidate_pool = (
+            max(self.candidate_pool, 120)
+            if lease_receivable_query
+            else self.candidate_pool
+        )
         search = self.retriever.search(
             slot.requirement.query,
             tickers=(slot.ticker,) if slot.ticker else (),
             years=slot.useful_years,
             scope=slot.scope,
             report_top_k=self.report_quota,
-            table_top_k=max(self.candidate_pool, 20),
-            row_top_k=max(self.candidate_pool, 30),
-            final_top_k=self.candidate_pool,
+            table_top_k=max(candidate_pool, 20),
+            row_top_k=max(candidate_pool, 30),
+            final_top_k=candidate_pool,
         )
         rescored: list[tuple[float, RetrievalCandidate]] = []
         for candidate in search.table_candidates:
@@ -404,6 +452,12 @@ class CoverageAwareEvidencePlanner:
                 year_prior = 0.65
             primary = _primary_statement_prior(slot.requirement.query, table)
             score = 0.45 * candidate.score + 0.30 * semantic + 0.10 * year_prior + 0.15 * primary
+            if lease_receivable_query:
+                score += 0.25 * _lease_role_prior(
+                    slot.requirement.query,
+                    _table_text(table),
+                    fold_text(table.title or ""),
+                )
             rescored.append((score, candidate))
         rescored.sort(key=lambda item: (-item[0], item[1].table_id))
 
@@ -433,6 +487,12 @@ class CoverageAwareEvidencePlanner:
                     table = self.corpus.load_extracted_table(table_id)
                     semantic = _statement_prior(slot.requirement.query, _table_text(table))
                     adjacent_score = 0.70 * parent.score + 0.30 * semantic
+                    if lease_receivable_query:
+                        adjacent_score += 0.25 * _lease_role_prior(
+                            slot.requirement.query,
+                            _table_text(table),
+                            fold_text(table.title or ""),
+                        )
                     selected.append(
                         RetrievalCandidate(
                             table_id=table_id,

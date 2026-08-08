@@ -23,30 +23,65 @@ def _get_candidate_scope(candidate: LinkCandidate) -> str:
 
 def _score_candidate(
     candidate: LinkCandidate,
-    expected_ticker: str | None,
-    expected_year: int | None,
-    expected_scope: str | None,
+    slot: EvidenceSlot,
 ) -> float:
     score = candidate.score
     meta = candidate.reference.metadata
     
     ticker = meta.get("ticker")
-    year = meta.get("fiscal_year")
+    year = str(meta.get("fiscal_year")) if meta.get("fiscal_year") is not None else None
     scope = meta.get("scope") or "unknown"
+    
+    expected_ticker = slot.ticker
+    report_year = slot.report_year
+    requested_year = slot.requested_year
+    expected_scope = slot.scope.value
 
     # Thưởng tính nhất quán
     if expected_ticker and ticker == expected_ticker:
         score += 0.1
-    if expected_year and year == str(expected_year):
-        score += 0.1
-    if expected_scope and expected_scope != "unknown" and scope == expected_scope:
-        score += 0.1
 
-    # Phạt mạnh
+    # Năm phù hợp: 
+    # - Nếu report_year khác requested_year (ví dụ slot năm 2022 có report_year 2023)
+    #   thì report_year là năm báo cáo chứa dữ liệu, ưu tiên match theo report_year
+    # - Nếu report_year == requested_year thì chỉ cần match requested_year
+    if report_year and requested_year and report_year != requested_year:
+        # Slot yêu cầu dữ liệu năm prior từ báo cáo năm sau
+        # Ví dụ: slot year=2022, report_year=2023 -> candidate nên từ report 2023
+        if year == str(report_year):
+            score += 0.15  # Bonus lớn hơn vì đây là đúng report
+        elif year == str(requested_year):
+            score += 0.05  # Bonus nhỏ nếu từ đúng requested year
+    else:
+        # report_year == requested_year: chỉ cần match 1 trong 2
+        if report_year and year == str(report_year):
+            score += 0.1
+        elif requested_year and year == str(requested_year):
+            score += 0.05
+        
+    if expected_scope and expected_scope != "unknown":
+        if scope == expected_scope:
+            score += 0.1
+    # Unknown scope is deliberately neutral. Preferring consolidated here can
+    # override a slightly stronger separate-report match.
+        
+    import re
+    if re.search(r'table_[1-9]$', candidate.reference.table_id):
+        score += 0.02
+
+    # Phạt mạnh nếu sai ticker
     if expected_ticker and ticker and ticker != expected_ticker:
         score -= 100.0
-    if expected_year and year and year != str(expected_year):
-        score -= 100.0
+        
+    # Phạt mạnh nếu sai năm
+    # Chỉ cho phép: requested_year, requested_year+1 hoặc report_year (nếu có)
+    if year and requested_year:
+        allowed_years = {str(requested_year), str(requested_year + 1)}
+        if report_year:
+            allowed_years.add(str(report_year))
+            allowed_years.add(str(report_year + 1))
+        if year not in allowed_years:
+            score -= 100.0
 
     return score
 
@@ -83,13 +118,13 @@ def select_consistent_links(
 
                 best_cand = max(
                     compatible,
-                    key=lambda c: _score_candidate(c, slot.ticker, slot.requested_year, slot.scope.value)
+                    key=lambda c: _score_candidate(c, slot)
                 )
                 selected_candidates.append(best_cand)
 
             if len(selected_candidates) == len(group_slots) and group_slots:
                 group_score = sum(
-                    _score_candidate(c, s.ticker, s.requested_year, s.scope.value)
+                    _score_candidate(c, s)
                     for c, s in zip(selected_candidates, group_slots)
                 )
                 
@@ -102,6 +137,11 @@ def select_consistent_links(
                 requested_scopes = {s.scope.value for s in group_slots if s.scope.value != "unknown"}
                 if requested_scopes and scope in requested_scopes:
                     group_score += 0.5
+                elif not requested_scopes and scope == "consolidated":
+                    # Use consolidated only as a small group-level tie-breaker.
+                    # Applying this per slot makes the bias grow with the
+                    # number of years and can override stronger evidence.
+                    group_score += 0.05
                     
                 if best_group is None or group_score > best_group.score:
                     best_group = GroupSelection(
@@ -120,7 +160,7 @@ def select_consistent_links(
                 if slot_candidates:
                     best_cand = max(
                         slot_candidates,
-                        key=lambda c: _score_candidate(c, slot.ticker, slot.requested_year, slot.scope.value)
+                        key=lambda c: _score_candidate(c, slot)
                     )
                     selected_references[slot.slot_id] = best_cand.reference
 

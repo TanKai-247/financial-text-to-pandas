@@ -34,6 +34,9 @@ class LinkCandidate:
 
 def _row_similarity(metric_tokens: list[str], row_label: str) -> float:
     row_tokens = fold_tokens(row_label)
+    while row_tokens and (row_tokens[0].isdigit() or re.match(r'^(i|v|x|l|c|d|m)+$', row_tokens[0])):
+        row_tokens = row_tokens[1:]
+        
     if not metric_tokens or not row_tokens:
         return 0.0
     if row_tokens == metric_tokens:
@@ -43,6 +46,22 @@ def _row_similarity(metric_tokens: list[str], row_label: str) -> float:
     if metric_phrase in row_phrase:
         length_penalty = len(metric_tokens) / len(row_tokens)
         return 0.85 + 0.15 * length_penalty
+        
+    # Check if all tokens appear in order
+    last_idx = -1
+    in_order = True
+    match_tokens = metric_tokens[1:] if metric_tokens and metric_tokens[0] == "tong" else metric_tokens
+    for token in match_tokens:
+        try:
+            idx = row_tokens.index(token, last_idx + 1)
+            last_idx = idx
+        except ValueError:
+            in_order = False
+            break
+            
+    if in_order:
+        length_penalty = len(metric_tokens) / len(row_tokens)
+        return 0.7 + 0.1 * length_penalty
     overlap = len(set(metric_tokens) & set(row_tokens))
     precision = overlap / len(set(row_tokens))
     recall = overlap / len(set(metric_tokens))
@@ -58,6 +77,20 @@ def _column_context(frame: Any, row_index: int, column_index: int) -> str:
         value = str(frame.iat[header_row, column_index]).strip()
         if value and value not in values:
             values.append(value)
+    # Some notes contain consecutive current/prior-year blocks in one table.
+    # Carry the nearest block marker down to its data rows so period matching
+    # does not depend only on the first header rows.
+    for section_row in range(row_index - 1, header_limit - 1, -1):
+        row_values = " ".join(str(value) for value in frame.iloc[section_row])
+        folded_row = " ".join(fold_tokens(row_values))
+        if any(
+            marker in folded_row
+            for marker in ("nam nay", "nam truoc", "ky nay", "ky truoc")
+        ):
+            marker = str(frame.iat[section_row, column_index]).strip()
+            if marker and marker not in values:
+                values.append(marker)
+            break
     return " | ".join(values)
 
 
@@ -99,20 +132,36 @@ def _period_score(
         prior_column = any(marker in folded_context for marker in prior_markers) or bool(
             START_DATE_PATTERN.search(column_context)
         )
-        if fiscal_year == requested_year:
-            if current_column:
-                return 0.9, period
-            if prior_column:
-                continue
-            if any(marker in folded_row for marker in current_markers):
-                return 0.95, period
-        if fiscal_year == requested_year + 1:
-            if prior_column:
-                return 0.9, period
-            if current_column:
-                continue
-            if any(marker in folded_row for marker in prior_markers):
-                return 0.9, period
+        if opening_balance:
+            if fiscal_year == requested_year:
+                if prior_column:
+                    return 0.9, period
+                if current_column:
+                    continue
+                if any(marker in folded_row for marker in prior_markers):
+                    return 0.95, period
+            if fiscal_year == requested_year - 1:
+                if current_column:
+                    return 0.9, period
+                if prior_column:
+                    continue
+                if any(marker in folded_row for marker in current_markers):
+                    return 0.9, period
+        else:
+            if fiscal_year == requested_year:
+                if current_column:
+                    return 0.9, period
+                if prior_column:
+                    continue
+                if any(marker in folded_row for marker in current_markers):
+                    return 0.95, period
+            if fiscal_year == requested_year + 1:
+                if prior_column:
+                    return 0.9, period
+                if current_column:
+                    continue
+                if any(marker in folded_row for marker in prior_markers):
+                    return 0.9, period
         if (
             point_in_time
             and str(int(period) + 1) in column_context
@@ -125,14 +174,39 @@ def _period_score(
 
 
 def _table_unit(table: ExtractedTable, frame: Any, row_index: int) -> str | None:
+    # First: scan dataframe header rows for explicit unit declaration (e.g. 'triệu VND')
+    # This is more reliable than the DB unit column which can have 'Hội đồng' false positives
+    header_snippets: list[str] = []
+    for header_row in range(min(row_index, 6)):
+        for cell_val in frame.iloc[header_row].tolist():
+            header_snippets.append(str(cell_val))
+    if header_snippets:
+        header_detected = detect_unit(" ".join(header_snippets))
+        if header_detected:
+            return header_detected
+
+    # Fall back to DB-stored unit (may have false positives from 'Hội đồng')
     if table.unit:
+        # Re-validate: only trust DB unit if it's a known scale word, not just 'đồng'
+        # which might have been picked up from context like 'Hội đồng quản trị'
+        db_unit_validated = detect_unit(table.unit)
+        if db_unit_validated and db_unit_validated != "đồng":
+            return db_unit_validated
+        # If DB says 'đồng' but that could be false positive, try to confirm from title/context
+        snippets = [table.title or ""]
+        for context_item in table.metadata.get("context_lines", []):
+            snippets.append(str(context_item))
+        for context_item in table.metadata.get("context_json", []):
+            snippets.append(str(context_item))
+        context_detected = detect_unit(" ".join(snippets))
+        if context_detected:
+            return context_detected
         return table.unit
+
     inherited = table.metadata.get("inherited_unit")
     if inherited:
         return str(inherited)
     snippets = [table.title or ""]
-    for header_row in range(min(row_index, 6)):
-        snippets.extend(str(value) for value in frame.iloc[header_row].tolist())
     for context_item in table.metadata.get("context_lines", []):
         snippets.append(str(context_item))
     for context_item in table.metadata.get("context_json", []):
@@ -140,8 +214,7 @@ def _table_unit(table: ExtractedTable, frame: Any, row_index: int) -> str | None
     detected = detect_unit(" ".join(snippets))
     if detected:
         return detected
-    inherited = table.metadata.get("inherited_unit")
-    return str(inherited) if inherited else None
+    return None
 
 
 def _hierarchical_row_context(frame: Any, row_index: int, label_column: int) -> str:
@@ -189,12 +262,28 @@ def link_table_cells(
         label_column = infer_row_label_column(table)
         for row_index, row in enumerate(frame.itertuples(index=False, name=None)):
             row_label = str(row[label_column]).strip()
+            effective_label_column = label_column
+            if not row_label:
+                for candidate_column, candidate_value in enumerate(row):
+                    candidate_label = str(candidate_value).strip()
+                    if (
+                        candidate_column != label_column
+                        and candidate_label
+                        and parse_vietnamese_number(candidate_label) is None
+                    ):
+                        row_label = candidate_label
+                        effective_label_column = candidate_column
+                        break
             if not row_label:
                 continue
             row_score = _row_similarity(metric_tokens, row_label)
             context = table.metadata.get("context_lines", [])
             context = [value for value in context if "<table" not in str(value).casefold()]
-            hierarchy = _hierarchical_row_context(frame, row_index, label_column)
+            hierarchy = _hierarchical_row_context(
+                frame,
+                row_index,
+                effective_label_column,
+            )
             context_text = " ".join(
                 [table.title or "", *(str(value) for value in context), hierarchy]
             )
@@ -204,12 +293,48 @@ def link_table_cells(
                 metric_tokens, f"{hierarchy} {row_label}".strip()
             )
             row_score = max(row_score, contextual_score, hierarchical_score)
-            if "tong cong" in " ".join(fold_tokens(row_label)):
+            folded_row_label = " ".join(fold_tokens(row_label))
+            if "tong cong" in folded_row_label or folded_row_label == "cong":
                 title_score = _row_similarity(metric_tokens, table.title or "")
-                if title_score >= 0.8:
-                    row_score = min(1.0, max(row_score, title_score + 0.04))
+                hierarchy_score = _row_similarity(metric_tokens, hierarchy)
+                parent_score = max(title_score, hierarchy_score)
+                if parent_score >= 0.4:
+                    row_score = min(1.0, max(row_score, parent_score + 0.1))
             folded_question = " ".join(fold_tokens(question.text))
             folded_label = " ".join(fold_tokens(row_label))
+            folded_metric = " ".join(metric_tokens)
+            short_term_metric = any(
+                marker in folded_metric
+                for marker in (
+                    "duoi mot nam",
+                    "duoi 1 nam",
+                    "den mot nam",
+                    "den 1 nam",
+                    "tu 1 nam tro xuong",
+                )
+            )
+            short_term_row = any(
+                marker in folded_label
+                for marker in (
+                    "duoi mot nam",
+                    "duoi 1 nam",
+                    "den mot nam",
+                    "den 1 nam",
+                    "tu 1 nam tro xuong",
+                )
+            )
+            aggregate_row = "tong cong" in folded_label or folded_label == "cong"
+            if (
+                intent.operation == OperationType.AVERAGE_OF_RATIOS
+                and "tong" in metric_tokens
+                and aggregate_row
+            ):
+                row_score = max(row_score, 0.75)
+            if short_term_metric:
+                if short_term_row:
+                    row_score = min(1.0, row_score + 0.20)
+                elif aggregate_row:
+                    row_score = max(0.0, row_score - 0.25)
             if "cuoi nam" in folded_question or "tai ngay" in folded_question:
                 if "cuoi nam" in folded_label or "cuoi ky" in folded_label:
                     row_score = min(1.0, row_score + 0.08)
@@ -258,6 +383,15 @@ def link_table_cells(
                     0.95 * _row_similarity(metric_tokens, f"{row_label} {column_context}".strip()),
                 )
                 score = 0.6 * cell_row_score + 0.2 * column_score + 0.2 * retrieval_score
+                folded_column = " ".join(fold_tokens(column_context))
+                if (
+                    "tong" in metric_tokens
+                    and any(
+                        marker in folded_column
+                        for marker in ("tong", "cong thu nhap", "tong cong")
+                    )
+                ):
+                    score += 0.08
                 raw_is_percentage = "%" in str(raw_value)
                 if intent.output_unit == "%" and intent.operation == OperationType.LOOKUP:
                     score += 0.18 if raw_is_percentage else -0.18

@@ -32,6 +32,8 @@ def _unit_multiplier(unit: str | None) -> float:
     folded = _fold(unit)
     if "%" in unit or "phan tram" in folded:
         return 1.0
+    if "nghin ty" in folded or "ngan ty" in folded or "1000000000000" in folded or "1.000.000.000.000" in folded:
+        return 1_000_000_000_000.0
     if "tram ty" in folded or "100.000.000.000" in folded or "100000000000" in folded:
         return 100_000_000_000.0
     if "ty" in folded or "1000000000" in folded or "1.000.000.000" in folded:
@@ -81,7 +83,10 @@ def _calculation(plan: ProgramPlan, values: dict[str, str]) -> tuple[str, bool]:
         return next(iter(values.values())), True
     if operation == OperationType.DIFFERENCE:
         _required_inputs(plan, {"left", "right"})
-        return f"{values['left']} - {values['right']}", True
+        expression = f"{values['left']} - {values['right']}"
+        if plan.parameters.get("absolute") is True:
+            expression = f"abs({expression})"
+        return expression, True
     if operation == OperationType.GROWTH_RATE:
         _required_inputs(plan, {"current", "prior"})
         expression = f"({values['current']} - {values['prior']}) / abs({values['prior']})"
@@ -89,6 +94,26 @@ def _calculation(plan: ProgramPlan, values: dict[str, str]) -> tuple[str, bool]:
     if operation == OperationType.RATIO:
         _required_inputs(plan, {"numerator", "denominator"})
         return f"{values['numerator']} / {values['denominator']}", False
+    if operation == OperationType.AVERAGE_OF_RATIOS:
+        numerators = {
+            name.removeprefix("numerator_"): expression
+            for name, expression in values.items()
+            if name.startswith("numerator_")
+        }
+        denominators = {
+            name.removeprefix("denominator_"): expression
+            for name, expression in values.items()
+            if name.startswith("denominator_")
+        }
+        if not numerators or set(numerators) != set(denominators):
+            raise InvalidProgramPlanError(
+                "average_of_ratios requires paired ticker inputs."
+            )
+        ratios = [
+            f"({numerators[key]} / {denominators[key]})"
+            for key in numerators
+        ]
+        return f"({' + '.join(ratios)}) / {len(ratios)}", False
     if operation == OperationType.SUM:
         return " + ".join(values.values()), True
     if operation == OperationType.AVERAGE:
@@ -97,9 +122,18 @@ def _calculation(plan: ProgramPlan, values: dict[str, str]) -> tuple[str, bool]:
         return f"min({', '.join(values.values())})", True
     if operation == OperationType.MAXIMUM:
         return f"max({', '.join(values.values())})", True
-    if operation in {OperationType.ROE, OperationType.ROA}:
+    if operation in {OperationType.ARGMAX_PERIOD, OperationType.ARGMIN_PERIOD}:
+        periods = []
+        for name in values:
+            p = plan.inputs[name].period
+            periods.append(p if p else "0")
+        periods_arr = "[" + ", ".join(f"float('{p}')" if str(p).replace('.','',1).isdigit() else f"'{p}'" for p in periods) + "]"
+        values_arr = "[" + ", ".join(values.values()) + "]"
+        func = "idxmax" if operation == OperationType.ARGMAX_PERIOD else "idxmin"
+        return f"float(pd.Series({values_arr}, index={periods_arr}).{func}())", False
+    if operation in {OperationType.ROE, OperationType.ROA, OperationType.RETURN_ON_AVERAGE_EQUITY}:
         _required_inputs(plan, {"net_income"})
-        denominator_name = "equity" if operation == OperationType.ROE else "assets"
+        denominator_name = "equity" if operation in {OperationType.ROE, OperationType.RETURN_ON_AVERAGE_EQUITY} else "assets"
         current_name = f"{denominator_name}_current"
         prior_name = f"{denominator_name}_prior"
         if denominator_name in values:
@@ -541,4 +575,3 @@ def compile_plan(
         return _compile_compound_plan(plan, bindings)
 
     return _compile_direct_plan(plan, bindings)
-

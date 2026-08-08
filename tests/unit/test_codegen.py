@@ -55,6 +55,40 @@ def test_compile_growth_rate() -> None:
     assert execute_pandas_query(compiled.code, {"df1": frame}) == pytest.approx(20.0)
 
 
+def test_compile_absolute_difference() -> None:
+    frame = pd.DataFrame([[10, 20]])
+    plan = ProgramPlan(
+        operation=OperationType.DIFFERENCE,
+        inputs={
+            "left": _reference("DOC|table_0", 0, 0, "10"),
+            "right": _reference("DOC|table_0", 0, 1, "20"),
+        },
+        parameters={"absolute": True},
+    )
+
+    compiled = compile_plan(plan, {"DOC|table_0": "df1"})
+
+    assert execute_pandas_query(compiled.code, {"df1": frame}) == 10.0
+
+
+def test_compile_average_of_ratios() -> None:
+    frame = pd.DataFrame([[20, 100], [30, 60]])
+    plan = ProgramPlan(
+        operation=OperationType.AVERAGE_OF_RATIOS,
+        inputs={
+            "numerator_A": _reference("DOC|table_0", 0, 0, "20"),
+            "denominator_A": _reference("DOC|table_0", 0, 1, "100"),
+            "numerator_B": _reference("DOC|table_0", 1, 0, "30"),
+            "denominator_B": _reference("DOC|table_0", 1, 1, "60"),
+        },
+        output_unit="%",
+    )
+
+    compiled = compile_plan(plan, {"DOC|table_0": "df1"})
+
+    assert execute_pandas_query(compiled.code, {"df1": frame}) == 35.0
+
+
 @pytest.mark.parametrize(
     ("operation", "names", "output_unit", "expected"),
     [

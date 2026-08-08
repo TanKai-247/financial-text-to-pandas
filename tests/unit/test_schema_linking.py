@@ -145,3 +145,42 @@ def test_schema_linker_prefers_percentage_cell_for_percentage_lookup() -> None:
 
     assert candidates[0].reference.column_index == 1
     assert candidates[0].reference.unit == "%"
+
+
+def test_schema_linker_falls_back_to_total_label_in_first_column() -> None:
+    table = ExtractedTable(
+        table_id="AAA_2025|table_3",
+        report_id="AAA_2025",
+        dataframe=pd.DataFrame(
+            [
+                ["", "Chuc danh", "Cong thu nhap"],
+                ["Nam nay", "Nam nay", "Nam nay"],
+                ["Ong A", "Tong giam doc", "100"],
+                ["Nam truoc", "Nam truoc", "Nam truoc"],
+                ["Ong A", "Tong giam doc", "90"],
+                ["Cong", "", "90"],
+            ]
+        ),
+        table_ordinal=3,
+        title="Thu nhap thanh vien quan ly chu chot",
+        metadata={"fiscal_year": 2025, "scope": "consolidated"},
+    )
+    intent = QueryIntent(
+        tickers=["AAA"],
+        periods=["2024"],
+        metrics=["thu nhap thanh vien quan ly chu chot"],
+        operation=OperationType.LOOKUP,
+        scope=ReportScope.CONSOLIDATED,
+    )
+
+    candidates = link_table_cells(
+        Question(1, "Tong thu nhap quan ly chu chot nam 2024?"),
+        intent,
+        [table],
+    )
+
+    best = candidates[0].reference
+    assert best.row_label == "Cong"
+    assert best.row_index == 5
+    assert best.column_index == 2
+    assert best.normalized_value == 90

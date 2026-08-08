@@ -39,6 +39,8 @@ def link_coverage_slots(
     """Link cells independently inside every evidence slot's candidate tables."""
     if top_k_per_slot < 1:
         raise ValueError("top_k_per_slot must be positive.")
+    if intent.operation == OperationType.AVERAGE_OF_RATIOS:
+        top_k_per_slot = max(top_k_per_slot, 30)
     results: list[SlotLinkResult] = []
     for evidence in coverage.slots:
         slot = evidence.slot
@@ -62,7 +64,10 @@ def link_coverage_slots(
             tickers=[slot.ticker] if slot.ticker else [],
             periods=[str(slot.requested_year)] if slot.requested_year is not None else [],
             metrics=[slot.requirement.query],
-            operation=OperationType.LOOKUP,
+            # Preserve the top-level operation. A computational question can
+            # request a percentage output without its evidence cells being
+            # percentages (for example, growth between two VND values).
+            operation=intent.operation,
             report_types=list(intent.report_types),
             scope=slot.scope,
             output_unit=(intent.output_unit if slot.requirement.name == "value" else None),

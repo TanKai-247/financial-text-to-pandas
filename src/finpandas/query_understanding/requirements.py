@@ -35,8 +35,29 @@ def _clean_clause(clause: str, intent: QueryIntent) -> str:
 
 
 METRIC_ALIASES = (
+    (
+        r"tien thue.*(?:duoi|den).*1 nam",
+        (
+            "tien thue toi thieu thu duoc trong tuong lai "
+            "hop dong thue hoat dong duoi mot nam"
+        ),
+    ),
+    (
+        r"tong.*tien thue.*tuong lai",
+        (
+            "tong cong tien thue toi thieu thu duoc trong tuong lai "
+            "hop dong thue hoat dong"
+        ),
+    ),
+    (
+        r"(?:tong )?thu lao.*(?:thanh vien quan ly|quan ly chu chot)",
+        "tong thu nhap thanh vien quan ly chu chot ban kiem soat",
+    ),
     (r"so co phieu pho thong.*binh quan gia quyen", "co phieu pho thong binh quan gia quyen"),
     (r"gia tri con lai.*tai san co dinh vo hinh", "gia tri con lai tai san co dinh vo hinh"),
+    (r"tang tai san co dinh", "mua sam xay dung tai san co dinh"),
+    (r"tscd huu hinh", "tai san co dinh huu hinh"),
+    (r"tscd", "tai san co dinh"),
     (r"chi phi xay dung co ban do dang", "chi phi xay dung co ban do dang"),
     (r"gia goc.*hang gui di ban", "hang gui di ban"),
     (r"tien gui.*dai dien chu so huu", "tien gui tai dai dien chu so huu"),
@@ -93,7 +114,27 @@ def _entity_qualified_metric(text: str, intent: QueryIntent, canonical: str) -> 
 
 def _ratio_requirements(text: str, intent: QueryIntent) -> tuple[MetricRequirement, ...]:
     folded = fold_text(text)
-    if " tren " not in f" {folded} ":
+    separator = (
+        " tren "
+        if " tren " in f" {folded} "
+        else " so voi "
+        if " so voi " in f" {folded} "
+        else None
+    )
+    if separator is None:
+        if "ty trong " in folded:
+            part = folded.split("ty trong ", 1)[1]
+            for prefix in ("cua ", "nam ", "trong ", "so voi "):
+                if prefix in part:
+                    part = part.split(prefix, 1)[0].strip()
+            num = _clean_clause(part, intent)
+            if num:
+                num_tokens = num.split()
+                den = "tong " + " ".join(num_tokens[:2]) if len(num_tokens) >= 2 else "tong " + num
+                return (
+                    MetricRequirement("numerator", num),
+                    MetricRequirement("denominator", den),
+                )
         canonical = _canonical_metric(folded)
         query = (
             _entity_qualified_metric(text, intent, canonical)
@@ -103,10 +144,15 @@ def _ratio_requirements(text: str, intent: QueryIntent) -> tuple[MetricRequireme
             else _clean_clause(text, intent)
         )
         return (MetricRequirement("value", query),)
-    left, right = folded.split(" tren ", 1)
-    for prefix in ("ty le ", "ty so "):
+    left, right = folded.split(separator, 1)
+    for prefix in ("ty le phan tram ", "ty le ", "ty so "):
         if prefix in left:
             left = left.rsplit(prefix, 1)[1]
+    right = re.split(
+        r"\s+cho\s+\d+\s+cong ty\b",
+        right,
+        maxsplit=1,
+    )[0]
     numerator = _clean_clause(left, intent)
     denominator = _clean_clause(right, intent)
     if not numerator or not denominator:
@@ -127,9 +173,12 @@ def extract_metric_requirements(
     text = question.text if isinstance(question, Question) else question
     folded = fold_text(text)
     operation = intent.operation
-    if operation == OperationType.RATIO:
+    if operation in {
+        OperationType.RATIO,
+        OperationType.AVERAGE_OF_RATIOS,
+    }:
         return _ratio_requirements(text, intent)
-    if operation == OperationType.ROE:
+    if operation in (OperationType.ROE, OperationType.RETURN_ON_AVERAGE_EQUITY):
         return (
             MetricRequirement("net_income", "loi nhuan sau thue"),
             MetricRequirement("equity", "von chu so huu"),

@@ -64,6 +64,66 @@ def test_direct_plan_no_regression() -> None:
     assert selected["dir_1"] == c1.reference # Highest score
 
 
+def test_stronger_evidence_overrides_default_consolidated_tiebreak() -> None:
+    slot = EvidenceSlot(
+        slot_id="dir_1",
+        ticker="AAA",
+        requested_year=2021,
+        scope=ReportScope.UNKNOWN,
+        requirement=MetricRequirement(name="value", query="metric1"),
+        group_key=None,
+    )
+    separate = LinkCandidate(
+        CellReference(
+            "separate_table",
+            row_label="metric",
+            column_label="value",
+            raw_value="1",
+            normalized_value=1.0,
+            row_index=1,
+            column_index=1,
+            period="2021",
+            metadata={
+                "scope": "separate",
+                "ticker": "AAA",
+                "fiscal_year": "2021",
+            },
+        ),
+        score=0.96,
+        metric_score=0.96,
+        year_score=0.9,
+        scope_score=0.9,
+    )
+    consolidated = LinkCandidate(
+        CellReference(
+            "consolidated_table",
+            row_label="metric",
+            column_label="value",
+            raw_value="1",
+            normalized_value=1.0,
+            row_index=1,
+            column_index=1,
+            period="2021",
+            metadata={
+                "scope": "consolidated",
+                "ticker": "AAA",
+                "fiscal_year": "2021",
+            },
+        ),
+        score=0.90,
+        metric_score=0.90,
+        year_score=0.9,
+        scope_score=0.9,
+    )
+
+    selected = select_consistent_links(
+        (slot,),
+        {"dir_1": (separate, consolidated)},
+    )
+
+    assert selected["dir_1"] == separate.reference
+
+
 def test_no_ticker_change() -> None:
     # Test 3: Không đổi ticker
     slot = EvidenceSlot(
@@ -106,3 +166,4 @@ def test_no_year_change() -> None:
     selected = select_consistent_links((slot,), candidates_by_slot)
     
     assert selected["dir_1"] == c2.reference
+
