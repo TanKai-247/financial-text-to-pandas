@@ -1,0 +1,1901 @@
+﻿qid,operation_family,parsed_operation,typed_ir_operation,validator_valid,validator_errors,typed_planner_activated,champion_fallback,decision_reason,champion_answer,challenger_answer,champion_correct,challenger_correct,gained,regressed,final_answer_changed,status,rejection_code,error,typed_compile_error,compiled_pandas_query
+2,lookup,lookup,lookup,True,[],False,True,unsupported_operation,405441889.0,405441889.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[13, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+result = float((value_0) / 1000000.0)"
+36,lookup,sum,sum,True,[],False,True,incomplete_semantics,624529.172455,624529.172455,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[12, 4]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1000000.0)"
+132,lookup,lookup,lookup,True,[],False,True,unsupported_operation,359.671233,359.671233,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[8, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1000000.0)"
+160,lookup,lookup,lookup,True,[],False,True,unsupported_operation,23989930.0,23989930.0,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[1, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+result = float((value_0) / 1000000.0)"
+165,lookup,lookup,lookup,True,[],False,True,unsupported_operation,12.5564259968,12.5564259968,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[19, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 100000000000.0)"
+172,lookup,lookup,lookup,True,[],False,True,unsupported_operation,2.559317063142,2.559317063142,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[4, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1000000000000.0)"
+197,lookup,lookup,lookup,True,[],True,False,exact_requested_unit_repair,-0.877765,-877765.0,False,True,True,False,True,planned,none,,,"text_0 = str(df1.iloc[10, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+result = float((value_0) / 1000000.0)"
+354,lookup,lookup,lookup,True,[],False,True,unsupported_operation,14.03105977583,14.03105977583,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[6, 7]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 100000000000.0)"
+363,compound/multi-step,maximum,maximum,False,"[""range_periods_missing:[2017, 2018, 2019]""]",False,True,validator_rejected,3070.7817982,3070.7817982,False,False,False,False,False,relaxed,low_link_confidence,,,"text_0 = str(df1.iloc[9, 5]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[9, 5]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float((max(value_0, value_1)) / 1000000000.0)"
+395,compound/multi-step,lookup,lookup,True,[],False,True,unsupported_operation,2007397494749.0,2007397494749.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[4, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1.0)"
+409,financial_formula,profit_margin,financial_formula,True,[],False,True,incomplete_semantics,1861580748559.0,1861580748559.0,False,False,False,False,False,proxy_lookup,internal_error,RuntimeError: Champion planner did not produce a fallback plan,,"text_0 = str(df1.iloc[2, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1.0)"
+410,financial_formula,return_on_average_equity,financial_formula,True,[],False,True,incomplete_semantics,114647457983699.0,114647457983699.0,False,False,False,False,False,proxy_lookup,internal_error,RuntimeError: Champion planner did not produce a fallback plan,,"text_0 = str(df1.iloc[2, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1.0)"
+461,compound/multi-step,maximum,maximum,True,[],True,False,explicit_multi_operand_semantics,34439804735189.0,34439804735189.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[16, 4]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[2, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[19, 3]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+result = float((max(value_0, value_1, value_2)) / 1.0)"
+488,financial_formula,profit_margin,financial_formula,True,[],True,False,explicit_filter_ratio_sum_formula,7.924787123725,4.889941239382,False,False,False,False,True,planned,none,,,"text_0 = str(df1.iloc[19, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[3, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[6, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1000000000.0
+text_3 = str(df4.iloc[3, 3]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df5.iloc[21, 4]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+text_5 = str(df6.iloc[2, 3]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1.0
+text_6 = str(df7.iloc[17, 3]).strip()
+sign_6 = -1.0 if text_6.startswith(""("") and text_6.endswith("")"") else 1.0
+clean_6 = text_6.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_6 and ""."" in clean_6:
+    clean_6 = clean_6.replace(""."", """").replace("","", ""."") if clean_6.rfind("","") > clean_6.rfind(""."") else clean_6.replace("","", """")
+elif clean_6.count(""."") > 1 or clean_6.count("","") > 1:
+    clean_6 = clean_6.replace(""."", """").replace("","", """")
+elif ""."" in clean_6 or "","" in clean_6:
+    _mark = ""."" if ""."" in clean_6 else "",""
+    _left, _right = clean_6.rsplit(_mark, 1)
+    clean_6 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_6 = 0.0 if not clean_6 or text_6.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_6 * float(clean_6) * 1.0
+text_7 = str(df8.iloc[14, 2]).strip()
+sign_7 = -1.0 if text_7.startswith(""("") and text_7.endswith("")"") else 1.0
+clean_7 = text_7.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_7 and ""."" in clean_7:
+    clean_7 = clean_7.replace(""."", """").replace("","", ""."") if clean_7.rfind("","") > clean_7.rfind(""."") else clean_7.replace("","", """")
+elif clean_7.count(""."") > 1 or clean_7.count("","") > 1:
+    clean_7 = clean_7.replace(""."", """").replace("","", """")
+elif ""."" in clean_7 or "","" in clean_7:
+    _mark = ""."" if ""."" in clean_7 else "",""
+    _left, _right = clean_7.rsplit(_mark, 1)
+    clean_7 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_7 = 0.0 if not clean_7 or text_7.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_7 * float(clean_7) * 1.0
+result = float(((value_1 if value_1 != 0.0 and (value_0 / value_1) > 0.1 else 0.0) + (value_3 if value_3 != 0.0 and (value_2 / value_3) > 0.1 else 0.0) + (value_5 if value_5 != 0.0 and (value_4 / value_5) > 0.1 else 0.0) + (value_7 if value_7 != 0.0 and (value_6 / value_7) > 0.1 else 0.0)) / 1000000000000.0)"
+503,compound/multi-step,sum,compound,True,[],True,False,supported_selector_target_lookup,217.221702943,217.221702943,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[2, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[2, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[2, 3]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df4.iloc[2, 4]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df4.iloc[2, 3]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+text_5 = str(df5.iloc[2, 3]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1.0
+text_6 = str(df6.iloc[9, 1]).strip()
+sign_6 = -1.0 if text_6.startswith(""("") and text_6.endswith("")"") else 1.0
+clean_6 = text_6.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_6 and ""."" in clean_6:
+    clean_6 = clean_6.replace(""."", """").replace("","", ""."") if clean_6.rfind("","") > clean_6.rfind(""."") else clean_6.replace("","", """")
+elif clean_6.count(""."") > 1 or clean_6.count("","") > 1:
+    clean_6 = clean_6.replace(""."", """").replace("","", """")
+elif ""."" in clean_6 or "","" in clean_6:
+    _mark = ""."" if ""."" in clean_6 else "",""
+    _left, _right = clean_6.rsplit(_mark, 1)
+    clean_6 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_6 = 0.0 if not clean_6 or text_6.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_6 * float(clean_6) * 1.0
+text_7 = str(df7.iloc[5, 1]).strip()
+sign_7 = -1.0 if text_7.startswith(""("") and text_7.endswith("")"") else 1.0
+clean_7 = text_7.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_7 and ""."" in clean_7:
+    clean_7 = clean_7.replace(""."", """").replace("","", ""."") if clean_7.rfind("","") > clean_7.rfind(""."") else clean_7.replace("","", """")
+elif clean_7.count(""."") > 1 or clean_7.count("","") > 1:
+    clean_7 = clean_7.replace(""."", """").replace("","", """")
+elif ""."" in clean_7 or "","" in clean_7:
+    _mark = ""."" if ""."" in clean_7 else "",""
+    _left, _right = clean_7.rsplit(_mark, 1)
+    clean_7 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_7 = 0.0 if not clean_7 or text_7.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_7 * float(clean_7) * 1.0
+text_8 = str(df8.iloc[5, 1]).strip()
+sign_8 = -1.0 if text_8.startswith(""("") and text_8.endswith("")"") else 1.0
+clean_8 = text_8.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_8 and ""."" in clean_8:
+    clean_8 = clean_8.replace(""."", """").replace("","", ""."") if clean_8.rfind("","") > clean_8.rfind(""."") else clean_8.replace("","", """")
+elif clean_8.count(""."") > 1 or clean_8.count("","") > 1:
+    clean_8 = clean_8.replace(""."", """").replace("","", """")
+elif ""."" in clean_8 or "","" in clean_8:
+    _mark = ""."" if ""."" in clean_8 else "",""
+    _left, _right = clean_8.rsplit(_mark, 1)
+    clean_8 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_8 = 0.0 if not clean_8 or text_8.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_8 * float(clean_8) * 1.0
+text_9 = str(df9.iloc[7, 2]).strip()
+sign_9 = -1.0 if text_9.startswith(""("") and text_9.endswith("")"") else 1.0
+clean_9 = text_9.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_9 and ""."" in clean_9:
+    clean_9 = clean_9.replace(""."", """").replace("","", ""."") if clean_9.rfind("","") > clean_9.rfind(""."") else clean_9.replace("","", """")
+elif clean_9.count(""."") > 1 or clean_9.count("","") > 1:
+    clean_9 = clean_9.replace(""."", """").replace("","", """")
+elif ""."" in clean_9 or "","" in clean_9:
+    _mark = ""."" if ""."" in clean_9 else "",""
+    _left, _right = clean_9.rsplit(_mark, 1)
+    clean_9 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_9 = 0.0 if not clean_9 or text_9.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_9 * float(clean_9) * 1.0
+text_10 = str(df9.iloc[7, 1]).strip()
+sign_10 = -1.0 if text_10.startswith(""("") and text_10.endswith("")"") else 1.0
+clean_10 = text_10.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_10 and ""."" in clean_10:
+    clean_10 = clean_10.replace(""."", """").replace("","", ""."") if clean_10.rfind("","") > clean_10.rfind(""."") else clean_10.replace("","", """")
+elif clean_10.count(""."") > 1 or clean_10.count("","") > 1:
+    clean_10 = clean_10.replace(""."", """").replace("","", """")
+elif ""."" in clean_10 or "","" in clean_10:
+    _mark = ""."" if ""."" in clean_10 else "",""
+    _left, _right = clean_10.rsplit(_mark, 1)
+    clean_10 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_10 = 0.0 if not clean_10 or text_10.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_10 * float(clean_10) * 1.0
+text_11 = str(df10.iloc[7, 1]).strip()
+sign_11 = -1.0 if text_11.startswith(""("") and text_11.endswith("")"") else 1.0
+clean_11 = text_11.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_11 and ""."" in clean_11:
+    clean_11 = clean_11.replace(""."", """").replace("","", ""."") if clean_11.rfind("","") > clean_11.rfind(""."") else clean_11.replace("","", """")
+elif clean_11.count(""."") > 1 or clean_11.count("","") > 1:
+    clean_11 = clean_11.replace(""."", """").replace("","", """")
+elif ""."" in clean_11 or "","" in clean_11:
+    _mark = ""."" if ""."" in clean_11 else "",""
+    _left, _right = clean_11.rsplit(_mark, 1)
+    clean_11 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_11 = 0.0 if not clean_11 or text_11.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_11 * float(clean_11) * 1.0
+selection_score_0 = float(value_0)
+selection_score_1 = float(value_1)
+selection_score_2 = float(value_2)
+selection_score_3 = float(value_3)
+selection_score_4 = float(value_4)
+selection_score_5 = float(value_5)
+selected_key = '2015'
+selected_score = selection_score_0
+if selection_score_1 > selected_score:
+    selected_key = '2017'
+    selected_score = selection_score_1
+if selection_score_2 > selected_score:
+    selected_key = '2019'
+    selected_score = selection_score_2
+if selection_score_3 > selected_score:
+    selected_key = '2021'
+    selected_score = selection_score_3
+if selection_score_4 > selected_score:
+    selected_key = '2022'
+    selected_score = selection_score_4
+if selection_score_5 > selected_score:
+    selected_key = '2023'
+    selected_score = selection_score_5
+target_value = float(value_6)
+if selected_key == '2017':
+    target_value = float(value_7)
+if selected_key == '2019':
+    target_value = float(value_8)
+if selected_key == '2021':
+    target_value = float(value_9)
+if selected_key == '2022':
+    target_value = float(value_10)
+if selected_key == '2023':
+    target_value = float(value_11)
+result = float((target_value) / 1000000000.0)"
+507,compound/multi-step,ratio,compound,True,[],False,True,incomplete_semantics,1276804755241.0,1276804755241.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[11, 4]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[11, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[11, 3]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df3.iloc[9, 3]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df4.iloc[9, 3]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+text_5 = str(df5.iloc[15, 4]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1.0
+text_6 = str(df6.iloc[7, 3]).strip()
+sign_6 = -1.0 if text_6.startswith(""("") and text_6.endswith("")"") else 1.0
+clean_6 = text_6.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_6 and ""."" in clean_6:
+    clean_6 = clean_6.replace(""."", """").replace("","", ""."") if clean_6.rfind("","") > clean_6.rfind(""."") else clean_6.replace("","", """")
+elif clean_6.count(""."") > 1 or clean_6.count("","") > 1:
+    clean_6 = clean_6.replace(""."", """").replace("","", """")
+elif ""."" in clean_6 or "","" in clean_6:
+    _mark = ""."" if ""."" in clean_6 else "",""
+    _left, _right = clean_6.rsplit(_mark, 1)
+    clean_6 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_6 = 0.0 if not clean_6 or text_6.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_6 * float(clean_6) * 1.0
+text_7 = str(df7.iloc[7, 3]).strip()
+sign_7 = -1.0 if text_7.startswith(""("") and text_7.endswith("")"") else 1.0
+clean_7 = text_7.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_7 and ""."" in clean_7:
+    clean_7 = clean_7.replace(""."", """").replace("","", ""."") if clean_7.rfind("","") > clean_7.rfind(""."") else clean_7.replace("","", """")
+elif clean_7.count(""."") > 1 or clean_7.count("","") > 1:
+    clean_7 = clean_7.replace(""."", """").replace("","", """")
+elif ""."" in clean_7 or "","" in clean_7:
+    _mark = ""."" if ""."" in clean_7 else "",""
+    _left, _right = clean_7.rsplit(_mark, 1)
+    clean_7 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_7 = 0.0 if not clean_7 or text_7.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_7 * float(clean_7) * 1.0
+text_8 = str(df8.iloc[2, 2]).strip()
+sign_8 = -1.0 if text_8.startswith(""("") and text_8.endswith("")"") else 1.0
+clean_8 = text_8.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_8 and ""."" in clean_8:
+    clean_8 = clean_8.replace(""."", """").replace("","", ""."") if clean_8.rfind("","") > clean_8.rfind(""."") else clean_8.replace("","", """")
+elif clean_8.count(""."") > 1 or clean_8.count("","") > 1:
+    clean_8 = clean_8.replace(""."", """").replace("","", """")
+elif ""."" in clean_8 or "","" in clean_8:
+    _mark = ""."" if ""."" in clean_8 else "",""
+    _left, _right = clean_8.rsplit(_mark, 1)
+    clean_8 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_8 = 0.0 if not clean_8 or text_8.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_8 * float(clean_8) * 1.0
+text_9 = str(df9.iloc[2, 2]).strip()
+sign_9 = -1.0 if text_9.startswith(""("") and text_9.endswith("")"") else 1.0
+clean_9 = text_9.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_9 and ""."" in clean_9:
+    clean_9 = clean_9.replace(""."", """").replace("","", ""."") if clean_9.rfind("","") > clean_9.rfind(""."") else clean_9.replace("","", """")
+elif clean_9.count(""."") > 1 or clean_9.count("","") > 1:
+    clean_9 = clean_9.replace(""."", """").replace("","", """")
+elif ""."" in clean_9 or "","" in clean_9:
+    _mark = ""."" if ""."" in clean_9 else "",""
+    _left, _right = clean_9.rsplit(_mark, 1)
+    clean_9 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_9 = 0.0 if not clean_9 or text_9.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_9 * float(clean_9) * 1.0
+selection_score_0 = float(value_0)
+selection_score_1 = float(value_1)
+selection_score_2 = float(value_2)
+selection_score_3 = float(value_3)
+selection_score_4 = float(value_4)
+selected_key = '2015'
+selected_score = selection_score_0
+if selection_score_1 > selected_score:
+    selected_key = '2016'
+    selected_score = selection_score_1
+if selection_score_2 > selected_score:
+    selected_key = '2017'
+    selected_score = selection_score_2
+if selection_score_3 > selected_score:
+    selected_key = '2021'
+    selected_score = selection_score_3
+if selection_score_4 > selected_score:
+    selected_key = '2024'
+    selected_score = selection_score_4
+target_value = float(value_5)
+if selected_key == '2016':
+    target_value = float(value_6)
+if selected_key == '2017':
+    target_value = float(value_7)
+if selected_key == '2021':
+    target_value = float(value_8)
+if selected_key == '2024':
+    target_value = float(value_9)
+result = float((target_value) / 1.0)"
+513,compound/multi-step,sum,compound,True,[],True,False,supported_selector_target_lookup,93.414197135,93.414197135,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[14, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[13, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[13, 3]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df4.iloc[12, 4]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df4.iloc[12, 3]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+text_5 = str(df5.iloc[2, 3]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1.0
+text_6 = str(df6.iloc[2, 1]).strip()
+sign_6 = -1.0 if text_6.startswith(""("") and text_6.endswith("")"") else 1.0
+clean_6 = text_6.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_6 and ""."" in clean_6:
+    clean_6 = clean_6.replace(""."", """").replace("","", ""."") if clean_6.rfind("","") > clean_6.rfind(""."") else clean_6.replace("","", """")
+elif clean_6.count(""."") > 1 or clean_6.count("","") > 1:
+    clean_6 = clean_6.replace(""."", """").replace("","", """")
+elif ""."" in clean_6 or "","" in clean_6:
+    _mark = ""."" if ""."" in clean_6 else "",""
+    _left, _right = clean_6.rsplit(_mark, 1)
+    clean_6 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_6 = 0.0 if not clean_6 or text_6.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_6 * float(clean_6) * 1.0
+text_7 = str(df7.iloc[2, 1]).strip()
+sign_7 = -1.0 if text_7.startswith(""("") and text_7.endswith("")"") else 1.0
+clean_7 = text_7.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_7 and ""."" in clean_7:
+    clean_7 = clean_7.replace(""."", """").replace("","", ""."") if clean_7.rfind("","") > clean_7.rfind(""."") else clean_7.replace("","", """")
+elif clean_7.count(""."") > 1 or clean_7.count("","") > 1:
+    clean_7 = clean_7.replace(""."", """").replace("","", """")
+elif ""."" in clean_7 or "","" in clean_7:
+    _mark = ""."" if ""."" in clean_7 else "",""
+    _left, _right = clean_7.rsplit(_mark, 1)
+    clean_7 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_7 = 0.0 if not clean_7 or text_7.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_7 * float(clean_7) * 1.0
+text_8 = str(df8.iloc[3, 3]).strip()
+sign_8 = -1.0 if text_8.startswith(""("") and text_8.endswith("")"") else 1.0
+clean_8 = text_8.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_8 and ""."" in clean_8:
+    clean_8 = clean_8.replace(""."", """").replace("","", ""."") if clean_8.rfind("","") > clean_8.rfind(""."") else clean_8.replace("","", """")
+elif clean_8.count(""."") > 1 or clean_8.count("","") > 1:
+    clean_8 = clean_8.replace(""."", """").replace("","", """")
+elif ""."" in clean_8 or "","" in clean_8:
+    _mark = ""."" if ""."" in clean_8 else "",""
+    _left, _right = clean_8.rsplit(_mark, 1)
+    clean_8 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_8 = 0.0 if not clean_8 or text_8.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_8 * float(clean_8) * 1.0
+text_9 = str(df8.iloc[3, 1]).strip()
+sign_9 = -1.0 if text_9.startswith(""("") and text_9.endswith("")"") else 1.0
+clean_9 = text_9.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_9 and ""."" in clean_9:
+    clean_9 = clean_9.replace(""."", """").replace("","", ""."") if clean_9.rfind("","") > clean_9.rfind(""."") else clean_9.replace("","", """")
+elif clean_9.count(""."") > 1 or clean_9.count("","") > 1:
+    clean_9 = clean_9.replace(""."", """").replace("","", """")
+elif ""."" in clean_9 or "","" in clean_9:
+    _mark = ""."" if ""."" in clean_9 else "",""
+    _left, _right = clean_9.rsplit(_mark, 1)
+    clean_9 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_9 = 0.0 if not clean_9 or text_9.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_9 * float(clean_9) * 1.0
+selection_score_0 = float(value_0)
+selection_score_1 = float(value_1)
+selection_score_2 = float(value_2)
+selection_score_3 = float(value_3)
+selection_score_4 = float(value_4)
+selected_key = '2015'
+selected_score = selection_score_0
+if selection_score_1 > selected_score:
+    selected_key = '2016'
+    selected_score = selection_score_1
+if selection_score_2 > selected_score:
+    selected_key = '2017'
+    selected_score = selection_score_2
+if selection_score_3 > selected_score:
+    selected_key = '2020'
+    selected_score = selection_score_3
+if selection_score_4 > selected_score:
+    selected_key = '2021'
+    selected_score = selection_score_4
+target_value = float(value_5)
+if selected_key == '2016':
+    target_value = float(value_6)
+if selected_key == '2017':
+    target_value = float(value_7)
+if selected_key == '2020':
+    target_value = float(value_8)
+if selected_key == '2021':
+    target_value = float(value_9)
+result = float((target_value) / 1000000000.0)"
+516,compound/multi-step,ratio,compound,True,[],False,True,incomplete_semantics,-99197000000.0,-99197000000.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[7, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df2.iloc[9, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+text_2 = str(df3.iloc[8, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1000000.0
+text_3 = str(df4.iloc[5, 2]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1000000.0
+text_4 = str(df5.iloc[13, 3]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1000000.0
+text_5 = str(df6.iloc[4, 3]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1000000.0
+selection_score_0 = float(value_0)
+selection_score_1 = float(value_1)
+selection_score_2 = float(value_2)
+selected_key = '2015'
+selected_score = selection_score_0
+if selection_score_1 > selected_score:
+    selected_key = '2019'
+    selected_score = selection_score_1
+if selection_score_2 > selected_score:
+    selected_key = '2022'
+    selected_score = selection_score_2
+target_value = float(value_3)
+if selected_key == '2019':
+    target_value = float(value_4)
+if selected_key == '2022':
+    target_value = float(value_5)
+result = float((target_value) / 1.0)"
+527,compound/multi-step,sum,compound,True,[],False,True,incomplete_semantics,18811821013840.0,18811821013840.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[10, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[9, 2]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[9, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df3.iloc[7, 1]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df4.iloc[20, 1]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+text_5 = str(df5.iloc[5, 4]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1.0
+text_6 = str(df5.iloc[5, 3]).strip()
+sign_6 = -1.0 if text_6.startswith(""("") and text_6.endswith("")"") else 1.0
+clean_6 = text_6.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_6 and ""."" in clean_6:
+    clean_6 = clean_6.replace(""."", """").replace("","", ""."") if clean_6.rfind("","") > clean_6.rfind(""."") else clean_6.replace("","", """")
+elif clean_6.count(""."") > 1 or clean_6.count("","") > 1:
+    clean_6 = clean_6.replace(""."", """").replace("","", """")
+elif ""."" in clean_6 or "","" in clean_6:
+    _mark = ""."" if ""."" in clean_6 else "",""
+    _left, _right = clean_6.rsplit(_mark, 1)
+    clean_6 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_6 = 0.0 if not clean_6 or text_6.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_6 * float(clean_6) * 1.0
+text_7 = str(df6.iloc[22, 1]).strip()
+sign_7 = -1.0 if text_7.startswith(""("") and text_7.endswith("")"") else 1.0
+clean_7 = text_7.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_7 and ""."" in clean_7:
+    clean_7 = clean_7.replace(""."", """").replace("","", ""."") if clean_7.rfind("","") > clean_7.rfind(""."") else clean_7.replace("","", """")
+elif clean_7.count(""."") > 1 or clean_7.count("","") > 1:
+    clean_7 = clean_7.replace(""."", """").replace("","", """")
+elif ""."" in clean_7 or "","" in clean_7:
+    _mark = ""."" if ""."" in clean_7 else "",""
+    _left, _right = clean_7.rsplit(_mark, 1)
+    clean_7 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_7 = 0.0 if not clean_7 or text_7.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_7 * float(clean_7) * 1.0
+selection_score_0 = float(value_0)
+selection_score_1 = float(value_1)
+selection_score_2 = float(value_2)
+selection_score_3 = float(value_3)
+selected_key = '2016'
+selected_score = selection_score_0
+if selection_score_1 > selected_score:
+    selected_key = '2020'
+    selected_score = selection_score_1
+if selection_score_2 > selected_score:
+    selected_key = '2021'
+    selected_score = selection_score_2
+if selection_score_3 > selected_score:
+    selected_key = '2023'
+    selected_score = selection_score_3
+target_value = float(value_4)
+if selected_key == '2020':
+    target_value = float(value_5)
+if selected_key == '2021':
+    target_value = float(value_6)
+if selected_key == '2023':
+    target_value = float(value_7)
+result = float((target_value) / 1.0)"
+574,financial_formula,profit_margin,financial_formula,True,[],False,True,incomplete_semantics,15854034219980.0,15854034219980.0,False,False,False,False,False,proxy_lookup,internal_error,RuntimeError: Champion planner did not produce a fallback plan,,"text_0 = str(df1.iloc[3, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1.0)"
+587,ratio/growth,growth_rate,growth,True,[],True,False,typed_champion_equivalent,36.628857441035485,36.628857441035485,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[3, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df2.iloc[3, 2]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+result = float(((value_0 - value_1) / abs(value_1)) * 100.0)"
+615,ratio/growth,growth_rate,growth,True,[],True,False,typed_champion_equivalent,224.44076866351224,224.44076866351224,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[1, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[1, 2]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float(((value_0 - value_1) / abs(value_1)) * 100.0)"
+622,difference,difference,difference,True,[],True,False,typed_champion_equivalent,1118.784298051,1118.784298051,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[13, 4]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[13, 6]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float((value_0 - value_1) / 1000000000.0)"
+637,ratio/growth,growth_rate,growth,True,[],True,False,typed_champion_equivalent,9.999935909026817,9.999935909026817,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[5, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[5, 2]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float(((value_0 - value_1) / abs(value_1)) * 100.0)"
+665,ratio/growth,ratio,ratio,True,[],True,False,typed_champion_equivalent,0.07841571845846984,0.07841571845846984,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[10, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[26, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float((value_0 / value_1) * 100.0)"
+676,ratio/growth,ratio,ratio,True,[],False,True,typed_champion_equivalent,-8050001000000.0,-8050001000000.0,False,False,False,False,False,proxy_lookup,execution_error,ZeroDivisionError: float division by zero,ZeroDivisionError: float division by zero,"text_0 = str(df1.iloc[12, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+result = float((value_0) / 1.0)"
+734,difference,difference,difference,True,[],True,False,typed_champion_equivalent,6.49897486034,6.49897486034,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[17, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[15, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float((value_0 - value_1) / 1000000000000.0)"
+739,difference,difference,difference,True,[],False,True,low_confidence,603.878571429,603.878571429,True,True,False,False,False,relaxed,low_link_confidence,,,"text_0 = str(df1.iloc[3, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[2, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float((value_0 - value_1) / 1000000000.0)"
+751,difference,difference,difference,True,[],True,False,typed_champion_equivalent,26237323.505068,26237323.505068,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[10, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[9, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+result = float((value_0 - value_1) / 1000000.0)"
+756,difference,difference,difference,True,[],True,False,typed_champion_equivalent,396495763.0,396495763.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[13, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df2.iloc[7, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+result = float((value_0 - value_1) / 1000000.0)"
+807,difference,difference,difference,True,[],True,False,typed_champion_equivalent,986.0,986.0,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[1, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df2.iloc[1, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+result = float((value_0 - value_1) / 1000000.0)"
+879,maximum/minimum,argmax_period,argmax,True,[],True,False,explicit_multi_operand_semantics,2024.0,2019.0,False,True,True,False,True,planned,none,,,"text_0 = str(df1.iloc[17, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[15, 4]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[15, 3]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df3.iloc[13, 1]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df4.iloc[12, 1]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+result = float(float(pd.Series([abs(value_0), abs(value_1), abs(value_2), abs(value_3), abs(value_4)], index=[float('2019'), float('2022'), float('2023'), float('2024'), float('2025')]).idxmax()))"
+901,maximum/minimum,sum,maximum,False,"[""range_periods_missing:[2017, 2018, 2019]""]",False,True,validator_rejected,729864.711902,729864.711902,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[21, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df2.iloc[34, 2]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float((value_0 + value_1) / 1000000.0)"
+912,maximum/minimum,sum,maximum,True,[],False,True,low_confidence,406.203835836,406.203835836,False,False,False,False,False,relaxed,low_link_confidence,,,"text_0 = str(df1.iloc[21, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[2, 2]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[2, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+result = float((value_0 + value_1 + value_2) / 1000000000.0)"
+929,maximum/minimum,argmax_period,argmax,True,[],True,False,explicit_multi_operand_semantics,2016.0,2016.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[3, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df1.iloc[3, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+text_2 = str(df2.iloc[2, 2]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1000000.0
+text_3 = str(df2.iloc[2, 1]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1000000.0
+text_4 = str(df3.iloc[2, 1]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1000000.0
+result = float(float(pd.Series([value_0, value_1, value_2, value_3, value_4], index=[float('2015'), float('2016'), float('2017'), float('2018'), float('2022')]).idxmax()))"
+934,sum/average,lookup,lookup,True,[],False,True,unsupported_operation,137.494544508,137.494544508,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[7, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+result = float((value_0) / 1000000000.0)"
+937,sum/average,average,average,True,[],True,False,complete_aggregate_operands,3322907.75,3322907.75,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[1, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1000000.0
+text_1 = str(df1.iloc[1, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1000000.0
+text_2 = str(df2.iloc[1, 2]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1000000.0
+text_3 = str(df2.iloc[1, 1]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1000000.0
+result = float(((value_0 + value_1 + value_2 + value_3) / 4) / 1000000.0)"
+944,maximum/minimum,sum,maximum,True,[],True,False,explicit_multi_operand_semantics,526.107524012,32.436436566,False,False,False,False,True,planned,none,,,"text_0 = str(df1.iloc[3, 3]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[10, 5]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[4, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df3.iloc[4, 4]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+result = float((max(value_0, value_1, value_2, value_3)) / 1000000000.0)"
+947,sum/average,average,average,True,[],False,True,incomplete_semantics,1045.55122516875,1045.55122516875,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[4, 5]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[4, 4]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[9, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df3.iloc[9, 1]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+result = float(((value_0 + value_1 + value_2 + value_3) / 4) / 1000000000.0)"
+976,ratio/growth,ratio,average_of_ratios,True,[],True,False,explicit_ratio_roles,1.574429519349281,9.158708195340298,False,True,True,False,True,planned,none,,,"text_0 = str(df1.iloc[1, 2]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[4, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[4, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df4.iloc[10, 3]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df5.iloc[9, 1]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+text_5 = str(df6.iloc[10, 3]).strip()
+sign_5 = -1.0 if text_5.startswith(""("") and text_5.endswith("")"") else 1.0
+clean_5 = text_5.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_5 and ""."" in clean_5:
+    clean_5 = clean_5.replace(""."", """").replace("","", ""."") if clean_5.rfind("","") > clean_5.rfind(""."") else clean_5.replace("","", """")
+elif clean_5.count(""."") > 1 or clean_5.count("","") > 1:
+    clean_5 = clean_5.replace(""."", """").replace("","", """")
+elif ""."" in clean_5 or "","" in clean_5:
+    _mark = ""."" if ""."" in clean_5 else "",""
+    _left, _right = clean_5.rsplit(_mark, 1)
+    clean_5 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_5 = 0.0 if not clean_5 or text_5.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_5 * float(clean_5) * 1.0
+text_6 = str(df7.iloc[4, 2]).strip()
+sign_6 = -1.0 if text_6.startswith(""("") and text_6.endswith("")"") else 1.0
+clean_6 = text_6.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_6 and ""."" in clean_6:
+    clean_6 = clean_6.replace(""."", """").replace("","", ""."") if clean_6.rfind("","") > clean_6.rfind(""."") else clean_6.replace("","", """")
+elif clean_6.count(""."") > 1 or clean_6.count("","") > 1:
+    clean_6 = clean_6.replace(""."", """").replace("","", """")
+elif ""."" in clean_6 or "","" in clean_6:
+    _mark = ""."" if ""."" in clean_6 else "",""
+    _left, _right = clean_6.rsplit(_mark, 1)
+    clean_6 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_6 = 0.0 if not clean_6 or text_6.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_6 * float(clean_6) * 1.0
+text_7 = str(df8.iloc[10, 3]).strip()
+sign_7 = -1.0 if text_7.startswith(""("") and text_7.endswith("")"") else 1.0
+clean_7 = text_7.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_7 and ""."" in clean_7:
+    clean_7 = clean_7.replace(""."", """").replace("","", ""."") if clean_7.rfind("","") > clean_7.rfind(""."") else clean_7.replace("","", """")
+elif clean_7.count(""."") > 1 or clean_7.count("","") > 1:
+    clean_7 = clean_7.replace(""."", """").replace("","", """")
+elif ""."" in clean_7 or "","" in clean_7:
+    _mark = ""."" if ""."" in clean_7 else "",""
+    _left, _right = clean_7.rsplit(_mark, 1)
+    clean_7 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_7 = 0.0 if not clean_7 or text_7.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_7 * float(clean_7) * 1.0
+result = float((((value_0 / value_1) + (value_2 / value_3) + (value_4 / value_5) + (value_6 / value_7)) / 4) * 100.0)"
+985,maximum/minimum,argmax_period,argmax,True,[],True,False,explicit_multi_operand_semantics,2021.0,2021.0,True,True,False,False,False,planned,none,,,"text_0 = str(df1.iloc[10, 4]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[10, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[10, 3]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df3.iloc[10, 3]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df4.iloc[10, 3]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+result = float(float(pd.Series([value_0, value_1, value_2, value_3, value_4], index=[float('2016'), float('2017'), float('2019'), float('2020'), float('2021')]).idxmax()))"
+987,sum/average,difference,sum,True,[],True,False,complete_aggregate_operands,11126.890403,50130.809239,False,True,True,False,True,planned,none,,,"text_0 = str(df1.iloc[3, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[2, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df3.iloc[2, 1]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df4.iloc[9, 1]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+result = float((value_0 + value_1 + value_2 + value_3) / 1000000.0)"
+990,compound/multi-step,ratio,ratio,True,[],True,False,typed_champion_equivalent,1.0,1.0,False,False,False,False,False,planned,none,,,"text_0 = str(df1.iloc[6, 1]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df2.iloc[3, 1]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+result = float(value_0 / value_1)"
+994,maximum/minimum,sum,maximum,True,[],True,False,explicit_multi_operand_semantics,3807.161879363,868.29700264,False,True,True,False,True,planned,none,,,"text_0 = str(df1.iloc[9, 4]).strip()
+sign_0 = -1.0 if text_0.startswith(""("") and text_0.endswith("")"") else 1.0
+clean_0 = text_0.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_0 and ""."" in clean_0:
+    clean_0 = clean_0.replace(""."", """").replace("","", ""."") if clean_0.rfind("","") > clean_0.rfind(""."") else clean_0.replace("","", """")
+elif clean_0.count(""."") > 1 or clean_0.count("","") > 1:
+    clean_0 = clean_0.replace(""."", """").replace("","", """")
+elif ""."" in clean_0 or "","" in clean_0:
+    _mark = ""."" if ""."" in clean_0 else "",""
+    _left, _right = clean_0.rsplit(_mark, 1)
+    clean_0 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_0 = 0.0 if not clean_0 or text_0.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_0 * float(clean_0) * 1.0
+text_1 = str(df1.iloc[9, 3]).strip()
+sign_1 = -1.0 if text_1.startswith(""("") and text_1.endswith("")"") else 1.0
+clean_1 = text_1.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_1 and ""."" in clean_1:
+    clean_1 = clean_1.replace(""."", """").replace("","", ""."") if clean_1.rfind("","") > clean_1.rfind(""."") else clean_1.replace("","", """")
+elif clean_1.count(""."") > 1 or clean_1.count("","") > 1:
+    clean_1 = clean_1.replace(""."", """").replace("","", """")
+elif ""."" in clean_1 or "","" in clean_1:
+    _mark = ""."" if ""."" in clean_1 else "",""
+    _left, _right = clean_1.rsplit(_mark, 1)
+    clean_1 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_1 = 0.0 if not clean_1 or text_1.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_1 * float(clean_1) * 1.0
+text_2 = str(df2.iloc[9, 5]).strip()
+sign_2 = -1.0 if text_2.startswith(""("") and text_2.endswith("")"") else 1.0
+clean_2 = text_2.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_2 and ""."" in clean_2:
+    clean_2 = clean_2.replace(""."", """").replace("","", ""."") if clean_2.rfind("","") > clean_2.rfind(""."") else clean_2.replace("","", """")
+elif clean_2.count(""."") > 1 or clean_2.count("","") > 1:
+    clean_2 = clean_2.replace(""."", """").replace("","", """")
+elif ""."" in clean_2 or "","" in clean_2:
+    _mark = ""."" if ""."" in clean_2 else "",""
+    _left, _right = clean_2.rsplit(_mark, 1)
+    clean_2 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_2 = 0.0 if not clean_2 or text_2.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_2 * float(clean_2) * 1.0
+text_3 = str(df2.iloc[9, 4]).strip()
+sign_3 = -1.0 if text_3.startswith(""("") and text_3.endswith("")"") else 1.0
+clean_3 = text_3.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_3 and ""."" in clean_3:
+    clean_3 = clean_3.replace(""."", """").replace("","", ""."") if clean_3.rfind("","") > clean_3.rfind(""."") else clean_3.replace("","", """")
+elif clean_3.count(""."") > 1 or clean_3.count("","") > 1:
+    clean_3 = clean_3.replace(""."", """").replace("","", """")
+elif ""."" in clean_3 or "","" in clean_3:
+    _mark = ""."" if ""."" in clean_3 else "",""
+    _left, _right = clean_3.rsplit(_mark, 1)
+    clean_3 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_3 = 0.0 if not clean_3 or text_3.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_3 * float(clean_3) * 1.0
+text_4 = str(df3.iloc[9, 4]).strip()
+sign_4 = -1.0 if text_4.startswith(""("") and text_4.endswith("")"") else 1.0
+clean_4 = text_4.strip(""()"").replace(""%"", """").replace("" "", """")
+if "","" in clean_4 and ""."" in clean_4:
+    clean_4 = clean_4.replace(""."", """").replace("","", ""."") if clean_4.rfind("","") > clean_4.rfind(""."") else clean_4.replace("","", """")
+elif clean_4.count(""."") > 1 or clean_4.count("","") > 1:
+    clean_4 = clean_4.replace(""."", """").replace("","", """")
+elif ""."" in clean_4 or "","" in clean_4:
+    _mark = ""."" if ""."" in clean_4 else "",""
+    _left, _right = clean_4.rsplit(_mark, 1)
+    clean_4 = _left + _right if len(_right) == 3 else _left + ""."" + _right
+value_4 = 0.0 if not clean_4 or text_4.lower() in (""-"", ""\u2013"", ""\u2014"", ""nil"", """", ""n/a"", ""na"") else sign_4 * float(clean_4) * 1.0
+result = float((max(value_0, value_1, value_2, value_3, value_4)) / 1000000000.0)"

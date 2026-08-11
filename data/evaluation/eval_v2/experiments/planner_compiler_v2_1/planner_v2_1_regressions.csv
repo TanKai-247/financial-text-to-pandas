@@ -1,0 +1,1 @@
+﻿qid,operation_family,parsed_operation,typed_ir_operation,validator_valid,validator_errors,typed_planner_activated,champion_fallback,decision_reason,champion_answer,challenger_answer,champion_correct,challenger_correct,gained,regressed,final_answer_changed,status,rejection_code,error,typed_compile_error,compiled_pandas_query

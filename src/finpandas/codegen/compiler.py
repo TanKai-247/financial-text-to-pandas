@@ -32,7 +32,12 @@ def _unit_multiplier(unit: str | None) -> float:
     folded = _fold(unit)
     if "%" in unit or "phan tram" in folded:
         return 1.0
-    if "nghin ty" in folded or "ngan ty" in folded or "1000000000000" in folded or "1.000.000.000.000" in folded:
+    if (
+        "nghin ty" in folded
+        or "ngan ty" in folded
+        or "1000000000000" in folded
+        or "1.000.000.000.000" in folded
+    ):
         return 1_000_000_000_000.0
     if "tram ty" in folded or "100.000.000.000" in folded or "100000000000" in folded:
         return 100_000_000_000.0
@@ -106,13 +111,8 @@ def _calculation(plan: ProgramPlan, values: dict[str, str]) -> tuple[str, bool]:
             if name.startswith("denominator_")
         }
         if not numerators or set(numerators) != set(denominators):
-            raise InvalidProgramPlanError(
-                "average_of_ratios requires paired ticker inputs."
-            )
-        ratios = [
-            f"({numerators[key]} / {denominators[key]})"
-            for key in numerators
-        ]
+            raise InvalidProgramPlanError("average_of_ratios requires paired ticker inputs.")
+        ratios = [f"({numerators[key]} / {denominators[key]})" for key in numerators]
         return f"({' + '.join(ratios)}) / {len(ratios)}", False
     if operation == OperationType.SUM:
         return " + ".join(values.values()), True
@@ -127,13 +127,27 @@ def _calculation(plan: ProgramPlan, values: dict[str, str]) -> tuple[str, bool]:
         for name in values:
             p = plan.inputs[name].period
             periods.append(p if p else "0")
-        periods_arr = "[" + ", ".join(f"float('{p}')" if str(p).replace('.','',1).isdigit() else f"'{p}'" for p in periods) + "]"
-        values_arr = "[" + ", ".join(values.values()) + "]"
+        periods_arr = (
+            "["
+            + ", ".join(
+                f"float('{p}')" if str(p).replace(".", "", 1).isdigit() else f"'{p}'"
+                for p in periods
+            )
+            + "]"
+        )
+        value_expressions = list(values.values())
+        if plan.parameters.get("selector_absolute") is True:
+            value_expressions = [f"abs({value})" for value in value_expressions]
+        values_arr = "[" + ", ".join(value_expressions) + "]"
         func = "idxmax" if operation == OperationType.ARGMAX_PERIOD else "idxmin"
         return f"float(pd.Series({values_arr}, index={periods_arr}).{func}())", False
     if operation in {OperationType.ROE, OperationType.ROA, OperationType.RETURN_ON_AVERAGE_EQUITY}:
         _required_inputs(plan, {"net_income"})
-        denominator_name = "equity" if operation in {OperationType.ROE, OperationType.RETURN_ON_AVERAGE_EQUITY} else "assets"
+        denominator_name = (
+            "equity"
+            if operation in {OperationType.ROE, OperationType.RETURN_ON_AVERAGE_EQUITY}
+            else "assets"
+        )
         current_name = f"{denominator_name}_current"
         prior_name = f"{denominator_name}_prior"
         if denominator_name in values:
@@ -169,24 +183,13 @@ def _emit_cell_load(
     sign = f"sign_{index}"
     clean = f"clean_{index}"
 
-    coordinate = (
-        f"{variable}.iloc["
-        f"{reference.row_index}, {reference.column_index}"
-        f"]"
-    )
+    coordinate = f"{variable}.iloc[{reference.row_index}, {reference.column_index}]"
 
     lines.extend(
         [
             f"{text} = str({coordinate}).strip()",
-            (
-                f'{sign} = -1.0 if '
-                f'{text}.startswith("(") and {text}.endswith(")") '
-                f"else 1.0"
-            ),
-            (
-                f'{clean} = {text}.strip("()")'
-                f'.replace("%", "").replace(" ", "")'
-            ),
+            (f'{sign} = -1.0 if {text}.startswith("(") and {text}.endswith(")") else 1.0'),
+            (f'{clean} = {text}.strip("()").replace("%", "").replace(" ", "")'),
             f'if "," in {clean} and "." in {clean}:',
             (
                 f"    {clean} = "
@@ -194,24 +197,15 @@ def _emit_cell_load(
                 f'if {clean}.rfind(",") > {clean}.rfind(".") '
                 f'else {clean}.replace(",", "")'
             ),
-            (
-                f'elif {clean}.count(".") > 1 '
-                f'or {clean}.count(",") > 1:'
-            ),
-            (
-                f'    {clean} = {clean}'
-                f'.replace(".", "").replace(",", "")'
-            ),
+            (f'elif {clean}.count(".") > 1 or {clean}.count(",") > 1:'),
+            (f'    {clean} = {clean}.replace(".", "").replace(",", "")'),
             f'elif "." in {clean} or "," in {clean}:',
             f'    _mark = "." if "." in {clean} else ","',
             f"    _left, _right = {clean}.rsplit(_mark, 1)",
-            (
-                f"    {clean} = _left + _right "
-                f'if len(_right) == 3 else _left + "." + _right'
-            ),
+            (f'    {clean} = _left + _right if len(_right) == 3 else _left + "." + _right'),
             (
                 f"{local} = 0.0 if not {clean} "
-                f'or {text}.lower() in '
+                f"or {text}.lower() in "
                 f'("-", "\\u2013", "\\u2014", "nil", "", "n/a", "na") '
                 f"else {sign} * float({clean}) "
                 f"* {_unit_multiplier(reference.unit)!r}"
@@ -244,9 +238,7 @@ def _selection_expression(
 ) -> str:
     if operation in {"argmax", "argmin"}:
         if len(values) != 1:
-            raise InvalidProgramPlanError(
-                f"{operation} requires one input per candidate."
-            )
+            raise InvalidProgramPlanError(f"{operation} requires one input per candidate.")
         return next(iter(values.values()))
 
     if operation == "argmax_growth":
@@ -254,21 +246,14 @@ def _selection_expression(
         prior = _named_group(values, "prior")
 
         if not current or not prior:
-            raise InvalidProgramPlanError(
-                "argmax_growth requires current and prior inputs."
-            )
+            raise InvalidProgramPlanError("argmax_growth requires current and prior inputs.")
 
         current_expression = " + ".join(current)
         prior_expression = " + ".join(prior)
 
-        return (
-            f"(({current_expression}) - ({prior_expression})) "
-            f"/ abs(({prior_expression}))"
-        )
+        return f"(({current_expression}) - ({prior_expression})) / abs(({prior_expression}))"
 
-    raise InvalidProgramPlanError(
-        f"Unsupported compound selection operation: {operation}"
-    )
+    raise InvalidProgramPlanError(f"Unsupported compound selection operation: {operation}")
 
 
 def _target_expression(
@@ -278,23 +263,17 @@ def _target_expression(
 ) -> tuple[str, bool]:
     if operation == "lookup":
         if len(values) != 1:
-            raise InvalidProgramPlanError(
-                "Compound lookup requires exactly one input."
-            )
+            raise InvalidProgramPlanError("Compound lookup requires exactly one input.")
         return next(iter(values.values())), True
 
     if operation == "sum":
         if not values:
-            raise InvalidProgramPlanError(
-                "Compound sum requires inputs."
-            )
+            raise InvalidProgramPlanError("Compound sum requires inputs.")
         return " + ".join(values.values()), True
 
     if operation == "average":
         if not values:
-            raise InvalidProgramPlanError(
-                "Compound average requires inputs."
-            )
+            raise InvalidProgramPlanError("Compound average requires inputs.")
         expression = " + ".join(values.values())
         return f"({expression}) / {len(values)}", True
 
@@ -303,9 +282,7 @@ def _target_expression(
         right = _named_group(values, "right")
 
         if not left or not right:
-            raise InvalidProgramPlanError(
-                "Compound difference requires left and right."
-            )
+            raise InvalidProgramPlanError("Compound difference requires left and right.")
 
         return (
             f"({' + '.join(left)}) - ({' + '.join(right)})",
@@ -317,27 +294,20 @@ def _target_expression(
         prior = _named_group(values, "prior")
 
         if not current or not prior:
-            raise InvalidProgramPlanError(
-                "Compound growth requires current and prior."
-            )
+            raise InvalidProgramPlanError("Compound growth requires current and prior.")
 
         if combine not in {None, "sum"}:
-            raise InvalidProgramPlanError(
-                f"Unsupported target combine: {combine}"
-            )
+            raise InvalidProgramPlanError(f"Unsupported target combine: {combine}")
 
         current_expression = " + ".join(current)
         prior_expression = " + ".join(prior)
 
         return (
-            f"(({current_expression}) - ({prior_expression})) "
-            f"/ abs(({prior_expression}))",
+            f"(({current_expression}) - ({prior_expression})) / abs(({prior_expression}))",
             False,
         )
 
-    raise InvalidProgramPlanError(
-        f"Unsupported compound target operation: {operation}"
-    )
+    raise InvalidProgramPlanError(f"Unsupported compound target operation: {operation}")
 
 
 def _compile_compound_plan(
@@ -347,23 +317,17 @@ def _compile_compound_plan(
     candidates = tuple(plan.selection.candidates)
 
     if not candidates:
-        raise InvalidProgramPlanError(
-            "Compound selection has no candidates."
-        )
+        raise InvalidProgramPlanError("Compound selection has no candidates.")
 
     candidate_keys = [candidate.key for candidate in candidates]
 
     if len(candidate_keys) != len(set(candidate_keys)):
-        raise InvalidProgramPlanError(
-            "Compound selection candidate keys must be unique."
-        )
+        raise InvalidProgramPlanError("Compound selection candidate keys must be unique.")
 
     target_keys = set(plan.target.inputs_by_key)
 
     if set(candidate_keys) != target_keys:
-        raise InvalidProgramPlanError(
-            "Selection and target keys do not match."
-        )
+        raise InvalidProgramPlanError("Selection and target keys do not match.")
 
     lines: list[str] = []
     selection_values: dict[str, dict[str, str]] = {}
@@ -377,9 +341,7 @@ def _compile_compound_plan(
         candidate_values: dict[str, str] = {}
 
         for input_name, reference in candidate.inputs.items():
-            flat_name = (
-                f"selection__{candidate.key}__{input_name}"
-            )
+            flat_name = f"selection__{candidate.key}__{input_name}"
 
             local, variable = _emit_cell_load(
                 lines,
@@ -423,9 +385,7 @@ def _compile_compound_plan(
 
         target_values[group_key] = group_values
 
-    selection_operation = _operation_name(
-        plan.selection.operation
-    )
+    selection_operation = _operation_name(plan.selection.operation)
 
     score_names: list[tuple[str, str]] = []
 
@@ -449,9 +409,7 @@ def _compile_compound_plan(
         ]
     )
 
-    comparison = (
-        "<" if selection_operation == "argmin" else ">"
-    )
+    comparison = "<" if selection_operation == "argmin" else ">"
 
     for key, score_name in score_names[1:]:
         lines.extend(
@@ -462,9 +420,7 @@ def _compile_compound_plan(
             ]
         )
 
-    target_operation = _operation_name(
-        plan.target.operation
-    )
+    target_operation = _operation_name(plan.target.operation)
 
     target_expressions: list[tuple[str, str, bool]] = []
 
@@ -475,27 +431,18 @@ def _compile_compound_plan(
             plan.target.combine,
         )
 
-        target_expressions.append(
-            (key, expression, monetary)
-        )
+        target_expressions.append((key, expression, monetary))
 
-    monetary_flags = {
-        monetary
-        for _, _, monetary in target_expressions
-    }
+    monetary_flags = {monetary for _, _, monetary in target_expressions}
 
     if len(monetary_flags) != 1:
-        raise InvalidProgramPlanError(
-            "Compound target branches have inconsistent units."
-        )
+        raise InvalidProgramPlanError("Compound target branches have inconsistent units.")
 
     monetary = next(iter(monetary_flags))
 
     first_key, first_expression, _ = target_expressions[0]
 
-    lines.append(
-        f"target_value = float({first_expression})"
-    )
+    lines.append(f"target_value = float({first_expression})")
 
     for key, expression, _ in target_expressions[1:]:
         lines.extend(
@@ -508,18 +455,11 @@ def _compile_compound_plan(
     result_expression = "target_value"
 
     if monetary:
-        result_expression = (
-            f"({result_expression}) "
-            f"/ {_unit_multiplier(plan.output_unit)!r}"
-        )
+        result_expression = f"({result_expression}) / {_unit_multiplier(plan.output_unit)!r}"
     elif plan.output_unit == "%":
-        result_expression = (
-            f"({result_expression}) * 100.0"
-        )
+        result_expression = f"({result_expression}) * 100.0"
 
-    lines.append(
-        f"result = float({result_expression})"
-    )
+    lines.append(f"result = float({result_expression})")
 
     return CompiledProgram(
         code="\n".join(lines),
@@ -536,7 +476,7 @@ def _compile_direct_plan(
     values: dict[str, str] = {}
     used_variables: list[str] = []
     used_tables: list[str] = []
-    
+
     cell_index = 0
     for name, reference in plan.inputs.items():
         local, variable = _emit_cell_load(
@@ -547,7 +487,7 @@ def _compile_direct_plan(
             bindings=bindings,
         )
         cell_index += 1
-        
+
         values[name] = local
         if variable not in used_variables:
             used_variables.append(variable)
