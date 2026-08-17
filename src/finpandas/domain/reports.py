@@ -146,6 +146,13 @@ class TableCell:
 
     unit: str | None = None
     period: str | None = None
+    row_path: tuple[str, ...] = ()
+    column_path: tuple[str, ...] = ()
+    raw_unit: str | None = None
+    canonical_unit: str | None = None
+    currency: str | None = None
+    scale: float | None = None
+    source_reference: str | None = None
     source: SourceSpan | None = None
 
     metadata: dict[str, Any] = field(default_factory=dict)

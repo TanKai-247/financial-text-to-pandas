@@ -1,0 +1,18 @@
+{
+  "algorithm": "SHA256",
+  "contract_sha256": "1a213211e058f6249f221e77819bc918c92174b9f72dbf94a8c677b8fe5ff11e",
+  "contract": {
+    "version": "qwen-table-document-v1",
+    "source": "Step-0 table_catalog.retrieval_text_zlib",
+    "document_projection": {
+      "metadata_lines": "all leading lines through Rows:",
+      "row_selection": "all rows if <=80; otherwise evenly spaced including endpoints",
+      "max_rows": 80,
+      "max_characters_per_row": 500,
+      "empty_lines": "removed"
+    },
+    "query_format": "Instruct: Given a Vietnamese numerical financial question, retrieve every financial-statement table required to answer it.\nQuery: {question}",
+    "document_format": "projected Step-0 retrieval representation; no opaque ID only",
+    "normalization": "Unicode preserved; whitespace collapsed per line"
+  }
+}

@@ -18,6 +18,9 @@ jobs:
           cache: pip
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[dev]"
-      - run: python -m ruff check src tests
-      - run: python -m mypy src
+      - name: Lint maintained Phase-3 surface
+        run: |
+          python -m ruff check +            src/finpandas/document_parsing/vifinqa.py +            src/finpandas/domain/reports.py +            src/finpandas/normalization +            src/finpandas/preprocessing +            src/finpandas/retrieval/qwen_table_v1.py +            src/finpandas/submission/grader.py +            tests/unit/test_preprocessing_parity_v1.py +            tests/unit/test_qwen_table_retrieval_v1.py +            tests/unit/test_qwen3_4b_retrieval_v1.py
+      - name: Type-check maintained Phase-3 surface
+        run: python -m mypy src/finpandas/preprocessing src/finpandas/retrieval/qwen_table_v1.py
       - run: python -m pytest

@@ -1,0 +1,21 @@
+{
+  "competition_limit_billion": 14,
+  "limit_is_strictly_less_than": true,
+  "models": [
+    {
+      "id": "Qwen/Qwen3-Embedding-4B",
+      "role": "table_embedding",
+      "approx_parameters_billion": 4
+    },
+    {
+      "id": "Qwen/Qwen3-Reranker-4B",
+      "role": "table_reranking",
+      "approx_parameters_billion": 4
+    }
+  ],
+  "step1_unique_parameters_billion": 8,
+  "reserved_future_solver_budget_billion": 4,
+  "projected_system_unique_parameters_billion": 12,
+  "within_limit": true,
+  "same_model_reuse_counted_once": true
+}

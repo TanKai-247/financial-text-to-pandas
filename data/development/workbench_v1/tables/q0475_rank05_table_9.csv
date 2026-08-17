@@ -1,9 +1,0 @@
-﻿__source_row_index,column_0,column_1,column_2,column_3,column_4
-0,,Mã số,Thuyết minh,Năm kết thúc ngày,Năm kết thúc ngày
-1,,Mã số,Thuyết minh,30/9/2022 VND,30/9/2021 VND
-2,Doanh thu bán hàng và cung cấp dịch vụ,01,27,81.450.228.213.277,86.441.507.897.173
-3,Các khoản giảm trừ doanh thu,02,27,260.746.998.178,174.499.462.741
-4,Doanh thu thuần về bán hàng và cung cấp dịch vụ (10 = 01 - 02),10,27,81.189.481.215.099,86.267.008.434.432
-5,Giá vốn hàng bán và dịch vụ cung cấp,11,28,77.388.423.409.761,80.500.728.426.285
-6,Lợi nhuận gộp (20 = 10 - 11),20,,3.801.057.805.338,5.766.280.008.147
-7,Doanh thu hoạt động tài chính,21,29,425.167.604.879,2.660.392.557.597

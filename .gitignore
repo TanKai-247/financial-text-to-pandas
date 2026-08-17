@@ -10,16 +10,16 @@ htmlcov/
 .venv/
 venv/
 
-# IDE / OS
+# IDE / OS / credentials
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-# Environment
 .env
+*.pem
+*.key
 
-# Large or generated data
+# Raw and generated data
 data/vifinqa/
 data/raw/*
 !data/raw/reports/
@@ -33,10 +33,114 @@ data/indexes/*
 !data/indexes/.gitkeep
 data/benchmark/*
 !data/benchmark/.gitkeep
+data/training/
 
-# Generated outputs
+# Private/frozen evaluation workspaces
+data/evaluation/dense_blind_v3/
+data/evaluation/eval_v2/
+data/evaluation/full_builds/
+data/evaluation/full_impact_scans/
+data/evaluation/phase2_program_ranker/
+data/evaluation/qwen3_retrieval_v1/
+data/evaluation/semantic_failure_decomposition_v1/
+data/evaluation/semantic_program_coverage_v1/
+data/evaluation/semantic_program_parser_v1/
+data/evaluation/semantic_program_parser_v2/
+data/evaluation/gold40/audit/
+data/evaluation/gold40/evidence/archive/
+data/evaluation/gold40/evidence/questions/
+data/evaluation/gold40/evidence/reviews_input/
+data/evaluation/gold40/evidence_v1/
+data/evaluation/gold40/experiments/
+data/evaluation/gold40/review_bundle/
+data/evaluation/gold40/evidence/*.json
+data/evaluation/gold40/evidence/*.csv
+data/evaluation/gold40/evidence/*.md
+data/evaluation/gold40/*_annotations.jsonl
+data/evaluation/gold40/*evidence_pack*.jsonl
+data/evaluation/preprocessing_parity_v1/*
+!data/evaluation/preprocessing_parity_v1/implementation_matrix.md
+data/evaluation/qwen3_4b_retrieval_v1/*
+!data/evaluation/qwen3_4b_retrieval_v1/model_budget_manifest.json
+!data/evaluation/qwen3_4b_retrieval_v1/table_serialization_contract.md
+!data/evaluation/qwen3_4b_retrieval_v1/table_serialization_hash.json
+
+# Generated outputs, checkpoints and model artifacts
 outputs/**/*
 !outputs/**/.gitkeep
+*.zip
+*.log
+*.tmp
+*.npy
+*.npz
+*.safetensors
+*.pt
+*.pth
+*.onnx
+embedding_checkpoints/
+checkpoints/
+model_cache/
 
-# Notebooks
+# Local debugging and discarded experiment runners
+/debug*.json
+/out.txt
+/q*.txt
+/scratch_*
+/scripts/diag*.py
+/scripts/scratch*.py
+/scripts/test_*.py
+
+# Rejected Phase-1/2 research kept locally for reference, not published on main
+/docs/DENSE_RESCUE_V1_COLAB_HANDOFF.md
+/scripts/annotate_blind_v2.py
+/scripts/audit_semantic_*.py
+/scripts/build_blind_v2_annotation_packet.py
+/scripts/build_gold40_*.py
+/scripts/build_missing5_supplement.py
+/scripts/build_phase2_*.py
+/scripts/build_reranker_*.py
+/scripts/build_review_bundle.py
+/scripts/create_*.py
+/scripts/dump_blind_v2.py
+/scripts/evaluate_patch*.py
+/scripts/export_qwen3_retrieval_colab_bundle.py
+/scripts/ingest_qwen3_retrieval_v1.py
+/scripts/merge_*annotations.py
+/scripts/mine_reranker_*.py
+/scripts/prepare_dense_*.py
+/scripts/prepare_inference_metadata_v3.py
+/scripts/prepare_qwen3_table_retrieval_v1.py
+/scripts/run_compiler_graph_v1.py
+/scripts/run_constrained_program_synthesis_v1.py
+/scripts/run_dense_*.py
+/scripts/run_dev_v2_champion_baseline.py
+/scripts/run_gold40_baseline.py
+/scripts/run_metadata_dense_*.py
+/scripts/run_oracle_bottleneck_v1.py
+/scripts/run_planner_*.py
+/scripts/run_pretrained_reranker_shadow_v1.py
+/scripts/run_qwen3_retrieval_colab.py
+/scripts/run_reranker_*.py
+/scripts/run_schema_linker_v2.py
+/scripts/run_semantic_*.py
+/scripts/smoke_test_dense_candidate_gpu.py
+/src/finpandas/codegen/graph_compiler.py
+/src/finpandas/pipeline/dense_rescue.py
+/src/finpandas/planning/constrained_program_synthesis.py
+/src/finpandas/planning/graph_*.py
+/src/finpandas/planning/semantic_*.py
+/src/finpandas/schema_linking/semantic_v2.py
+/tests/unit/test_constrained_program_synthesis.py
+/tests/unit/test_dense_*.py
+/tests/unit/test_graph_compiler_v1.py
+/tests/unit/test_oracle_bottleneck_v1.py
+/tests/unit/test_phase2_program_ranker_step1.py
+/tests/unit/test_reranker_*.py
+/tests/unit/test_schema_linker_v2.py
+/tests/unit/test_semantic_*.py
+
+# Keep only reviewed Phase-3 notebooks in source control
 .ipynb_checkpoints/
+/notebooks/*.ipynb
+!/notebooks/phase3_step1_qwen4b_colab.ipynb
+!/notebooks/phase3_step1_qwen4b_kaggle.ipynb

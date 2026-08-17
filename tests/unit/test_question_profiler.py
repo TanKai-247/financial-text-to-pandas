@@ -30,12 +30,15 @@ def test_profile_questions_summarizes_routing_dimensions() -> None:
 
     assert profile.question_count == 2
     assert [item.id for item in profile.questions] == [1, 2]
-    assert profile.summary["operations"] == {"difference": 1, "roe": 1}
+    assert profile.summary["operations"] == {
+        "difference": 1,
+        "return_on_average_equity": 1,
+    }
     assert profile.summary["period_cardinality"] == {"multiple": 1, "single": 1}
     assert profile.summary["scopes"] == {"separate": 1, "unknown": 1}
     assert profile.summary["tickers"] == {"AAA": 1, "BBB": 1}
     assert "multi_period" in profile.questions[0].flags
-    assert "formula_definition_required" in profile.questions[1].flags
+    assert "formula_definition_required" not in profile.questions[1].flags
 
 
 def test_profile_json_is_deterministic_and_utf8(tmp_path: Path) -> None:

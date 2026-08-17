@@ -83,7 +83,7 @@ def test_metric_requirements_split_ratio_and_normalize_aliases() -> None:
 
     assert [(item.name, item.query) for item in requirements] == [
         ("numerator", "dau tu tai chinh ngan han"),
-        ("denominator", "tien va tuong duong tien"),
+        ("denominator", "tien tuong duong tien"),
     ]
     assert len(build_evidence_slots(question, intent)) == 2
 

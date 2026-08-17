@@ -12,7 +12,14 @@ import pandas as pd  # type: ignore[import-untyped]
 from finpandas.domain.reports import ExtractedTable, ParsedPage, RawReport
 from finpandas.domain.source import SourceSpan
 from finpandas.domain.table_identity import TableIdentity
-from finpandas.normalization import detect_unit
+from finpandas.normalization import (
+    build_column_paths,
+    build_row_paths,
+    detect_statement_type,
+    detect_unit,
+    infer_row_label_column,
+    normalize_unit,
+)
 
 PAGE_MARKER = re.compile(r"(?m)^===== PAGE (\d+) =====\s*$")
 TABLE_PATTERN = re.compile(r"<table\b[^>]*>.*?</table>", re.IGNORECASE | re.DOTALL)
@@ -23,6 +30,7 @@ MAX_HTML_SPAN = 64
 @dataclass(frozen=True, slots=True)
 class _Cell:
     text: str
+    raw_text: str
     rowspan: int = 1
     colspan: int = 1
     header: bool = False
@@ -56,10 +64,12 @@ class _TableHTMLParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
         if tag in {"td", "th"} and self._cell_parts is not None and self._row is not None:
-            text = SPACE_PATTERN.sub(" ", "".join(self._cell_parts)).strip()
+            raw_text = "".join(self._cell_parts)
+            text = SPACE_PATTERN.sub(" ", raw_text).strip()
             self._row.append(
                 _Cell(
                     text=text,
+                    raw_text=raw_text,
                     rowspan=self._safe_span(self._cell_attrs.get("rowspan")),
                     colspan=self._safe_span(self._cell_attrs.get("colspan")),
                     header=self._header,
@@ -103,6 +113,25 @@ def _expand_cells(rows: list[list[_Cell]]) -> list[list[str]]:
     height = max(row for row, _ in grid) + 1
     width = max(column for _, column in grid) + 1
     return [[grid.get((row, column), "") for column in range(width)] for row in range(height)]
+
+
+def _expand_attribute(rows: list[list[_Cell]], attribute: str, default: Any) -> list[list[Any]]:
+    grid: dict[tuple[int, int], Any] = {}
+    for row_index, row in enumerate(rows):
+        column_index = 0
+        for cell in row:
+            while (row_index, column_index) in grid:
+                column_index += 1
+            value = getattr(cell, attribute)
+            for row_offset in range(cell.rowspan):
+                for column_offset in range(cell.colspan):
+                    grid[(row_index + row_offset, column_index + column_offset)] = value
+            column_index += cell.colspan
+    if not grid:
+        return []
+    height = max(row for row, _ in grid) + 1
+    width = max(column for _, column in grid) + 1
+    return [[grid.get((row, column), default) for column in range(width)] for row in range(height)]
 
 
 def _line_number(text: str, character_offset: int) -> int:
@@ -186,11 +215,31 @@ def parse_inline_tables(report: RawReport) -> list[ExtractedTable]:
             if not matrix:
                 continue
             dataframe = pd.DataFrame(matrix, columns=[f"column_{i}" for i in range(len(matrix[0]))])
+            raw_matrix = _expand_attribute(parser.rows, "raw_text", "")
+            header_flags = _expand_attribute(parser.rows, "header", False)
+            column_paths, column_labels_flat, header_row_count = build_column_paths(
+                dataframe, header_flags
+            )
+            label_column = infer_row_label_column(
+                ExtractedTable(identity.canonical, report.report_id, dataframe)
+            )
+            row_paths, row_group_flags = build_row_paths(
+                dataframe, label_column=label_column, header_row_count=header_row_count
+            )
             absolute_start = (page.source.start_char or 0) + match.start()
             absolute_end = (page.source.start_char or 0) + match.end()
             title = _context_title(page.text, match.start())
             context_lines = _context_lines(page.text, match.start())
             unit = _context_unit(page.text, match.start())
+            unit_metadata = normalize_unit(
+                next(
+                    (line for line in reversed(context_lines[-100:]) if detect_unit(line)),
+                    None,
+                ),
+                source="preceding_source_context",
+                confidence=1.0,
+            )
+            statement_type = detect_statement_type(title, context_lines)
             source = SourceSpan(
                 report_id=report.report_id,
                 file_name=report.file_name,
@@ -208,9 +257,10 @@ def parse_inline_tables(report: RawReport) -> list[ExtractedTable]:
                     dataframe=dataframe,
                     table_ordinal=identity.ordinal,
                     title=title,
+                    table_type=statement_type,
                     unit=unit,
-                    row_names=[row[0] for row in matrix],
-                    column_names=list(dataframe.columns),
+                    row_names=[row[label_column] for row in matrix],
+                    column_names=column_labels_flat,
                     source=source,
                     raw_lines=match.group().splitlines(),
                     extraction_confidence=1.0,
@@ -222,6 +272,16 @@ def parse_inline_tables(report: RawReport) -> list[ExtractedTable]:
                             cell.header for row in parser.rows for cell in row
                         ),
                         "repaired_span_count": parser.repaired_span_count,
+                        "raw_cell_matrix": raw_matrix,
+                        "header_flags": header_flags,
+                        "header_row_count": header_row_count,
+                        "column_paths": column_paths,
+                        "column_labels_flat": column_labels_flat,
+                        "row_label_column": label_column,
+                        "row_paths": row_paths,
+                        "row_group_flags": row_group_flags,
+                        "statement_type": statement_type.value,
+                        "unit_metadata": unit_metadata.to_dict(),
                     },
                 )
             )

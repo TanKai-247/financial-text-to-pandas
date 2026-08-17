@@ -49,6 +49,7 @@ SAFE_METHODS = {
     "item",
     "max",
     "mean",
+    "median",
     "min",
     "nlargest",
     "nsmallest",

@@ -8,6 +8,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from finpandas.domain.reports import ExtractedTable, TableCell
+from finpandas.normalization.units import normalize_unit
 
 EMPTY_VALUES = {"", "-", "\u2013", "\u2014", "n/a", "na", "nil"}
 NUMBER_PATTERN = re.compile(r"^[+-]?[0-9][0-9.,\s]*$")
@@ -59,18 +60,8 @@ def parse_vietnamese_number(value: Any) -> int | float | None:
 
 
 def detect_unit(text: str) -> str | None:
-    clean_text = re.sub(r"(?i)\b(?:hội|hoi|hợp|hop)\s+đồng\b", " ", text)
-    match = UNIT_PATTERN.search(clean_text)
-    if not match:
-        return None
-    token = (match.group(1) or "").lower().replace(".", "")
-    if token in {"tỷ", "ty", "1000000000"}:
-        return "tỷ đồng"
-    if token in {"triệu", "trieu", "1000000"}:
-        return "triệu đồng"
-    if token in {"nghìn", "nghin", "ngàn", "ngan", "1000"}:
-        return "nghìn đồng"
-    return "đồng"
+    """Backward-compatible canonical unit detection."""
+    return normalize_unit(text, source="source_context").canonical_unit
 
 
 def infer_row_label_column(table: ExtractedTable) -> int:
@@ -112,9 +103,20 @@ def normalize_table_cells(table: ExtractedTable) -> list[TableCell]:
     frame = table.dataframe
     cells: list[TableCell] = []
     label_column = infer_row_label_column(table)
+    row_paths = table.metadata.get("row_paths", [])
+    column_paths = table.metadata.get("column_paths", [])
+    column_labels = table.metadata.get("column_labels_flat", list(frame.columns))
+    raw_matrix = table.metadata.get("raw_cell_matrix", frame.values.tolist())
+    unit_meta = table.metadata.get("unit_metadata", {})
+    source_reference = None
+    if table.source is not None:
+        source_reference = (
+            f"{table.source.file_name}:{table.source.start_line}-{table.source.end_line}"
+        )
     for row_index, row in enumerate(frame.itertuples(index=False, name=None)):
         row_label = str(row[label_column]).strip() if row else ""
-        for column_index, raw_value in enumerate(row):
+        for column_index, normalized_text in enumerate(row):
+            raw_value = raw_matrix[row_index][column_index]
             cells.append(
                 TableCell(
                     cell_id=f"{table.table_id}:r{row_index}:c{column_index}",
@@ -122,10 +124,21 @@ def normalize_table_cells(table: ExtractedTable) -> list[TableCell]:
                     row_index=row_index,
                     column_index=column_index,
                     row_label=row_label,
-                    column_label=str(frame.columns[column_index]),
+                    column_label=str(column_labels[column_index]),
                     raw_value=raw_value,
-                    normalized_value=parse_vietnamese_number(raw_value),
+                    normalized_value=parse_vietnamese_number(normalized_text),
                     unit=table.unit,
+                    row_path=tuple(row_paths[row_index]) if row_index < len(row_paths) else (),
+                    column_path=(
+                        tuple(column_paths[column_index])
+                        if column_index < len(column_paths)
+                        else (str(frame.columns[column_index]),)
+                    ),
+                    raw_unit=unit_meta.get("raw_unit"),
+                    canonical_unit=unit_meta.get("canonical_unit"),
+                    currency=unit_meta.get("currency"),
+                    scale=unit_meta.get("scale"),
+                    source_reference=source_reference,
                     source=table.source,
                 )
             )
