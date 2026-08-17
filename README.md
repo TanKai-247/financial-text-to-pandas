@@ -17,6 +17,24 @@ Pandas và đóng gói submission có thể kiểm tra lại.
   production challenger.
 - Phase 3 chỉ được deploy khi cải thiện **end-to-end final answer**, không chỉ Recall/MRR.
 
+## Lịch sử kết quả và thử nghiệm
+
+| Mốc/thử nghiệm | Kết quả | Quyết định |
+|---|---:|---|
+| Submission trước Patch 7 | leaderboard khoảng `0.1719` | Baseline cũ |
+| Frozen Patch 7 Champion | leaderboard **`0.253`** | Production Champion hiện tại |
+| Metadata Dense v3 | candidate recall `52.60% -> 73.96%` | Recall tăng nhưng chưa tạo final-answer gain |
+| Dense Rescue full 1.012 | chỉ `8/1.012` answers thay đổi; leaderboard vẫn `0.253` | Không deploy |
+| Pretrained reranker shadow | không vượt runtime/quality gate | Không tích hợp |
+| Reranker Mining v1/v2 | không vượt QC gate | Không fine-tune từ silver data chưa đủ sạch |
+| Typed Planner v2.1 | Dev-v2 `17/44 -> 22/44`, gains 5, regressions 0 | Dev PASS nhưng Blind-v2 không tăng; không deploy |
+| Planner v2.1 Fast Impact | `130/1.012` final answers thay đổi | Có quy mô tác động nhưng chưa chứng minh generalization |
+| Graph/Parser/Synthesis | architecture gate FAIL; synthesis `17/44 -> 17/44` | Đóng nhánh rule-based Phase 1–2 |
+
+Các số Dev/Blind/recall ở trên là benchmark nội bộ, **không phải điểm leaderboard**. Bài học
+chính là retrieval metric hoặc số answer thay đổi không thể thay thế end-to-end answer accuracy.
+Mọi challenger mới phải vượt held-out gate trước khi build full 1.012.
+
 ```text
 ViFinQA reports
     -> integrity + preprocessing parity
@@ -123,8 +141,26 @@ Qwen/Qwen3-Embedding-4B  -> table Top-K
 Qwen/Qwen3-Reranker-4B   -> reranked Top-K
 ```
 
-Hai model dùng 8B unique parameters; cộng 4B dự phòng cho solver tạo tổng dự kiến 12B,
-dưới model-budget `<14B` của dự án.
+### Model budget
+
+Giới hạn được tính theo **unique model parameters của toàn hệ thống**, không phải VRAM và
+không cộng lại số lần một model được gọi.
+
+| Vai trò | Model | Trạng thái | Ngân sách |
+|---|---|---|---:|
+| Table embedding | `Qwen/Qwen3-Embedding-4B` | Đang encode/checkpoint | 4B |
+| Table reranking | `Qwen/Qwen3-Reranker-4B` | Chạy sau retrieval | 4B |
+| Adaptive solver | Model tối đa 4B, chưa freeze | Dự kiến | tối đa 4B |
+| **Tổng hệ thống dự kiến** |  |  | **tối đa 12B** |
+
+```text
+4B Embedding + 4B Reranker + tối đa 4B Solver = tối đa 12B
+12B < 14B -> PASS model-budget contract
+```
+
+Step 1 hiện dùng 8B unique parameters. Phần 4B còn lại được giữ cho solver tương lai. Không
+được tự đổi một model sang bản 8B nếu chưa tính lại manifest, vì cấu hình đó có thể vượt giới
+hạn nghiêm ngặt `<14B`.
 
 ### 1A. Chuẩn bị ở local
 
@@ -212,6 +248,23 @@ outputs/                 local artifacts, always Git-ignored
 6. Fast impact scan 1.012 câu.
 7. Full build, validation, ZIP và một leaderboard probe.
 8. Chỉ fine-tune retriever/cell-ranker nếu phân tích end-to-end chứng minh cần thiết.
+
+## Dự kiến và điều kiện để vượt Champion
+
+Mục tiêu nghiên cứu của Phase 3 là vượt rõ Champion `0.253`; mốc tham vọng là `>0.50`.
+Đây là **mục tiêu**, không phải dự báo hoặc cam kết. Việc hoàn tất Qwen embedding/reranking
+không tự động bảo đảm leaderboard tăng nếu row/cell grounding và solver vẫn chọn sai toán hạng.
+
+Chỉ đề xuất leaderboard probe khi tất cả điều kiện sau đạt:
+
+1. Table retrieval/reranking vượt baseline trên evaluation set đã khóa.
+2. Row/cell grounding cải thiện operand coverage, không chỉ table Top-K recall.
+3. Sealed held-out final-answer accuracy tăng và execution errors không tăng.
+4. Fast Impact Scan cho thấy thay đổi đủ rộng trên 1.012 câu.
+5. Full build đạt 1.012 unique QID, toàn bộ answer hữu hạn, evidence hợp lệ và validation PASS.
+
+Nếu retrieval tăng nhưng final answer không tăng, dự án sẽ quay lại grounding/solver thay vì
+tiếp tục tiêu GPU hoặc nạp thêm submission lên leaderboard.
 
 Tài liệu: [submission](docs/submission.md), [answering](docs/answering.md),
 [coverage planning](docs/coverage_planning.md) và [project status](docs/project_status.md).
