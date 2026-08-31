@@ -142,5 +142,17 @@ model_cache/
 # Keep only reviewed Phase-3 notebooks in source control
 .ipynb_checkpoints/
 /notebooks/*.ipynb
-!/notebooks/phase3_step1_qwen4b_colab.ipynb
-!/notebooks/phase3_step1_qwen4b_kaggle.ipynb
+
+# Final repository hygiene: keep source/contracts, never publish local research data.
+data/.cache/
+data/dev/
+data/development/
+data/evaluation/gold40/
+data/evaluation/cell_ranker_*/
+data/evaluation/c2_document_locked_scope_audit/
+data/evaluation/c3_document_locked_lookup_scope_audit/
+.tmp_qwen_recovery/
+c1r_bge_ranked_slots_full*.jsonl
+
+/docs/phase3_qwen4b_retrieval.md
+/docs/retrieval_pilot_report.md
